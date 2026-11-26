@@ -1,6 +1,6 @@
-"""Live tests against the real LLM. Skipped by default.
+"""Live tests against the real LLM provider in your .env. Skipped by default.
 
-Run with:  pytest -m live -v -s
+Run with:  pytest -m live -v -s -k structured
 """
 
 import pytest
@@ -12,6 +12,8 @@ from forgeai.core.llm import generate_structured, get_llm
 pytestmark = pytest.mark.live
 
 SETTINGS = get_settings()
+# Every distinct model used by a role (factory and judge may be the same model)
+MODELS = sorted({SETTINGS.factory_model, SETTINGS.agent_model, SETTINGS.judge_model})
 
 
 class CapitalAnswer(BaseModel):
@@ -19,7 +21,7 @@ class CapitalAnswer(BaseModel):
     capital: str
 
 
-@pytest.mark.parametrize("model", [SETTINGS.generator_model, SETTINGS.judge_model])
+@pytest.mark.parametrize("model", MODELS)
 def test_model_returns_structured_output(model):
     llm = get_llm(SETTINGS)
     result = generate_structured(
@@ -30,9 +32,5 @@ def test_model_returns_structured_output(model):
         model=model,
         max_retries=SETTINGS.llm_max_retries,
     )
-    print(
-        f"\n{model} -> {result} "
-        f"| calls={llm.usage.calls} tokens={llm.usage.total_tokens} "
-        f"time={llm.usage.total_latency_s:.1f}s"
-    )
+    print(f"\n{model} -> {result} | tokens={llm.usage.total_tokens}")
     assert "paris" in result.capital.lower()

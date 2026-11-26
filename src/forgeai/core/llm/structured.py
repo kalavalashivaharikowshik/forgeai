@@ -12,6 +12,8 @@ T = TypeVar("T", bound=BaseModel)
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
 
+_THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
+
 
 def extract_json(text: str) -> str:
     """Pull the JSON object out of a model reply.
@@ -19,6 +21,8 @@ def extract_json(text: str) -> str:
     Small models often wrap JSON in ```json fences or add chatter like
     "Sure! Here is the JSON:". This keeps only the {...} part.
     """
+
+    text = _THINK_RE.sub("", text)  # drop any "thinking" a reasoning model printed
     match = _FENCE_RE.search(text)
     if match:
         text = match.group(1)

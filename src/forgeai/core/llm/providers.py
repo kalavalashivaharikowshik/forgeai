@@ -7,6 +7,7 @@ from typing import Any
 import httpx
 
 from forgeai.core.llm.base import LLMClient, LLMError, LLMResponse, Message
+from forgeai.core.llm.models import groq_reasoning_params
 
 
 class OllamaClient(LLMClient):
@@ -71,7 +72,7 @@ class GroqClient(LLMClient):
         api_key: str,
         *,
         timeout_s: float = 60.0,
-        max_rate_limit_retries: int = 3,
+        max_rate_limit_retries: int = 5,
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
@@ -98,6 +99,9 @@ class GroqClient(LLMClient):
             "messages": [message.to_dict() for message in messages],
             "temperature": temperature,
         }
+
+        payload.update(groq_reasoning_params(model))
+
         if json_schema is not None:
             payload["response_format"] = {"type": "json_object"}
 

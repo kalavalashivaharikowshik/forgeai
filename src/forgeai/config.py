@@ -31,15 +31,20 @@ class Settings(BaseSettings):
     environment: Literal["dev", "test", "prod"] = "dev"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
-    # --- LLM ---
+    # --- LLM provider ---
     llm_provider: Literal["ollama", "groq"] = "ollama"
     ollama_base_url: str = "http://localhost:11434"
-    generator_model: str = "qwen2.5:7b-instruct"
-    judge_model: str = "llama3.1:8b"  # different model family than the generator, on purpose
     groq_api_key: SecretStr | None = None
+
+    # --- Model roles (defaults are the local Ollama models; .env overrides for Groq) ---
+    factory_model: str = "qwen2.5:7b-instruct"  # interviews, builds agents, writes tests
+    agent_model: str = "qwen2.5:7b-instruct"  # runs the generated agent
+    judge_model: str = "llama3.1:8b"  # grades answers; use a DIFFERENT family than agent_model
+
+    # --- LLM behaviour ---
     llm_timeout_s: float = Field(default=300.0, gt=0)  # local CPU models can be slow
     llm_max_retries: int = Field(default=2, ge=0, le=5)  # self-repair attempts for bad JSON
-
+    llm_cache_enabled: bool = True  # identical requests are answered from disk
     embedding_model: str = "BAAI/bge-small-en-v1.5"  # small, fast, runs on CPU
 
     # --- Factory rules (from the assignment) ---
@@ -52,7 +57,7 @@ class Settings(BaseSettings):
     data_dir: Path = PROJECT_ROOT / "data"
     runs_dir: Path = PROJECT_ROOT / "runs"
     prompts_dir: Path = PROJECT_ROOT / "prompts"
-    cache_dir: Path = PROJECT_ROOT / ".cache"
+    cache_dir: Path = PROJECT_ROOT / ".cache"  # downloaded models, LLM cache (git-ignored)
 
 
 @lru_cache

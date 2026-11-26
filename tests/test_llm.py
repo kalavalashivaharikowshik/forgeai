@@ -144,8 +144,9 @@ def test_groq_retries_after_rate_limit():
 
 
 # ---------- get_llm factory ----------
-def test_get_llm_returns_ollama_by_default():
-    assert isinstance(get_llm(Settings(_env_file=None)), OllamaClient)
+def test_get_llm_returns_ollama_when_cache_disabled():
+    settings = Settings(_env_file=None, llm_cache_enabled=False)
+    assert isinstance(get_llm(settings), OllamaClient)
 
 
 def test_get_llm_groq_requires_api_key():
