@@ -1,7 +1,7 @@
 """The Agent Genome: a declarative, patchable definition of a generated agent."""
 
 from enum import StrEnum
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import Field, model_validator
 
@@ -39,12 +39,16 @@ class PromptBlocks(ForgeModel):
     output_format: str = Field(min_length=10)
 
 
-class RetrievalConfig(ForgeModel):
-    """How documents are chunked and searched."""
+SearchMode = Literal["keyword", "vector", "hybrid"]
 
-    chunk_size: int = Field(default=500, ge=100, le=2000)
-    chunk_overlap: int = Field(default=50, ge=0)
+
+class RetrievalConfig(ForgeModel):
+    """How documents are chunked and searched. Sizes are counted in WORDS."""
+
+    chunk_size: int = Field(default=150, ge=50, le=1000)
+    chunk_overlap: int = Field(default=30, ge=0)
     top_k: int = Field(default=4, ge=1, le=20)
+    search_mode: SearchMode = "hybrid"
 
     @model_validator(mode="after")
     def check_overlap_smaller_than_chunk(self) -> Self:

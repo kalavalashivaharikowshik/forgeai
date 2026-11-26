@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     llm_timeout_s: float = Field(default=300.0, gt=0)  # local CPU models can be slow
     llm_max_retries: int = Field(default=2, ge=0, le=5)  # self-repair attempts for bad JSON
 
+    embedding_model: str = "BAAI/bge-small-en-v1.5"  # small, fast, runs on CPU
+
     # --- Factory rules (from the assignment) ---
     max_iterations: int = Field(default=3, ge=1, le=3)
     max_clarifying_questions: int = Field(default=5, ge=0, le=5)
