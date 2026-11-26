@@ -1,11 +1,15 @@
-"""Groundability guard: can the documents actually support each must-answer topic?
+"""Groundability guard + scope policy.
 
-1. Retrieve candidate facts for each topic (deterministic).
-2. Ask the LLM, in ONE call for all topics, which facts support which topic.
-3. VERIFY: support only counts if the LLM cites facts we actually showed it.
+1. Scope policy (code): an assumed default may not narrow the brief's scope.
+2. Retrieve candidate facts for each must-answer topic (deterministic).
+3. Ask the LLM, in ONE call for all topics, which facts support which topic.
+4. VERIFY: support only counts if the LLM cites facts we actually showed it.
+5. Coverage check (code): report documents that no supported topic uses.
 """
 
 import re
+from collections.abc import Iterable
+from dataclasses import dataclass, field
 
 from forgeai.builder.models import (
     GroundingReport,
@@ -26,6 +30,54 @@ GUARD_RETRIEVAL = RetrievalConfig(chunk_size=50, chunk_overlap=0, top_k=3, searc
 
 class GroundabilityError(Exception):
     """Raised when the documents cannot support ANY requested topic."""
+
+
+@dataclass
+class ScopedDraft:
+    """Topic lists after the scope policy, plus notes explaining any override."""
+
+    must_answer: list[str]
+    must_refuse: list[str]
+    notes: list[str] = field(default_factory=list)
+
+
+def clean_topic(topic: str) -> str:
+    """'annual_leave' -> 'annual leave' (small models love snake_case)."""
+    return re.sub(r"[_\s]+", " ", topic).strip()
+
+
+def _unique(items: Iterable[str]) -> list[str]:
+    """Remove duplicates (ignoring upper/lower case), keeping the first spelling and order."""
+    seen: set[str] = set()
+    result: list[str] = []
+    for item in items:
+        if item.lower() not in seen:
+            seen.add(item.lower())
+            result.append(item)
+    return result
+
+
+def apply_scope_policy(draft: RequirementsDraft) -> ScopedDraft:
+    """Rule: a GUESS may never narrow the brief's scope.
+
+    A topic refused only because of an assumed default goes back to must-answer.
+    The guard then checks whether the documents really support it; if not, it
+    becomes a gap and is refused anyway - so this can never cause hallucination.
+    """
+    must_answer = [clean_topic(topic) for topic in draft.must_answer_topics]
+    must_refuse: list[str] = []
+    notes: list[str] = []
+    for refused in draft.must_refuse_topics:
+        topic = clean_topic(refused.topic)
+        if refused.source == "assumed_default":
+            must_answer.append(topic)
+            notes.append(
+                f"Scope policy: kept '{topic}' in scope - it was excluded only by an "
+                "assumed default, and assumptions may not narrow the brief."
+            )
+        else:
+            must_refuse.append(topic)
+    return ScopedDraft(_unique(must_answer), _unique(must_refuse), notes)
 
 
 def check_groundability(
@@ -57,12 +109,9 @@ def check_groundability(
         model=model,
         max_retries=max_retries,
     )
-    by_topic = {verdict.topic.strip().lower(): verdict for verdict in verdicts.verdicts}
+    by_topic = {clean_topic(v.topic).lower(): v for v in verdicts.verdicts}
     return GroundingReport(
-        topics=[
-            _verify(topic, by_topic.get(topic.strip().lower()), candidates[topic])
-            for topic in topics
-        ]
+        topics=[_verify(topic, by_topic.get(topic.lower()), candidates[topic]) for topic in topics]
     )
 
 
@@ -96,36 +145,50 @@ def _verify(topic: str, verdict: TopicVerdict | None, candidate_ids: list[str]) 
     )
 
 
+def find_uncovered_documents(report: GroundingReport, ledger: FactLedger) -> list[str]:
+    """Documents that no SUPPORTED topic uses - a hint that the scope may be too narrow."""
+    covered = {
+        fact.source_doc
+        for topic in report.supported_topics
+        for fact_id in topic.fact_ids
+        if (fact := ledger.get(fact_id)) is not None
+    }
+    all_docs = dict.fromkeys(fact.source_doc for fact in ledger.facts)
+    return [doc for doc in all_docs if doc not in covered]
+
+
 def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "assistant"
 
 
 def build_requirements(
-    draft: RequirementsDraft, report: GroundingReport, transcript: list[QAPair]
+    draft: RequirementsDraft,
+    scoped: ScopedDraft,
+    report: GroundingReport,
+    transcript: list[QAPair],
 ) -> Requirements:
-    """Combine the draft with the guard's findings and the interview's assumptions."""
+    """Combine the draft, the scope policy, the guard's findings and the interview."""
     unsupported = report.unsupported_topics
     unsupported_names = {topic.topic.lower() for topic in unsupported}
-    draft_refuse = {topic.lower() for topic in draft.must_refuse_topics}
+    refuse_names = {topic.lower() for topic in scoped.must_refuse}
 
-    # If the LLM put a topic in BOTH lists, be conservative: refuse it.
-    must_answer = list(
-        dict.fromkeys(
-            topic
-            for topic in draft.must_answer_topics
-            if topic.lower() not in unsupported_names and topic.lower() not in draft_refuse
-        )
-    )
+    # If a topic is in BOTH lists, be conservative: refuse it.
+    must_answer = [
+        topic
+        for topic in scoped.must_answer
+        if topic.lower() not in unsupported_names and topic.lower() not in refuse_names
+    ]
     if not must_answer:
-        names = ", ".join(draft.must_answer_topics)
+        names = ", ".join(scoped.must_answer)
         raise GroundabilityError(f"The documents cannot support any requested topic: {names}")
 
     answer_names = {topic.lower() for topic in must_answer}
     must_refuse = [
         topic
-        for topic in dict.fromkeys([*draft.must_refuse_topics, *(t.topic for t in unsupported)])
+        for topic in _unique([*scoped.must_refuse, *(t.topic for t in unsupported)])
         if topic.lower() not in answer_names
     ]
+    assumptions = [f"{qa.question} -> {qa.answer}" for qa in transcript if qa.assumed]
     return Requirements(
         agent_name=_slug(draft.agent_name),
         scope=draft.scope,
@@ -133,6 +196,6 @@ def build_requirements(
         tone=draft.tone,
         must_answer_topics=must_answer,
         must_refuse_topics=must_refuse,
-        assumptions=[f"{qa.question} -> {qa.answer}" for qa in transcript if qa.assumed],
+        assumptions=[*assumptions, *scoped.notes],
         gaps=[GapFlag(topic=topic.topic, reason=topic.reason) for topic in unsupported],
     )

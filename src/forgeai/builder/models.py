@@ -1,5 +1,7 @@
 """Data shapes used inside the Builder room (intake + groundability guard)."""
 
+from typing import Literal
+
 from pydantic import Field
 
 from forgeai.core.schemas import FactId, ForgeModel
@@ -30,13 +32,23 @@ class IntakeTranscript(ForgeModel):
 
 
 # ---------- requirements draft (LLM output, before the guard) ----------
+RefusalSource = Literal["brief", "requester", "assumed_default", "safety"]
+
+
+class RefusedTopic(ForgeModel):
+    """A topic to refuse, plus WHO decided it. Guesses may not narrow the brief."""
+
+    topic: str = Field(min_length=1)
+    source: RefusalSource
+
+
 class RequirementsDraft(ForgeModel):
     agent_name: str = Field(min_length=1)
     scope: str = Field(min_length=10)
     audience: str = Field(min_length=1)
     tone: str = Field(min_length=1)
     must_answer_topics: list[str] = Field(min_length=1, max_length=10)
-    must_refuse_topics: list[str] = Field(default_factory=list)
+    must_refuse_topics: list[RefusedTopic] = Field(default_factory=list)
 
 
 # ---------- groundability guard ----------
@@ -65,6 +77,10 @@ class TopicGrounding(ForgeModel):
 
 class GroundingReport(ForgeModel):
     topics: list[TopicGrounding] = Field(default_factory=list)
+    uncovered_documents: list[str] = Field(
+        default_factory=list,
+        description="Documents that no supported topic uses (possible scope mistake)",
+    )
 
     @property
     def supported_topics(self) -> list[TopicGrounding]:

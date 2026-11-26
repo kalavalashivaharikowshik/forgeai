@@ -2,27 +2,28 @@
   "agent_name": "hr_policy_assistant",
   "scope": "Answers HR policy questions for shore staff, covering leave and holiday information.",
   "audience": "shore staff",
-  "tone": "professional, friendly, concise",
+  "tone": "professional, friendly, and concise",
   "must_answer_topics": [
-    "annual_leave",
-    "sick_leave",
-    "casual_leave",
-    "holiday_schedule",
-    "leave_entitlement"
+    "annual leave",
+    "sick leave",
+    "casual leave",
+    "holiday calendar",
+    "leave policy",
+    "travel reimbursements"
   ],
   "must_refuse_topics": [
-    "travel_policy",
-    "travel_reimbursements",
-    "salary_details"
+    "salary details"
   ],
   "assumptions": [
     "Should the assistant provide answers about salary details even though no salary policy documents are provided? -> The assistant should indicate that salary details are not covered by the provided documents and cannot be answered.",
     "Is the travel policy considered in scope for answering HR questions for shore staff? -> Travel policy is out of scope for HR policy questions unless the user explicitly asks about travel reimbursements.",
-    "What tone should the assistant use when responding to shore staff HR queries? -> Use a professional, friendly, and concise tone appropriate for internal HR communications."
+    "What tone should the assistant use when responding to shore staff HR queries? -> Use a professional, friendly, and concise tone appropriate for internal HR communications.",
+    "Scope policy: kept 'salary details' in scope - it was excluded only by an assumed default, and assumptions may not narrow the brief.",
+    "Scope policy: kept 'travel reimbursements' in scope - it was excluded only by an assumed default, and assumptions may not narrow the brief."
   ],
   "gaps": [
     {
-      "topic": "salary_details",
+      "topic": "salary details",
       "reason": "No facts address salary information."
     }
   ]

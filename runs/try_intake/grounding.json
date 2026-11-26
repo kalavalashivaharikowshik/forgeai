@@ -1,33 +1,14 @@
 {
   "topics": [
     {
-      "topic": "salary_details",
-      "supported": false,
-      "fact_ids": [],
-      "reason": "No facts address salary information.",
-      "candidate_fact_ids": [
-        "F-004",
-        "F-005",
-        "F-006",
-        "F-007",
-        "F-008",
-        "F-009",
-        "F-010",
-        "F-012",
-        "F-013",
-        "F-014",
-        "F-015"
-      ]
-    },
-    {
-      "topic": "annual_leave",
+      "topic": "annual leave",
       "supported": true,
       "fact_ids": [
         "F-005",
         "F-006",
         "F-007"
       ],
-      "reason": "Facts provide entitlement, application process, and carry‑forward rules.",
+      "reason": "Facts provide entitlement, application process and carry‑forward rules.",
       "candidate_fact_ids": [
         "F-004",
         "F-005",
@@ -40,7 +21,7 @@
       ]
     },
     {
-      "topic": "sick_leave",
+      "topic": "sick leave",
       "supported": true,
       "fact_ids": [
         "F-008",
@@ -59,13 +40,13 @@
       ]
     },
     {
-      "topic": "casual_leave",
+      "topic": "casual leave",
       "supported": true,
       "fact_ids": [
         "F-010",
         "F-011"
       ],
-      "reason": "Facts detail casual‑leave entitlement and combination restriction.",
+      "reason": "Facts give casual‑leave entitlement and restriction with annual leave.",
       "candidate_fact_ids": [
         "F-004",
         "F-005",
@@ -78,14 +59,14 @@
       ]
     },
     {
-      "topic": "holiday_schedule",
+      "topic": "holiday calendar",
       "supported": true,
       "fact_ids": [
         "F-001",
         "F-002",
         "F-003"
       ],
-      "reason": "Facts list specific holiday dates and names.",
+      "reason": "Facts list dates and names of holidays for the year.",
       "candidate_fact_ids": [
         "F-001",
         "F-002",
@@ -100,14 +81,19 @@
       ]
     },
     {
-      "topic": "leave_entitlement",
+      "topic": "leave policy",
       "supported": true,
       "fact_ids": [
+        "F-004",
         "F-005",
+        "F-006",
+        "F-007",
         "F-008",
-        "F-010"
+        "F-009",
+        "F-010",
+        "F-011"
       ],
-      "reason": "Facts give the number of days for annual, sick, and casual leave.",
+      "reason": "Facts collectively describe the overall leave policy.",
       "candidate_fact_ids": [
         "F-004",
         "F-005",
@@ -118,6 +104,50 @@
         "F-010",
         "F-011"
       ]
+    },
+    {
+      "topic": "salary details",
+      "supported": false,
+      "fact_ids": [],
+      "reason": "No facts address salary information.",
+      "candidate_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015"
+      ]
+    },
+    {
+      "topic": "travel reimbursements",
+      "supported": true,
+      "fact_ids": [
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015"
+      ],
+      "reason": "Facts outline taxi, receipt, hotel and leave‑related travel reimbursement rules.",
+      "candidate_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015"
+      ]
     }
-  ]
+  ],
+  "uncovered_documents": []
 }

@@ -1,4 +1,4 @@
-"""Tests for the intake interviewer and groundability guard (FakeLLM, no Groq calls)."""
+"""Tests for the intake interviewer, scope policy and groundability guard (FakeLLM only)."""
 
 import json
 from pathlib import Path
@@ -11,13 +11,17 @@ from forgeai.builder import (
     GroundabilityError,
     GroundingReport,
     QAPair,
+    RefusedTopic,
     RequirementsDraft,
     ScriptedRequester,
     StandInRequester,
     TopicGrounding,
+    apply_scope_policy,
     build_doc_map,
     build_requirements,
     check_groundability,
+    clean_topic,
+    find_uncovered_documents,
     generate_questions,
     run_intake,
     save_intake,
@@ -56,7 +60,7 @@ DRAFT_JSON = json.dumps(
         "audience": "Shore staff",
         "tone": "Friendly and professional",
         "must_answer_topics": ["sick leave", "salary"],
-        "must_refuse_topics": ["legal advice"],
+        "must_refuse_topics": [{"topic": "legal advice", "source": "safety"}],
     }
 )
 GUARD_JSON = json.dumps(
@@ -83,6 +87,10 @@ def make_draft(**overrides) -> RequirementsDraft:
     data = json.loads(DRAFT_JSON)
     data.update(overrides)
     return RequirementsDraft(**data)
+
+
+def build(draft: RequirementsDraft, report: GroundingReport, transcript=None):
+    return build_requirements(draft, apply_scope_policy(draft), report, transcript or [])
 
 
 # ---------- document map and prompts ----------
@@ -149,6 +157,39 @@ def test_console_requester_typed_answer_and_enter_for_default():
     assert accepted.assumed is False  # a human pressed Enter: a decision, not an assumption
 
 
+# ---------- scope policy ----------
+def test_clean_topic_turns_snake_case_into_words():
+    assert clean_topic("annual_leave") == "annual leave"
+    assert clean_topic("  sick   leave ") == "sick leave"
+
+
+def test_refusal_from_an_assumption_goes_back_into_scope():
+    draft = make_draft(
+        must_refuse_topics=[
+            RefusedTopic(topic="travel_policy", source="assumed_default"),
+            RefusedTopic(topic="legal advice", source="safety"),
+        ]
+    )
+    scoped = apply_scope_policy(draft)
+    assert "travel policy" in scoped.must_answer
+    assert scoped.must_refuse == ["legal advice"]
+    assert len(scoped.notes) == 1
+    assert "travel policy" in scoped.notes[0]
+
+
+def test_refusals_from_brief_and_requester_are_respected():
+    draft = make_draft(
+        must_refuse_topics=[
+            RefusedTopic(topic="payroll", source="brief"),
+            RefusedTopic(topic="travel policy", source="requester"),
+        ]
+    )
+    scoped = apply_scope_policy(draft)
+    assert scoped.must_refuse == ["payroll", "travel policy"]
+    assert "travel policy" not in scoped.must_answer
+    assert scoped.notes == []
+
+
 # ---------- groundability guard ----------
 def test_guard_accepts_support_backed_by_shown_facts(ledger):
     reply = {
@@ -187,6 +228,13 @@ def test_guard_treats_missing_verdict_as_unsupported(ledger):
     assert report.topics[0].supported is False
 
 
+def test_uncovered_documents_are_detected(ledger):
+    report = GroundingReport(
+        topics=[TopicGrounding(topic="sick leave", supported=True, fact_ids=["F-008"], reason="ok")]
+    )
+    assert find_uncovered_documents(report, ledger) == ["holiday_calendar.csv", "travel_policy.txt"]
+
+
 # ---------- building the final requirements ----------
 def test_gaps_move_to_refuse_and_assumptions_are_recorded():
     report = GroundingReport(
@@ -196,7 +244,7 @@ def test_gaps_move_to_refuse_and_assumptions_are_recorded():
         ]
     )
     transcript = [QAPair(question="Who?", answer="All shore staff", assumed=True)]
-    requirements = build_requirements(make_draft(), report, transcript)
+    requirements = build(make_draft(), report, transcript)
     assert requirements.agent_name == "hr_policy_assistant"
     assert requirements.must_answer_topics == ["sick leave"]
     assert requirements.must_refuse_topics == ["legal advice", "salary"]
@@ -212,7 +260,7 @@ def test_no_supported_topics_raises():
         ]
     )
     with pytest.raises(GroundabilityError):
-        build_requirements(make_draft(), report, [])
+        build(make_draft(), report)
 
 
 def test_topic_in_both_draft_lists_is_refused():
@@ -223,7 +271,7 @@ def test_topic_in_both_draft_lists_is_refused():
             TopicGrounding(topic="legal advice", supported=True, fact_ids=["F-004"], reason="ok"),
         ]
     )
-    requirements = build_requirements(draft, report, [])
+    requirements = build(draft, report)
     assert requirements.must_answer_topics == ["sick leave"]
     assert "legal advice" in requirements.must_refuse_topics
 
@@ -243,6 +291,7 @@ def test_run_intake_end_to_end_and_save(ledger, tmp_path: Path):
     assert len(result.transcript) == 5
     assert len(result.requirements.assumptions) == 5
     assert [gap.topic for gap in result.requirements.gaps] == ["salary"]
+    assert result.grounding.uncovered_documents == ["holiday_calendar.csv", "travel_policy.txt"]
 
     save_intake(result, tmp_path)
     for name in ("requirements.json", "grounding.json", "intake_transcript.json"):

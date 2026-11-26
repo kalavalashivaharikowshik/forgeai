@@ -38,9 +38,16 @@ def print_summary(result: IntakeResult, mode: str) -> None:
     print("\nGroundability:")
     for topic in result.grounding.topics:
         if topic.supported:
-            print(f"  [OK]  {topic.topic}  <- {', '.join(topic.fact_ids)}")
+            print(f"  [OK]   {topic.topic}  <- {', '.join(topic.fact_ids)}")
         else:
-            print(f"  [GAP] {topic.topic}  -- {topic.reason}")
+            print(f"  [GAP]  {topic.topic}  -- {topic.reason}")
+    for doc in result.grounding.uncovered_documents:
+        print(f"  [WARN] {doc} is not used by any must-answer topic")
+
+    if req.assumptions:
+        print("\nAssumptions and scope decisions:")
+        for assumption in req.assumptions:
+            print(f"  - {assumption}")
     print(f"\nAssumptions: {len(req.assumptions)} | Gaps: {len(req.gaps)}")
 
 

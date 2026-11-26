@@ -4,7 +4,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from forgeai.builder.doc_map import build_doc_map
-from forgeai.builder.guard import build_requirements, check_groundability
+from forgeai.builder.guard import (
+    apply_scope_policy,
+    build_requirements,
+    check_groundability,
+    find_uncovered_documents,
+)
 from forgeai.builder.intake import draft_requirements, generate_questions, interview
 from forgeai.builder.models import ClarifyingQuestion, GroundingReport, IntakeTranscript, QAPair
 from forgeai.builder.requester import Requester
@@ -49,15 +54,17 @@ def run_intake(
         model=settings.factory_model,
         max_retries=settings.llm_max_retries,
     )
+    scoped = apply_scope_policy(draft)
     grounding = check_groundability(
-        draft.must_answer_topics,
+        scoped.must_answer,
         ledger,
         llm=llm,
         embedder=embedder,
         model=settings.factory_model,
         max_retries=settings.llm_max_retries,
     )
-    requirements = build_requirements(draft, grounding, transcript)
+    grounding.uncovered_documents = find_uncovered_documents(grounding, ledger)
+    requirements = build_requirements(draft, scoped, grounding, transcript)
     return IntakeResult(requirements, grounding, questions, transcript)
 
 
