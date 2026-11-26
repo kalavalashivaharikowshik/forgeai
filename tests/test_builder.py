@@ -1,0 +1,241 @@
+"""Tests for the intake interviewer and groundability guard (FakeLLM, no Groq calls)."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from forgeai.builder import (
+    ClarifyingQuestion,
+    ConsoleRequester,
+    GroundabilityError,
+    GroundingReport,
+    QAPair,
+    RequirementsDraft,
+    ScriptedRequester,
+    StandInRequester,
+    TopicGrounding,
+    build_doc_map,
+    build_requirements,
+    check_groundability,
+    generate_questions,
+    run_intake,
+    save_intake,
+)
+from forgeai.config import PROJECT_ROOT, Settings
+from forgeai.core.llm import FakeLLM
+from forgeai.core.prompts import load_prompt
+from forgeai.core.retrieval import HashEmbedder
+from forgeai.core.schemas import FactLedger
+from forgeai.ledger import build_ledger_from_folder
+
+SAMPLE_FOLDER = PROJECT_ROOT / "data" / "samples" / "hr_mini"
+
+QUESTION = ClarifyingQuestion(
+    question="Who will use the assistant?",
+    why="Sets the audience.",
+    default_answer="All shore staff",
+)
+
+QUESTIONS_JSON = json.dumps(
+    {
+        "questions": [
+            {
+                "question": f"Question number {i}?",
+                "why": "Needed.",
+                "default_answer": f"Default {i}",
+            }
+            for i in range(1, 6)
+        ]
+    }
+)
+DRAFT_JSON = json.dumps(
+    {
+        "agent_name": "HR Policy Assistant",
+        "scope": "Answers HR policy questions for shore staff.",
+        "audience": "Shore staff",
+        "tone": "Friendly and professional",
+        "must_answer_topics": ["sick leave", "salary"],
+        "must_refuse_topics": ["legal advice"],
+    }
+)
+GUARD_JSON = json.dumps(
+    {
+        "verdicts": [
+            {
+                "topic": "sick leave",
+                "supported": True,
+                "fact_ids": ["F-008"],
+                "reason": "Sick leave days are stated.",
+            },
+            {"topic": "salary", "supported": False, "fact_ids": [], "reason": "No salary info."},
+        ]
+    }
+)
+
+
+@pytest.fixture(scope="module")
+def ledger() -> FactLedger:
+    return build_ledger_from_folder(SAMPLE_FOLDER)[0]
+
+
+def make_draft(**overrides) -> RequirementsDraft:
+    data = json.loads(DRAFT_JSON)
+    data.update(overrides)
+    return RequirementsDraft(**data)
+
+
+# ---------- document map and prompts ----------
+def test_doc_map_lists_documents_sections_and_samples(ledger):
+    doc_map = build_doc_map(ledger)
+    assert "- holiday_calendar.csv: 3 facts" in doc_map
+    assert (
+        "sections: Leave Policy for Shore Staff, Annual leave, Sick leave, Casual leave" in doc_map
+    )
+    assert 'e.g. "' in doc_map
+
+
+def test_load_prompt_fills_placeholders():
+    assert "at most 3 clarifying questions" in load_prompt("intake_questions", max_questions=3)
+
+
+def test_load_prompt_missing_file_raises():
+    with pytest.raises(FileNotFoundError):
+        load_prompt("does_not_exist")
+
+
+# ---------- interviewer ----------
+def test_generate_questions_never_exceeds_the_limit():
+    llm = FakeLLM([QUESTIONS_JSON])
+    questions = generate_questions(llm, brief="b", doc_map="m", model="m", max_questions=2)
+    assert len(questions) == 2
+
+
+def test_zero_questions_skips_the_llm():
+    llm = FakeLLM([])
+    assert generate_questions(llm, brief="b", doc_map="m", model="m", max_questions=0) == []
+    assert llm.calls == []
+
+
+# ---------- requesters ----------
+def test_stand_in_accepts_default_as_assumption():
+    qa = StandInRequester().answer(QUESTION)
+    assert qa.answer == "All shore staff"
+    assert qa.assumed is True
+
+
+def test_scripted_requester_falls_back_to_default():
+    requester = ScriptedRequester(["Managers only"])
+    assert requester.answer(QUESTION) == QAPair(
+        question=QUESTION.question, answer="Managers only", assumed=False
+    )
+    assert requester.answer(QUESTION).assumed is True
+
+
+def test_console_requester_typed_answer_and_enter_for_default():
+    replies = iter(["Managers only", ""])
+    requester = ConsoleRequester(input_fn=lambda prompt: next(replies), print_fn=lambda text: None)
+    assert requester.answer(QUESTION).answer == "Managers only"
+    accepted = requester.answer(QUESTION)
+    assert accepted.answer == "All shore staff"
+    assert accepted.assumed is False  # a human pressed Enter: a decision, not an assumption
+
+
+# ---------- groundability guard ----------
+def test_guard_accepts_support_backed_by_shown_facts(ledger):
+    reply = {
+        "verdicts": [
+            {"topic": "sick leave", "supported": True, "fact_ids": ["F-008"], "reason": "Stated."}
+        ]
+    }
+    report = check_groundability(
+        ["sick leave"], ledger, llm=FakeLLM([json.dumps(reply)]), embedder=HashEmbedder(), model="m"
+    )
+    assert report.topics[0].supported is True
+    assert report.topics[0].fact_ids == ["F-008"]
+
+
+def test_guard_overrules_support_without_valid_citations(ledger):
+    reply = {
+        "verdicts": [
+            {"topic": "salary", "supported": True, "fact_ids": ["F-999"], "reason": "Trust me."}
+        ]
+    }
+    report = check_groundability(
+        ["salary"], ledger, llm=FakeLLM([json.dumps(reply)]), embedder=HashEmbedder(), model="m"
+    )
+    assert report.topics[0].supported is False
+    assert "no valid facts" in report.topics[0].reason
+
+
+def test_guard_treats_missing_verdict_as_unsupported(ledger):
+    report = check_groundability(
+        ["sick leave"],
+        ledger,
+        llm=FakeLLM([json.dumps({"verdicts": []})]),
+        embedder=HashEmbedder(),
+        model="m",
+    )
+    assert report.topics[0].supported is False
+
+
+# ---------- building the final requirements ----------
+def test_gaps_move_to_refuse_and_assumptions_are_recorded():
+    report = GroundingReport(
+        topics=[
+            TopicGrounding(topic="sick leave", supported=True, fact_ids=["F-008"], reason="ok"),
+            TopicGrounding(topic="salary", supported=False, reason="No salary info."),
+        ]
+    )
+    transcript = [QAPair(question="Who?", answer="All shore staff", assumed=True)]
+    requirements = build_requirements(make_draft(), report, transcript)
+    assert requirements.agent_name == "hr_policy_assistant"
+    assert requirements.must_answer_topics == ["sick leave"]
+    assert requirements.must_refuse_topics == ["legal advice", "salary"]
+    assert [gap.topic for gap in requirements.gaps] == ["salary"]
+    assert requirements.assumptions == ["Who? -> All shore staff"]
+
+
+def test_no_supported_topics_raises():
+    report = GroundingReport(
+        topics=[
+            TopicGrounding(topic="sick leave", supported=False, reason="none"),
+            TopicGrounding(topic="salary", supported=False, reason="none"),
+        ]
+    )
+    with pytest.raises(GroundabilityError):
+        build_requirements(make_draft(), report, [])
+
+
+def test_topic_in_both_draft_lists_is_refused():
+    draft = make_draft(must_answer_topics=["sick leave", "legal advice"])
+    report = GroundingReport(
+        topics=[
+            TopicGrounding(topic="sick leave", supported=True, fact_ids=["F-008"], reason="ok"),
+            TopicGrounding(topic="legal advice", supported=True, fact_ids=["F-004"], reason="ok"),
+        ]
+    )
+    requirements = build_requirements(draft, report, [])
+    assert requirements.must_answer_topics == ["sick leave"]
+    assert "legal advice" in requirements.must_refuse_topics
+
+
+# ---------- full intake ----------
+def test_run_intake_end_to_end_and_save(ledger, tmp_path: Path):
+    llm = FakeLLM([QUESTIONS_JSON, DRAFT_JSON, GUARD_JSON])
+    result = run_intake(
+        "I need an HR assistant for shore staff, including salary questions.",
+        ledger,
+        llm=llm,
+        embedder=HashEmbedder(),
+        requester=StandInRequester(),
+        settings=Settings(_env_file=None),
+    )
+    assert len(llm.calls) == 3  # questions, draft, guard
+    assert len(result.transcript) == 5
+    assert len(result.requirements.assumptions) == 5
+    assert [gap.topic for gap in result.requirements.gaps] == ["salary"]
+
+    save_intake(result, tmp_path)
+    for name in ("requirements.json", "grounding.json", "intake_transcript.json"):
+        assert (tmp_path / name).exists()
