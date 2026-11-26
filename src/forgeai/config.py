@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     data_dir: Path = PROJECT_ROOT / "data"
     runs_dir: Path = PROJECT_ROOT / "runs"
     prompts_dir: Path = PROJECT_ROOT / "prompts"
+    cache_dir: Path = PROJECT_ROOT / ".cache"
 
 
 @lru_cache

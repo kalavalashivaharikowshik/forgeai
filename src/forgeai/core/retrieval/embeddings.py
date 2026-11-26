@@ -5,6 +5,8 @@ HashEmbedder -> fake, instant, deterministic; used in unit tests.
 """
 
 import hashlib
+import os
+from pathlib import Path
 from typing import Protocol
 
 import numpy as np
@@ -28,10 +30,15 @@ def _normalize(matrix: np.ndarray) -> np.ndarray:
 class FastEmbedder:
     """Real embeddings via fastembed. The model (~70 MB) downloads on first use."""
 
-    def __init__(self, model_name: str) -> None:
+    def __init__(self, model_name: str, cache_dir: Path | None = None) -> None:
+        # Windows can't use symlinks without Developer Mode; silence that harmless warning
+        os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
         from fastembed import TextEmbedding  # imported here because it is slow to import
 
-        self._model = TextEmbedding(model_name=model_name)
+        self._model = TextEmbedding(
+            model_name=model_name,
+            cache_dir=str(cache_dir) if cache_dir else None,
+        )
         self._cache: dict[str, np.ndarray] = {}
 
     def embed(self, texts: list[str]) -> np.ndarray:

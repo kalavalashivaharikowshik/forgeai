@@ -21,7 +21,7 @@ from forgeai.core.retrieval.search import (
 def get_embedder(settings: Settings | None = None) -> Embedder:
     """Create the real embedder chosen in settings."""
     settings = settings or get_settings()
-    return FastEmbedder(settings.embedding_model)
+    return FastEmbedder(settings.embedding_model, cache_dir=settings.cache_dir / "fastembed")
 
 
 __all__ = [
