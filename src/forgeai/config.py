@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     generator_model: str = "qwen2.5:7b-instruct"
     judge_model: str = "llama3.1:8b"  # different model family than the generator, on purpose
     groq_api_key: SecretStr | None = None
+    llm_timeout_s: float = Field(default=300.0, gt=0)  # local CPU models can be slow
+    llm_max_retries: int = Field(default=2, ge=0, le=5)  # self-repair attempts for bad JSON
 
     # --- Factory rules (from the assignment) ---
     max_iterations: int = Field(default=3, ge=1, le=3)

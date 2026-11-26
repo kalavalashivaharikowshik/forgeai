@@ -1,0 +1,153 @@
+"""Unit tests for the LLM layer. No real LLM or internet needed."""
+
+import json
+
+import httpx
+import pytest
+from pydantic import BaseModel
+
+from forgeai.config import Settings
+from forgeai.core.llm import (
+    FakeLLM,
+    GroqClient,
+    LLMError,
+    Message,
+    OllamaClient,
+    extract_json,
+    generate_structured,
+    get_llm,
+)
+
+
+class CityInfo(BaseModel):
+    city: str
+    population: int
+
+
+VALID_JSON = '{"city": "Chennai", "population": 7000000}'
+
+
+# ---------- extract_json ----------
+def test_extract_json_plain():
+    assert extract_json(VALID_JSON) == VALID_JSON
+
+
+def test_extract_json_from_code_fence():
+    text = f"Sure! Here it is:\n```json\n{VALID_JSON}\n```\nHope this helps."
+    assert extract_json(text) == VALID_JSON
+
+
+def test_extract_json_ignores_chatter():
+    assert extract_json(f"Answer: {VALID_JSON} -- done") == VALID_JSON
+
+
+def test_extract_json_raises_when_missing():
+    with pytest.raises(ValueError):
+        extract_json("I don't know.")
+
+
+# ---------- generate_structured ----------
+def test_generate_structured_success_first_try():
+    llm = FakeLLM([VALID_JSON])
+    result = generate_structured(llm, system="sys", user="q", schema=CityInfo, model="m")
+    assert result == CityInfo(city="Chennai", population=7000000)
+    assert len(llm.calls) == 1
+
+
+def test_generate_structured_repairs_bad_output():
+    llm = FakeLLM(['{"city": "Chennai", "population": "lots"}', VALID_JSON])
+    result = generate_structured(llm, system="sys", user="q", schema=CityInfo, model="m")
+    assert result.population == 7000000
+    assert len(llm.calls) == 2
+    # The second request must show the model its own error
+    assert "invalid" in llm.calls[1][-1].content
+
+
+def test_generate_structured_gives_up_after_retries():
+    llm = FakeLLM(["nope", "still nope", "never"])
+    with pytest.raises(LLMError, match="CityInfo"):
+        generate_structured(llm, system="sys", user="q", schema=CityInfo, model="m", max_retries=2)
+    assert len(llm.calls) == 3
+
+
+def test_usage_tracker_counts_calls_and_tokens():
+    llm = FakeLLM(["one two three", "four"])
+    llm.chat([Message("user", "hi")], "m")
+    llm.chat([Message("user", "hi")], "m")
+    assert llm.usage.calls == 2
+    assert llm.usage.prompt_tokens == 20
+    assert llm.usage.completion_tokens == 4
+    assert llm.usage.total_tokens == 24
+
+
+# ---------- OllamaClient (fake HTTP server) ----------
+def test_ollama_client_sends_schema_and_parses_reply():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/api/chat"
+        body = json.loads(request.content)
+        assert body["stream"] is False
+        assert body["format"] == {"type": "object"}
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": '{"ok": true}'},
+                "prompt_eval_count": 12,
+                "eval_count": 5,
+            },
+        )
+
+    llm = OllamaClient("http://test", transport=httpx.MockTransport(handler))
+    response = llm.chat([Message("user", "hi")], "qwen", json_schema={"type": "object"})
+    assert response.text == '{"ok": true}'
+    assert response.prompt_tokens == 12
+    assert response.completion_tokens == 5
+
+
+def test_ollama_missing_model_gives_clear_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404, json={"error": "model 'nope' not found"})
+
+    llm = OllamaClient("http://test", transport=httpx.MockTransport(handler))
+    with pytest.raises(LLMError, match="not found"):
+        llm.chat([Message("user", "hi")], "nope")
+
+
+def test_ollama_unreachable_gives_clear_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("connection refused")
+
+    llm = OllamaClient("http://test", transport=httpx.MockTransport(handler))
+    with pytest.raises(LLMError, match="Is Ollama running"):
+        llm.chat([Message("user", "hi")], "qwen")
+
+
+# ---------- GroqClient (fake HTTP server) ----------
+def test_groq_retries_after_rate_limit():
+    attempts = {"count": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            return httpx.Response(429, headers={"retry-after": "0"})
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": "hello"}}],
+                "usage": {"prompt_tokens": 3, "completion_tokens": 1},
+            },
+        )
+
+    llm = GroqClient("fake-key", transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    response = llm.chat([Message("user", "hi")], "llama")
+    assert response.text == "hello"
+    assert attempts["count"] == 2
+
+
+# ---------- get_llm factory ----------
+def test_get_llm_returns_ollama_by_default():
+    assert isinstance(get_llm(Settings(_env_file=None)), OllamaClient)
+
+
+def test_get_llm_groq_requires_api_key():
+    with pytest.raises(LLMError, match="GROQ_API_KEY"):
+        get_llm(Settings(_env_file=None, llm_provider="groq"))
