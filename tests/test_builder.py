@@ -104,6 +104,14 @@ def test_load_prompt_missing_file_raises():
         load_prompt("does_not_exist")
 
 
+def test_every_prompt_file_loads():
+    prompt_files = sorted((PROJECT_ROOT / "prompts").glob("*.md"))
+    assert len(prompt_files) >= 3
+    for path in prompt_files:
+        text = load_prompt(path.stem, max_questions=5)
+        assert "$" not in text, f"Unfilled placeholder in {path.name}"
+
+
 # ---------- interviewer ----------
 def test_generate_questions_never_exceeds_the_limit():
     llm = FakeLLM([QUESTIONS_JSON])

@@ -1,55 +1,35 @@
 {
   "questions": [
     {
-      "question": "Should the assistant provide answers about employee salary details, and if so, what source documents cover salary policies?",
-      "why": "The brief requests salary questions but the provided documents do not mention salary information.",
-      "default_answer": "No salary details are required; the assistant should respond that salary information is not covered by the documents."
+      "question": "Should the assistant provide answers about salary details even though no salary policy documents are provided?",
+      "why": "The brief requests salary answers but the document set lacks salary information.",
+      "default_answer": "The assistant should indicate that salary details are not covered by the provided documents and cannot be answered."
     },
     {
-      "question": "What tone and formality level should the assistant use when responding to shore staff HR queries?",
-      "why": "Clarifying tone ensures responses match the company's communication style.",
-      "default_answer": "Professional and courteous, using formal business language."
+      "question": "Is the travel policy considered in scope for answering HR questions for shore staff?",
+      "why": "Clarifies whether to include travel policy content when responding to HR queries.",
+      "default_answer": "Travel policy is out of scope for HR policy questions unless the user explicitly asks about travel reimbursements."
     },
     {
-      "question": "Are there any HR topics (e.g., benefits, performance reviews) that should be explicitly excluded from the assistant's scope?",
-      "why": "Defining out‑of‑scope topics prevents the assistant from attempting to answer unsupported questions.",
-      "default_answer": "Only leave and holiday policies are in scope; other HR topics are out of scope."
-    },
-    {
-      "question": "Should the assistant reference the holiday calendar for all leave‑related queries, even when the question pertains to personal leave balances?",
-      "why": "Understanding whether to integrate holiday data into leave answers affects response accuracy.",
-      "default_answer": "Yes, the assistant should incorporate holiday calendar information where relevant."
-    },
-    {
-      "question": "Is the assistant allowed to direct users to the travel policy document for travel‑related HR questions, or should it treat travel queries as out of scope?",
-      "why": "The brief mentions travel policy in the document map, but it's unclear if travel questions are expected.",
-      "default_answer": "Travel queries are out of scope; the assistant should politely indicate that."
+      "question": "What tone should the assistant use when responding to shore staff HR queries?",
+      "why": "Ensures responses match the desired formality and style.",
+      "default_answer": "Use a professional, friendly, and concise tone appropriate for internal HR communications."
     }
   ],
   "answers": [
     {
-      "question": "Should the assistant provide answers about employee salary details, and if so, what source documents cover salary policies?",
-      "answer": "No salary details are required; the assistant should respond that salary information is not covered by the documents.",
+      "question": "Should the assistant provide answers about salary details even though no salary policy documents are provided?",
+      "answer": "The assistant should indicate that salary details are not covered by the provided documents and cannot be answered.",
       "assumed": true
     },
     {
-      "question": "What tone and formality level should the assistant use when responding to shore staff HR queries?",
-      "answer": "Professional and courteous, using formal business language.",
+      "question": "Is the travel policy considered in scope for answering HR questions for shore staff?",
+      "answer": "Travel policy is out of scope for HR policy questions unless the user explicitly asks about travel reimbursements.",
       "assumed": true
     },
     {
-      "question": "Are there any HR topics (e.g., benefits, performance reviews) that should be explicitly excluded from the assistant's scope?",
-      "answer": "Only leave and holiday policies are in scope; other HR topics are out of scope.",
-      "assumed": true
-    },
-    {
-      "question": "Should the assistant reference the holiday calendar for all leave‑related queries, even when the question pertains to personal leave balances?",
-      "answer": "Yes, the assistant should incorporate holiday calendar information where relevant.",
-      "assumed": true
-    },
-    {
-      "question": "Is the assistant allowed to direct users to the travel policy document for travel‑related HR questions, or should it treat travel queries as out of scope?",
-      "answer": "Travel queries are out of scope; the assistant should politely indicate that.",
+      "question": "What tone should the assistant use when responding to shore staff HR queries?",
+      "answer": "Use a professional, friendly, and concise tone appropriate for internal HR communications.",
       "assumed": true
     }
   ]

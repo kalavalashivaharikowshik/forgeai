@@ -15,3 +15,4 @@ Rules:
   legal or medical advice, anything the requester excluded).
 - A topic must never appear in both lists.
 - Base everything on the brief and the interview. Do not invent features nobody asked for.
+- If an interview answer is marked "(assumed default)" and conflicts with the brief, follow the brief.

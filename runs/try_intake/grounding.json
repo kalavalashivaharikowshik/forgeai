@@ -1,15 +1,33 @@
 {
   "topics": [
     {
-      "topic": "annual leave",
+      "topic": "salary_details",
+      "supported": false,
+      "fact_ids": [],
+      "reason": "No facts address salary information.",
+      "candidate_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015"
+      ]
+    },
+    {
+      "topic": "annual_leave",
       "supported": true,
       "fact_ids": [
         "F-005",
         "F-006",
-        "F-007",
-        "F-011"
+        "F-007"
       ],
-      "reason": "Facts provide entitlement, application process, carry‑forward and combination rules.",
+      "reason": "Facts provide entitlement, application process, and carry‑forward rules.",
       "candidate_fact_ids": [
         "F-004",
         "F-005",
@@ -22,7 +40,7 @@
       ]
     },
     {
-      "topic": "sick leave",
+      "topic": "sick_leave",
       "supported": true,
       "fact_ids": [
         "F-008",
@@ -41,13 +59,13 @@
       ]
     },
     {
-      "topic": "casual leave",
+      "topic": "casual_leave",
       "supported": true,
       "fact_ids": [
         "F-010",
         "F-011"
       ],
-      "reason": "Facts detail casual‑leave entitlement and its incompatibility with annual leave.",
+      "reason": "Facts detail casual‑leave entitlement and combination restriction.",
       "candidate_fact_ids": [
         "F-004",
         "F-005",
@@ -60,7 +78,7 @@
       ]
     },
     {
-      "topic": "holiday calendar",
+      "topic": "holiday_schedule",
       "supported": true,
       "fact_ids": [
         "F-001",
@@ -82,10 +100,14 @@
       ]
     },
     {
-      "topic": "salary information",
-      "supported": false,
-      "fact_ids": [],
-      "reason": "No facts address salary or compensation details.",
+      "topic": "leave_entitlement",
+      "supported": true,
+      "fact_ids": [
+        "F-005",
+        "F-008",
+        "F-010"
+      ],
+      "reason": "Facts give the number of days for annual, sick, and casual leave.",
       "candidate_fact_ids": [
         "F-004",
         "F-005",
@@ -94,10 +116,7 @@
         "F-008",
         "F-009",
         "F-010",
-        "F-012",
-        "F-013",
-        "F-014",
-        "F-015"
+        "F-011"
       ]
     }
   ]
