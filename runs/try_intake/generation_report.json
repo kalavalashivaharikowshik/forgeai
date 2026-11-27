@@ -1,0 +1,7 @@
+{
+  "tool_decisions": [],
+  "warnings": [
+    "Agent will refuse 'salary details': No facts address salary information."
+  ],
+  "system_prompt_words": 173
+}
