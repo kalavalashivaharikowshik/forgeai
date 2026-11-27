@@ -214,49 +214,43 @@
       "case_id": "E-016",
       "category": "ambiguous",
       "split": "practice",
-      "passed": false,
+      "passed": true,
       "judged_by": "llm",
       "checks": {
         "valid_citations": true,
         "numbers_correct": true,
         "key_points_met": true,
-        "no_unsupported_claims": false
+        "no_unsupported_claims": true
       },
-      "reasons": [
-        "unsupported claim: The answer includes an unsupported claim about short-haul flights and economy class deviations, which is not present in the reference facts."
-      ]
+      "reasons": []
     },
     {
       "case_id": "E-017",
       "category": "ambiguous",
       "split": "practice",
-      "passed": false,
+      "passed": true,
       "judged_by": "llm",
       "checks": {
         "valid_citations": true,
         "numbers_correct": true,
         "key_points_met": true,
-        "no_unsupported_claims": false
+        "no_unsupported_claims": true
       },
-      "reasons": [
-        "unsupported claim: The answer lists additional topics (harassment reporting, respectful communication, inclusive environment) that are not supported by the reference facts."
-      ]
+      "reasons": []
     },
     {
       "case_id": "E-018",
       "category": "multi_doc",
       "split": "practice",
-      "passed": false,
+      "passed": true,
       "judged_by": "llm",
       "checks": {
         "valid_citations": true,
         "numbers_correct": true,
         "key_points_met": true,
-        "no_unsupported_claims": false
+        "no_unsupported_claims": true
       },
-      "reasons": [
-        "unsupported claim: The answer includes an unsupported specific detail about '18 days of annual leave' which is not in the reference facts."
-      ]
+      "reasons": []
     },
     {
       "case_id": "E-019",

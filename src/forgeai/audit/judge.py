@@ -24,15 +24,19 @@ class JudgeItem:
     facts: list[str]
     key_points: list[str]
     answer: str
+    context: tuple[str, ...] = ()  # other facts the agent was shown AND cited
 
 
 def _item_block(number: int, item: JudgeItem) -> str:
     facts = "\n".join(f"- {fact}" for fact in item.facts) or "- (none)"
     points = "\n".join(f"{i}. {point}" for i, point in enumerate(item.key_points, start=1))
-    return (
+    block = (
         f"ITEM {number}\nQUESTION: {item.question}\nREFERENCE FACTS:\n{facts}\n"
-        f"KEY POINTS:\n{points or '(none)'}\nANSWER: {item.answer}"
+        f"KEY POINTS:\n{points or '(none)'}\n"
     )
+    if item.context:
+        block += "CITED CONTEXT:\n" + "\n".join(f"- {fact}" for fact in item.context) + "\n"
+    return block + f"ANSWER: {item.answer}"
 
 
 def judge_items(

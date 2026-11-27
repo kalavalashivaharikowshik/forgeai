@@ -46,6 +46,16 @@ def _fact_texts(case: EvalCase, ledger: FactLedger) -> list[str]:
     return [fact.text for fid in case.expected_fact_ids if (fact := ledger.get(fid))]
 
 
+def _cited_context(case: EvalCase, trace: AgentTrace, ledger: FactLedger) -> tuple[str, ...]:
+    """Facts the agent cited beyond the expected ones: true document content, not inventions."""
+    expected = set(case.expected_fact_ids)
+    return tuple(
+        fact.text
+        for fid in trace.cited_fact_ids
+        if fid not in expected and (fact := ledger.get(fid)) is not None
+    )
+
+
 def grade_cases(
     cases: list[EvalCase],
     traces: list[AgentTrace],
@@ -63,6 +73,7 @@ def grade_cases(
             facts=_fact_texts(cases[i], ledger),
             key_points=cases[i].key_points,
             answer=traces[i].answer,
+            context=_cited_context(cases[i], traces[i], ledger),
         )
         for i in pending
     ]
@@ -107,8 +118,8 @@ def grade_cases(
     return results
 
 
-def _rate(results: list[CaseResult]) -> float:
-    return round(sum(r.passed for r in results) / len(results), 3) if results else 0.0
+def _rate(results: list[CaseResult]) -> float | None:
+    return round(sum(r.passed for r in results) / len(results), 3) if results else None
 
 
 def summarize(
@@ -143,7 +154,7 @@ def summarize(
         agent_version=version,
         total=len(results),
         passed=sum(r.passed for r in results),
-        score=_rate(results),
+        score=_rate(results) or 0.0,
         practice_score=_rate([r for r in results if r.split == EvalSplit.PRACTICE]),
         hidden_score=_rate([r for r in results if r.split == EvalSplit.HIDDEN]),
         by_category=by_category,
@@ -162,14 +173,17 @@ def evaluate_agent(
     *,
     llm: LLMClient,
     settings: Settings,
+    calibration: Calibration | None = None,
     progress: Progress | None = None,
 ) -> Evaluation:
+    """Pass an existing calibration to reuse it (the judge does not change between versions)."""
     traces = run_exam(runner, eval_set, progress)
     tokens_before = llm.usage.total_tokens
     judge = {"llm": llm, "model": settings.judge_model, "max_retries": settings.llm_max_retries}
-    calibration = calibrate(
-        eval_set.cases, ledger, threshold=settings.judge_trust_threshold, **judge
-    )
+    if calibration is None:
+        calibration = calibrate(
+            eval_set.cases, ledger, threshold=settings.judge_trust_threshold, **judge
+        )
     results = grade_cases(eval_set.cases, traces, ledger, **judge)
     scorecard = summarize(
         results,
@@ -182,8 +196,8 @@ def evaluate_agent(
     return Evaluation(traces=traces, results=results, calibration=calibration, scorecard=scorecard)
 
 
-def save_evaluation(evaluation: Evaluation, run_dir: Path) -> Path:
-    folder = run_dir / f"eval_v{evaluation.scorecard.agent_version}"
+def save_evaluation(evaluation: Evaluation, run_dir: Path, name: str | None = None) -> Path:
+    folder = run_dir / (name or f"eval_v{evaluation.scorecard.agent_version}")
     TraceLog(traces=evaluation.traces).save(folder / "traces.json")
     ResultLog(results=evaluation.results).save(folder / "results.json")
     evaluation.calibration.save(folder / "calibration.json")

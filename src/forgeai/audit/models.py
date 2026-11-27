@@ -55,8 +55,8 @@ class Scorecard(ForgeModel):
     total: int
     passed: int
     score: float
-    practice_score: float
-    hidden_score: float
+    practice_score: float | None
+    hidden_score: float | None
     by_category: dict[str, CategoryScore] = Field(default_factory=dict)
     judge_agreement: float
     judge_trusted: bool

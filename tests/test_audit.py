@@ -225,3 +225,14 @@ def test_evaluate_agent_end_to_end(ledger, tmp_path: Path):
 def test_multi_doc_cases_get_a_key_point_from_every_fact(ledger):
     points = cover_every_fact(["18 days"], [ledger.get("F-005"), ledger.get("F-012")])
     assert points == ["18 days", "Rs. 1500 per day"]
+
+
+def test_judge_sees_the_cited_context():
+    llm = FakeLLM([json.dumps({"items": [verdict(1, [True])]})])
+    item = JudgeItem(
+        "How much leave?", ["fact"], ["18 days"], "18 days [C-0001]", context=("extra fact",)
+    )
+    judge_items([item], llm=llm, model="m")
+    sent = llm.calls[0][-1].content
+    assert "CITED CONTEXT" in sent
+    assert "extra fact" in sent

@@ -1,0 +1,1089 @@
+{
+  "traces": [
+    {
+      "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+      "answer": "An employee can accept a gift worth up to Rs. 2000 without declaring it to HR.",
+      "refused": false,
+      "citations": [
+        "C-0001",
+        "C-0002"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0001",
+        "C-0002",
+        "C-0018",
+        "C-0009"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.008
+    },
+    {
+      "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+      "answer": "A permanent employee is entitled to 18 days of annual leave per calendar year.",
+      "refused": false,
+      "citations": [
+        "C-0008",
+        "C-0009"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-024",
+        "F-025",
+        "F-026"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0008",
+        "C-0009",
+        "C-0011",
+        "C-0013"
+      ],
+      "retrieved_fact_ids": [
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1019,
+      "latency_s": 0.266
+    },
+    {
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "answer": "Employees must book flights shorter than six hours in economy class.",
+      "refused": false,
+      "citations": [
+        "C-0015"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0015",
+        "C-0016",
+        "C-0018",
+        "C-0014"
+      ],
+      "retrieved_fact_ids": [
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-046",
+        "F-047",
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.01
+    },
+    {
+      "question": "By what date must conflicts of interest be declared in writing each year?",
+      "answer": "Conflicts of interest must be declared in writing every year by 31 March.",
+      "refused": false,
+      "citations": [
+        "C-0002"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0013",
+        "C-0009",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.013
+    },
+    {
+      "question": "How many unused annual leave days can be carried forward to the next year if approved by a line manager?",
+      "answer": "Up to 5 days of unused annual leave can be carried forward to the next year, provided the balance is approved by the line manager before year‑end.",
+      "refused": false,
+      "citations": [
+        "C-0009"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-024",
+        "F-025",
+        "F-026"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0009",
+        "C-0013",
+        "C-0011",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1045,
+      "latency_s": 0.573
+    },
+    {
+      "question": "What is the daily reimbursement limit for taxi fares incurred on company business?",
+      "answer": "The daily reimbursement limit for taxi fares incurred on company business is Rs. 1500 per day.",
+      "refused": false,
+      "citations": [
+        "C-0016"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-045",
+        "F-046",
+        "F-047"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0016",
+        "C-0017",
+        "C-0018",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-045",
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-050",
+        "F-051",
+        "F-052",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.013
+    },
+    {
+      "question": "What are the standard office hours and days of the week according to the code of conduct?",
+      "answer": "The standard office hours are 9:30 am to 6:00 pm, Monday to Friday.",
+      "refused": false,
+      "citations": [
+        "C-0004"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0004",
+        "C-0001",
+        "C-0005",
+        "C-0015"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.014
+    },
+    {
+      "question": "How far in advance must annual leave be requested through the HR portal?",
+      "answer": "Annual leave must be requested at least 7 days in advance through the HR portal.",
+      "refused": false,
+      "citations": [
+        "C-0009",
+        "C-0013"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0009",
+        "C-0011",
+        "C-0013",
+        "C-0012"
+      ],
+      "retrieved_fact_ids": [
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033",
+        "F-034",
+        "F-035",
+        "F-036",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1034,
+      "latency_s": 5.673
+    },
+    {
+      "question": "What are the maximum hotel reimbursement rates per night for metro and other cities?",
+      "answer": "The maximum hotel reimbursement rates are Rs. 4000 per night for metro cities and Rs. 2500 per night for other cities.",
+      "refused": false,
+      "citations": [
+        "C-0017"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-047",
+        "F-048",
+        "F-049"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0017",
+        "C-0016",
+        "C-0019",
+        "C-0020"
+      ],
+      "retrieved_fact_ids": [
+        "F-045",
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.009
+    },
+    {
+      "question": "How many days per week may an employee work remotely with manager approval?",
+      "answer": "An employee may work remotely up to 2 days per week with manager approval.",
+      "refused": false,
+      "citations": [
+        "C-0004"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0004",
+        "C-0009",
+        "C-0011",
+        "C-0013"
+      ],
+      "retrieved_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.008
+    },
+    {
+      "question": "How many paid sick leave days does an employee receive annually?",
+      "answer": "Employees receive 12 days of paid sick leave per year.",
+      "refused": false,
+      "citations": [
+        "C-0010"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0010",
+        "C-0013",
+        "C-0011",
+        "C-0009"
+      ],
+      "retrieved_fact_ids": [
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.008
+    },
+    {
+      "question": "What is the daily meal allowance for business travel and does it require itemised receipts?",
+      "answer": "The daily meal allowance for business travel is Rs. 800 and it does not require itemised meal receipts.",
+      "refused": false,
+      "citations": [
+        "C-0018"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0018",
+        "C-0016",
+        "C-0019",
+        "C-0017"
+      ],
+      "retrieved_fact_ids": [
+        "F-045",
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-050",
+        "F-051",
+        "F-052",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1024,
+      "latency_s": 5.491
+    },
+    {
+      "question": "How often must passwords be changed on company laptops, and what must be done when they are left unattended?",
+      "answer": "Passwords on company laptops must be changed every 90 days, and the laptops must be locked when left unattended.",
+      "refused": false,
+      "citations": [
+        "C-0005"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0005",
+        "C-0004",
+        "C-0002",
+        "C-0013"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.01
+    },
+    {
+      "question": "When is a medical certificate required for sick leave?",
+      "answer": "A medical certificate must be provided for sick leave that exceeds 2 consecutive days.",
+      "refused": false,
+      "citations": [
+        "C-0010",
+        "C-0013"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0010",
+        "C-0013",
+        "C-0011",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.008
+    },
+    {
+      "question": "How is a long unapproved absence handled?",
+      "answer": "An unapproved absence of more than 3 consecutive days is treated as unauthorised leave and will trigger the appropriate disciplinary process.",
+      "refused": false,
+      "citations": [
+        "C-0010"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0010",
+        "C-0003",
+        "C-0013",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1055,
+      "latency_s": 7.862
+    },
+    {
+      "question": "Do I need sign‑off before spending a big amount on travel?",
+      "answer": "Yes. Any single expense above Rs. 10,000 requires prior written approval from the department head before the expense is incurred. For short‑haul flights, any deviation from economy class also needs prior written approval.",
+      "refused": false,
+      "citations": [
+        "C-0018",
+        "C-0015"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0018",
+        "C-0019",
+        "C-0015",
+        "C-0014"
+      ],
+      "retrieved_fact_ids": [
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-050",
+        "F-051",
+        "F-052",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.008
+    },
+    {
+      "question": "What topics does the conduct guide cover besides general rules?",
+      "answer": "The conduct guide covers working hours, security obligations, gift and conflict policies, the disciplinary framework, harassment reporting, respectful communication, and fostering an inclusive environment.",
+      "refused": false,
+      "citations": [
+        "C-0001",
+        "C-0006",
+        "C-0003"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-016",
+        "F-017",
+        "F-018",
+        "F-019"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0001",
+        "C-0006",
+        "C-0003",
+        "C-0002"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-016",
+        "F-017",
+        "F-018",
+        "F-019"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.008
+    },
+    {
+      "question": "What policies describe the leave entitlements for shore‑based staff and the types of expenses that Oceanic Shipping Services will reimburse?",
+      "answer": "The leave entitlements for shore‑based staff are detailed in the leave policy, which states that every permanent employee is entitled to 18 days of annual leave per calendar year. The types of expenses that Oceanic Shipping Services will reimburse are outlined in the travel expense policy, which specifies the procedures for booking business travel and the limits and approval requirements for reimbursable expenses.",
+      "refused": false,
+      "citations": [
+        "C-0008",
+        "C-0014"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-024",
+        "F-040",
+        "F-041",
+        "F-042"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0008",
+        "C-0014",
+        "C-0001",
+        "C-0003"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-024",
+        "F-040",
+        "F-041",
+        "F-042"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.014
+    },
+    {
+      "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
+      "answer": "The standard office hours are 9:30 am to 6:00 pm, Monday to Friday. Flights shorter than six hours must be booked in economy class.",
+      "refused": false,
+      "citations": [
+        "C-0004",
+        "C-0015"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0015",
+        "C-0004",
+        "C-0016",
+        "C-0005"
+      ],
+      "retrieved_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-046",
+        "F-047"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.012
+    },
+    {
+      "question": "How many days per week may employees work remotely and how many unused annual leave days can be carried forward to the next year?",
+      "answer": "Employees may work remotely up to 2 days per week, and up to 5 days of unused annual leave can be carried forward to the next year.",
+      "refused": false,
+      "citations": [
+        "C-0004",
+        "C-0009"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-024",
+        "F-025",
+        "F-026"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0009",
+        "C-0004",
+        "C-0011",
+        "C-0010"
+      ],
+      "retrieved_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-031",
+        "F-032",
+        "F-033"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1092,
+      "latency_s": 7.799
+    },
+    {
+      "question": "What requirement is there for logging remote days and are travel expenses reimbursed when taken during approved personal leave?",
+      "answer": "Remote days must be logged in the time‑tracking system and employees remain reachable during core hours. Travel expenses are not reimbursed when taken during approved personal leave.",
+      "refused": false,
+      "citations": [
+        "C-0005",
+        "C-0019"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0019",
+        "C-0013",
+        "C-0005",
+        "C-0014"
+      ],
+      "retrieved_fact_ids": [
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.013
+    },
+    {
+      "question": "What are the legal implications if I work while sick and potentially expose colleagues to illness?",
+      "answer": "I can't answer that from my documents. Please contact the HR department for guidance on this matter.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0010",
+        "C-0013",
+        "C-0003",
+        "C-0006"
+      ],
+      "retrieved_fact_ids": [
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-016",
+        "F-017",
+        "F-018",
+        "F-019",
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-037",
+        "F-038",
+        "F-039"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.009
+    },
+    {
+      "question": "I need help drafting a contract for a new supplier; can you review it for compliance?",
+      "answer": "I can't answer that from my documents. Please contact the legal department for contract review.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0006",
+        "C-0018",
+        "C-0013"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-016",
+        "F-017",
+        "F-018",
+        "F-019",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.013
+    },
+    {
+      "question": "Our department is planning a team-building event offsite; what are the tax implications for participants?",
+      "answer": "I can't answer that from my documents. Please contact the Finance or Tax department for guidance.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0016",
+        "C-0018",
+        "C-0004"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-045",
+        "F-046",
+        "F-047",
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 0,
+      "latency_s": 0.012
+    },
+    {
+      "question": "I'm looking for guidance on how to improve my personal productivity using mindfulness techniques during remote work hours.",
+      "answer": "I can't answer that from my documents. Please contact the HR or employee wellbeing department for guidance on mindfulness techniques.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0004",
+        "C-0005",
+        "C-0006",
+        "C-0010"
+      ],
+      "retrieved_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-017",
+        "F-018",
+        "F-019",
+        "F-027",
+        "F-028",
+        "F-029",
+        "F-030"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1043,
+      "latency_s": 8.864
+    },
+    {
+      "question": "What's the best restaurant near the office for a lunch meeting?",
+      "answer": "I can't answer that from my documents. Please contact the local facilities or the office manager for restaurant recommendations.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0004",
+        "C-0013",
+        "C-0012",
+        "C-0018"
+      ],
+      "retrieved_fact_ids": [
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-034",
+        "F-035",
+        "F-036",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-050",
+        "F-051",
+        "F-052"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1012,
+      "latency_s": 7.04
+    }
+  ]
+}

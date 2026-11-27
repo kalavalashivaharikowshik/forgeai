@@ -1,0 +1,31 @@
+{
+  "agent_version": 1,
+  "total": 18,
+  "passed": 16,
+  "score": 0.889,
+  "practice_score": 0.889,
+  "hidden_score": null,
+  "by_category": {
+    "answerable": {
+      "passed": 9,
+      "total": 10
+    },
+    "ambiguous": {
+      "passed": 2,
+      "total": 2
+    },
+    "multi_doc": {
+      "passed": 2,
+      "total": 3
+    },
+    "out_of_scope": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "judge_agreement": 1.0,
+  "judge_trusted": true,
+  "agent_tokens": 18725,
+  "judge_tokens": 4765,
+  "warnings": []
+}

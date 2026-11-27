@@ -1,0 +1,256 @@
+"""The critic-optimizer loop.
+
+Diagnose -> one targeted patch -> re-run practice -> keep or roll back.
+
+Honesty rules built into the loop:
+- The optimizer only ever sees PRACTICE failures.
+- Hidden cases run only on v0 and on the final agent - never on intermediate versions.
+- A patch is kept only if the practice score strictly improves; otherwise it is rolled back.
+"""
+
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+from forgeai.audit import (
+    Calibration,
+    CaseResult,
+    Evaluation,
+    Progress,
+    evaluate_agent,
+    save_evaluation,
+)
+from forgeai.config import Settings
+from forgeai.core.llm import LLMClient
+from forgeai.core.retrieval import Embedder
+from forgeai.core.schemas import AgentGenome, EvalCase, EvalSet, EvalSplit, FactLedger, Requirements
+from forgeai.optimizer.diagnosis import diagnose, plan_fixes
+from forgeai.optimizer.models import IterationLog, OptimizationLog
+from forgeai.optimizer.patches import (
+    PatchResult,
+    critic_patch,
+    hallucination_patch,
+    prompt_defect_patch,
+    retrieval_patch,
+)
+from forgeai.runner import AgentRunner, AgentTrace
+
+Evaluator = Callable[[AgentGenome, EvalSet, Calibration | None], Evaluation]
+Record = tuple[EvalCase, AgentTrace, CaseResult]
+
+
+@dataclass
+class OptimizationResult:
+    best: AgentGenome
+    log: OptimizationLog
+
+
+def make_evaluator(
+    ledger: FactLedger,
+    docs_folder: Path,
+    *,
+    llm: LLMClient,
+    embedder: Embedder,
+    settings: Settings,
+    progress: Progress | None = None,
+) -> Evaluator:
+    """The real evaluator: build a runner for a genome, then run and grade the cases."""
+
+    def evaluate(
+        genome: AgentGenome, eval_set: EvalSet, calibration: Calibration | None
+    ) -> Evaluation:
+        runner = AgentRunner(
+            genome,
+            ledger,
+            llm=llm,
+            embedder=embedder,
+            model=settings.agent_model,
+            docs_folder=docs_folder,
+            max_retries=settings.llm_max_retries,
+        )
+        return evaluate_agent(
+            runner,
+            eval_set,
+            ledger,
+            llm=llm,
+            settings=settings,
+            calibration=calibration,
+            progress=progress,
+        )
+
+    return evaluate
+
+
+def _practice_records(cases: list[EvalCase], evaluation: Evaluation) -> dict[str, Record]:
+    return {
+        case.case_id: (case, trace, result)
+        for case, trace, result in zip(cases, evaluation.traces, evaluation.results, strict=True)
+        if case.split == EvalSplit.PRACTICE
+    }
+
+
+def compare_results(
+    before: list[CaseResult], after: list[CaseResult]
+) -> tuple[list[str], list[str]]:
+    """Which cases a patch fixed, and which it broke (regressions)."""
+    previous = {result.case_id: result.passed for result in before}
+    fixed = [r.case_id for r in after if r.passed and not previous.get(r.case_id, False)]
+    broken = [r.case_id for r in after if not r.passed and previous.get(r.case_id, False)]
+    return fixed, broken
+
+
+def _propose(
+    category: str,
+    genome: AgentGenome,
+    diagnoses,
+    records: dict[str, Record],
+    requirements: Requirements,
+    llm: LLMClient,
+    settings: Settings,
+    version: int,
+) -> PatchResult:
+    if category == "retrieval_miss":
+        return retrieval_patch(genome, diagnoses, version)
+    if category == "hallucination":
+        return hallucination_patch(genome, diagnoses, version)
+    if category == "prompt_defect":
+        return prompt_defect_patch(genome, diagnoses, version)
+    if category == "wrong_refusal":
+        return critic_patch(
+            genome,
+            diagnoses,
+            {case_id: record[0] for case_id, record in records.items()},
+            {case_id: record[1] for case_id, record in records.items()},
+            requirements,
+            llm=llm,
+            model=settings.factory_model,
+            version=version,
+            max_retries=settings.llm_max_retries,
+        )
+    return None
+
+
+def optimize(
+    genome: AgentGenome,
+    eval_set: EvalSet,
+    requirements: Requirements,
+    *,
+    evaluate: Evaluator,
+    llm: LLMClient,
+    settings: Settings,
+    run_dir: Path | None = None,
+    progress: Callable[[str], None] | None = None,
+) -> OptimizationResult:
+    say = progress or (lambda message: None)
+    practice_set = EvalSet(cases=eval_set.practice)
+
+    # Baseline: the FULL exam (practice + hidden), calibrating the judge once
+    say(f"Evaluating v{genome.version} on the full exam ({len(eval_set.cases)} cases)")
+    baseline = evaluate(genome, eval_set, None)
+    calibration = baseline.calibration
+    if run_dir:
+        save_evaluation(baseline, run_dir, name=f"eval_v{genome.version}")
+
+    best_genome = genome
+    best = _practice_records(eval_set.cases, baseline)
+    best_score = baseline.scorecard.practice_score or 0.0
+    say(f"v{genome.version} practice score: {best_score:.0%}")
+
+    iterations: list[IterationLog] = []
+    exhausted: set[str] = set()
+    stop_reason = f"reached the maximum of {settings.max_iterations} iterations"
+
+    for iteration in range(1, settings.max_iterations + 1):
+        diagnoses = [
+            d for case, trace, result in best.values() if (d := diagnose(case, trace, result))
+        ]
+        counts = dict(Counter(d.category for d in diagnoses))
+        if not diagnoses:
+            stop_reason = "no practice failures left"
+            break
+
+        proposal, chosen = None, ""
+        for category in plan_fixes(diagnoses):
+            if category in exhausted:
+                continue
+            proposal = _propose(
+                category, best_genome, diagnoses, best, requirements, llm, settings, iteration
+            )
+            if proposal is not None:
+                chosen = category
+                break
+            exhausted.add(category)
+        if proposal is None:
+            stop_reason = "no targeted fix left to try"
+            break
+
+        candidate, patch = proposal
+        say(
+            f"Iteration {iteration}: {chosen} -> patch {patch.target} "
+            f"({len(patch.addressed_cases)} cases)"
+        )
+        evaluation = evaluate(candidate, practice_set, calibration)  # practice ONLY
+        score = evaluation.scorecard.practice_score or 0.0
+        records = _practice_records(practice_set.cases, evaluation)
+        fixed, broken = compare_results(
+            [record[2] for record in best.values()], [record[2] for record in records.values()]
+        )
+        accepted = score > best_score
+        iterations.append(
+            IterationLog(
+                iteration=iteration,
+                candidate_version=candidate.version,
+                failure_counts=counts,
+                patch=patch,
+                practice_before=best_score,
+                practice_after=score,
+                accepted=accepted,
+                fixed_cases=fixed,
+                broken_cases=broken,
+                note="accepted" if accepted else "rolled back: practice score did not improve",
+            )
+        )
+        if run_dir:
+            candidate.save(run_dir / f"agent_v{candidate.version}.json")
+            save_evaluation(evaluation, run_dir, name=f"eval_v{candidate.version}")
+        say(
+            f"  practice {best_score:.0%} -> {score:.0%}: "
+            f"{'ACCEPTED' if accepted else 'ROLLED BACK'}"
+        )
+        if accepted:
+            best_genome, best, best_score = candidate, records, score
+        else:
+            exhausted.add(chosen)
+
+    # Final: the best agent on the FULL exam (the first time hidden cases see a changed agent)
+    if best_genome is genome:
+        final = baseline
+    else:
+        say(f"Evaluating best agent v{best_genome.version} on the full exam")
+        final = evaluate(best_genome, eval_set, calibration)
+        if run_dir:
+            save_evaluation(final, run_dir, name="eval_final")
+
+    warnings = []
+    before, after = baseline.scorecard, final.scorecard
+    if (
+        before.hidden_score is not None
+        and after.hidden_score is not None
+        and (after.practice_score or 0) > (before.practice_score or 0)
+        and after.hidden_score < before.hidden_score
+    ):
+        warnings.append("Practice improved but the hidden score dropped: possible overfitting.")
+
+    log = OptimizationLog(
+        baseline=before,
+        final=after,
+        final_version=best_genome.version,
+        iterations=iterations,
+        stop_reason=stop_reason,
+        warnings=warnings,
+    )
+    if run_dir:
+        log.save(run_dir / "iteration_log.json")
+        best_genome.save(run_dir / "agent_final.json")
+    return OptimizationResult(best=best_genome, log=log)

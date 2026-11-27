@@ -18,6 +18,10 @@ from forgeai.ledger import build_ledger_from_folder
 from forgeai.runner import load_runner
 
 
+def pct(value: float | None) -> str:
+    return "n/a" if value is None else f"{value:.0%}"
+
+
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(errors="replace")
     parser = argparse.ArgumentParser(description="Evaluate an agent on its blind exam.")
@@ -59,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"\nScorecard v{card.agent_version}:")
     print(f"  overall:  {card.passed}/{card.total} = {card.score:.0%}")
-    print(f"  practice: {card.practice_score:.0%} | hidden: {card.hidden_score:.0%}")
+    print(f"  practice: {pct(card.practice_score)} | hidden: {pct(card.hidden_score)}")
     categories = ", ".join(f"{k} {v.passed}/{v.total}" for k, v in card.by_category.items())
     print(f"  by category: {categories}")
 

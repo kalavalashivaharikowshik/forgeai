@@ -2,6 +2,7 @@
 
 from forgeai.audit.grader import (
     Evaluation,
+    Progress,
     evaluate_agent,
     grade_cases,
     run_exam,
@@ -31,6 +32,7 @@ from forgeai.audit.rules import RuleCheck, missing_numbers, normalize_answer, nu
 
 __all__ = [
     "CANARY_KINDS",
+    "Progress",
     "Calibration",
     "CanaryResult",
     "CaseResult",
