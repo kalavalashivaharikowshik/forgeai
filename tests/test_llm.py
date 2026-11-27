@@ -152,3 +152,26 @@ def test_get_llm_returns_ollama_when_cache_disabled():
 def test_get_llm_groq_requires_api_key():
     with pytest.raises(LLMError, match="GROQ_API_KEY"):
         get_llm(Settings(_env_file=None, llm_provider="groq"))
+
+
+def test_groq_parse_failure_is_repaired_by_the_retry_loop():
+    replies = iter(
+        [
+            httpx.Response(
+                400,
+                json={
+                    "error": {
+                        "code": "output_parse_failed",
+                        "message": "Parsing failed",
+                        "failed_generation": "Need calculate 3*4=12. Use calculator.",
+                    }
+                },
+            ),
+            httpx.Response(200, json={"choices": [{"message": {"content": VALID_JSON}}]}),
+        ]
+    )
+    llm = GroqClient("key", transport=httpx.MockTransport(lambda request: next(replies)))
+    result = generate_structured(
+        llm, system="s", user="u", schema=CityInfo, model="openai/gpt-oss-20b"
+    )
+    assert result.population == 7000000

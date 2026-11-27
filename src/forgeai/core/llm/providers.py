@@ -62,6 +62,20 @@ class OllamaClient(LLMClient):
         )
 
 
+def _failed_generation(response: httpx.Response) -> str | None:
+    """Groq returns 400 'output_parse_failed' when the model wrote invalid JSON.
+    That is a model mistake our self-repair loop can fix, not a fatal request error."""
+    if response.status_code != 400:
+        return None
+    try:
+        error = response.json().get("error", {})
+    except ValueError:
+        return None
+    if error.get("code") == "output_parse_failed":
+        return str(error.get("failed_generation", ""))
+    return None
+
+
 class GroqClient(LLMClient):
     """Talks to Groq's hosted API, with automatic retry on rate limits (HTTP 429)."""
 
@@ -105,7 +119,12 @@ class GroqClient(LLMClient):
         if json_schema is not None:
             payload["response_format"] = {"type": "json_object"}
 
-        data = self._post_with_retry(payload).json()
+        response = self._post_with_retry(payload)
+        failed = _failed_generation(response)
+        if failed is not None:
+            # Hand the bad output back: generate_structured shows it to the model and asks again
+            return LLMResponse(text=failed, model=model)
+        data = response.json()
         usage = data.get("usage", {})
         return LLMResponse(
             text=data["choices"][0]["message"]["content"],
@@ -125,7 +144,7 @@ class GroqClient(LLMClient):
                 wait_s = float(response.headers.get("retry-after", 2**attempt))
                 self._sleep(wait_s)
                 continue
-            if response.is_error:
+            if response.is_error and _failed_generation(response) is None:
                 raise LLMError(f"Groq returned {response.status_code}: {response.text}")
             return response
         raise LLMError("Groq rate limit: all retries used")

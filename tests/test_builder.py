@@ -228,6 +228,19 @@ def test_guard_treats_missing_verdict_as_unsupported(ledger):
     assert report.topics[0].supported is False
 
 
+def test_guard_shows_candidate_facts_from_every_document(ledger):
+    reply = {
+        "verdicts": [
+            {"topic": "sick leave", "supported": True, "fact_ids": ["F-008"], "reason": "Stated."}
+        ]
+    }
+    report = check_groundability(
+        ["sick leave"], ledger, llm=FakeLLM([json.dumps(reply)]), embedder=HashEmbedder(), model="m"
+    )
+    docs = {ledger.get(fid).source_doc for fid in report.topics[0].candidate_fact_ids}
+    assert docs == {"holiday_calendar.csv", "leave_policy.md", "travel_policy.txt"}
+
+
 def test_uncovered_documents_are_detected(ledger):
     report = GroundingReport(
         topics=[TopicGrounding(topic="sick leave", supported=True, fact_ids=["F-008"], reason="ok")]

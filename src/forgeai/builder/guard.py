@@ -80,6 +80,22 @@ def apply_scope_policy(draft: RequirementsDraft) -> ScopedDraft:
     return ScopedDraft(_unique(must_answer), _unique(must_refuse), notes)
 
 
+def _candidate_fact_ids(retriever: Retriever, topic: str) -> list[str]:
+    """Top chunks for the topic, PLUS the best chunk of every document not yet shown.
+
+    A topic phrased as an activity ("spare parts lookup") may not share words with the
+    document that supports it (catalogue rows). Every document gets a chance to prove support.
+    """
+    ranked = retriever.search(topic, top_k=len(retriever.chunks))
+    chosen = ranked[: GUARD_RETRIEVAL.top_k]
+    shown_docs = {result.chunk.doc_name for result in chosen}
+    for result in ranked[GUARD_RETRIEVAL.top_k :]:
+        if result.chunk.doc_name not in shown_docs:
+            chosen.append(result)
+            shown_docs.add(result.chunk.doc_name)
+    return sorted(retrieved_fact_ids(chosen))
+
+
 def check_groundability(
     topics: list[str],
     ledger: FactLedger,
@@ -96,7 +112,7 @@ def check_groundability(
     candidates: dict[str, list[str]] = {}
     blocks: list[str] = []
     for topic in topics:
-        fact_ids = sorted(retrieved_fact_ids(retriever.search(topic)))
+        fact_ids = _candidate_fact_ids(retriever, topic)
         candidates[topic] = fact_ids
         facts_text = "\n".join(f"  {fid}: {ledger.get(fid).text}" for fid in fact_ids)
         blocks.append(f"TOPIC: {topic}\nCANDIDATE FACTS:\n{facts_text or '  (none found)'}")

@@ -10,6 +10,8 @@ from forgeai.audit import Evaluation
 from forgeai.core.schemas import AgentGenome, EvalSet, EvalSplit, ForgeModel
 from forgeai.optimizer.loop import Evaluator
 
+NOISE_TOLERANCE = 1
+
 
 class ToolAblation(ForgeModel):
     tool: str
@@ -114,14 +116,32 @@ def ablate_tools(
         return genome, AblationReport(results=results, final_version=genome.version), None
 
     candidate = _without_tools(genome, removed, version)
-    evaluation = evaluate(candidate, eval_set, final_eval.calibration)  # full exam: honest scores
-    before = final_eval.scorecard.practice_score or 0.0
-    after = evaluation.scorecard.practice_score or 0.0
-    if after < before:
+    evaluation = evaluate(candidate, eval_set, final_eval.calibration)
+
+    before = sum(r.passed for r in final_eval.results if r.split == EvalSplit.PRACTICE)
+    after = sum(r.passed for r in evaluation.results if r.split == EvalSplit.PRACTICE)
+
+    names = ", ".join(sorted(removed))
+
+    if before - after > NOISE_TOLERANCE:
+        results = [
+            row
+            if row.kept
+            else row.model_copy(
+                update={
+                    "kept": True,
+                    "reason": (row.reason + "; removal reverted after the full re-run"),
+                }
+            )
+            for row in results
+        ]
+
         note = (
-            f"removing {', '.join(sorted(removed))} lowered practice {before:.0%} -> "
-            f"{after:.0%}, so the removal was reverted"
+            f"removing {names} dropped practice from {before} to {after} "
+            f"passing cases (more than the {NOISE_TOLERANCE}-case "
+            "noise tolerance), so it was reverted"
         )
+
         report = AblationReport(
             results=results,
             final_version=genome.version,
@@ -130,10 +150,16 @@ def ablate_tools(
             note=note,
         )
         return genome, report, None
+
+    note = (
+        f"removed {names}; practice {before} -> {after} passing cases "
+        f"(within the {NOISE_TOLERANCE}-case noise tolerance)"
+    )
+
     report = AblationReport(
         results=results,
         final_version=candidate.version,
         reevaluated=True,
-        note=f"removed {', '.join(sorted(removed))}",
+        note=note,
     )
     return candidate, report, evaluation

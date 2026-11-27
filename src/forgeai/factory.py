@@ -356,9 +356,7 @@ def run_factory(
 
         kept = ", ".join(r.tool for r in report.results if r.kept) or "none"
         removed = ", ".join(r.tool for r in report.results if not r.kept) or "none"
-        reverted = " (removal reverted)" if report.reverted else ""
-
-        return report, f"kept: {kept}; removed: {removed}{reverted}"
+        return report, f"kept: {kept}; removed: {removed} ({report.note})"
 
     stages.run("ablation", ablation_stage)
 

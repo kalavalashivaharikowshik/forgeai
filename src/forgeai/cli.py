@@ -16,6 +16,7 @@ from forgeai.config import get_settings
 from forgeai.core.llm import get_llm
 from forgeai.core.retrieval import get_embedder
 from forgeai.factory import FactoryError, console_checkpoint, prepare_run_dir, run_factory
+from forgeai.passport import Passport
 from forgeai.passport.__main__ import main as report_main
 from forgeai.runner.__main__ import main as chat_main
 
@@ -96,6 +97,10 @@ def _run(args: argparse.Namespace) -> int:
     for stage in manifest.stages:
         print(f"  {stage.name:<10} {stage.seconds:>6.1f}s {stage.tokens:>7} tokens  {stage.detail}")
     print(f"\n{manifest.headline}")
+    passport_file = args.out / "passport.json"
+    if passport_file.exists():
+        for warning in Passport.load(passport_file).warnings:
+            print(f"WARNING: {warning}")
     print(f"Total: {time.perf_counter() - start:.0f}s, {llm.usage.total_tokens} tokens")
     print(f"Artifacts: {args.out}  (start with REPORT.md)")
     return 0
