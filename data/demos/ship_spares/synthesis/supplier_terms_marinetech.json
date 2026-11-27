@@ -1,0 +1,35 @@
+{
+  "title": "MarineTech Supplies - Terms of Supply",
+  "sections": [
+    {
+      "heading": "About the supplier",
+      "paragraphs": [
+        "MarineTech Supplies is a long‑standing provider of marine components and equipment, serving ship owners and operators worldwide. The company focuses on quality, reliability and compliance with international maritime standards, making it a preferred partner for Oceanic Shipping Services. This document outlines the contractual terms that govern our interactions for ordering, payment, delivery, discounts, warranty and returns."
+      ]
+    },
+    {
+      "heading": "Ordering and payment",
+      "paragraphs": [
+        "Orders must meet the minimum order value for MarineTech Supplies of USD 500. Requests are submitted through the Oceanic Shipping Services procurement portal, where the buyer specifies part numbers, quantities and any special handling instructions. MarineTech Supplies offers payment terms of net 30 days from the invoice date, allowing the buyer to settle the invoice within thirty calendar days after receipt."
+      ]
+    },
+    {
+      "heading": "Delivery",
+      "paragraphs": [
+        "Standard delivery is available to Singapore, Rotterdam and Mumbai ports, and shipments are scheduled according to the agreed lead time in the purchase order. For urgent delivery within 72 hours, a surcharge of 15 percent is applied to the total order value to cover expedited handling and freight costs. The buyer is responsible for providing accurate port details and any required customs documentation to avoid delays."
+      ]
+    },
+    {
+      "heading": "Discounts",
+      "paragraphs": [
+        "Orders above USD 10000 receive a bulk discount of 5 percent, which is automatically applied to the invoice before the net 30 days payment period begins. The discount is calculated on the total order amount before taxes and any surcharges, encouraging larger purchases that benefit both parties."
+      ]
+    },
+    {
+      "heading": "Warranty and returns",
+      "paragraphs": [
+        "All parts carry a warranty of 12 months from delivery, ensuring that any manufacturing defects are remedied at no additional cost to the buyer. If a part is found to be defective or does not meet the specifications, the buyer should notify MarineTech Supplies within the warranty period to arrange a replacement. Unused parts can be returned within 14 days with a 10 percent restocking fee, which covers handling and inventory costs. Returns must be in original packaging and accompanied by the original purchase order reference."
+      ]
+    }
+  ]
+}

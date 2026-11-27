@@ -1,0 +1,1 @@
+I need a procurement assistant that helps vessel superintendents find ship spare parts in our catalogue, check prices, stock and lead times, and compare our suppliers' ordering terms. It should also work out order totals.

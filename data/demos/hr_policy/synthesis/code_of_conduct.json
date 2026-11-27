@@ -1,0 +1,41 @@
+{
+  "title": "Code of Conduct",
+  "sections": [
+    {
+      "heading": "Purpose",
+      "paragraphs": [
+        "The Code of Conduct establishes the standards of behaviour expected of all employees of Oceanic Shipping Services. It outlines working hours, security obligations, gift and conflict policies, and the disciplinary framework to ensure a safe and productive workplace. This document applies to every staff member, contractor and temporary worker across all locations."
+      ]
+    },
+    {
+      "heading": "Gifts and conflicts of interest",
+      "paragraphs": [
+        "Employees may accept gifts worth up to Rs. 2000; anything above must be declared to HR. The policy is intended to prevent undue influence and maintain transparency in business relationships. Conflicts of interest must be declared in writing every year by 31 March, allowing the compliance team to assess and mitigate any potential bias. Declarations are submitted through the secure portal and reviewed by the ethics committee."
+      ]
+    },
+    {
+      "heading": "Respect at work",
+      "paragraphs": [
+        "Harassment can be reported confidentially to ethics@oceanic-shipping.example, ensuring that concerns are handled with discretion and prompt action. All staff are expected to treat colleagues with dignity, respect cultural differences, and foster an inclusive environment. The company provides training on respectful communication and a clear escalation path for unresolved issues."
+      ]
+    },
+    {
+      "heading": "Working hours and remote work",
+      "paragraphs": [
+        "Standard office hours are 9:30 am to 6:00 pm, Monday to Friday, providing a consistent schedule for collaboration and client service. Employees may work remotely up to 2 days per week with manager approval, allowing flexibility while maintaining team cohesion. Remote days must be logged in the time‑tracking system and employees remain reachable during core hours."
+      ]
+    },
+    {
+      "heading": "Information security",
+      "paragraphs": [
+        "Company laptops must be locked when unattended and passwords changed every 90 days to protect confidential data and prevent unauthorized access. All staff receive annual security awareness training and must report any suspected breach to the IT security desk immediately. Encryption, multi‑factor authentication and regular patching are mandatory components of the security framework."
+      ]
+    },
+    {
+      "heading": "Disciplinary process",
+      "paragraphs": [
+        "The disciplinary process has three stages: verbal warning, written warning and final review. Each stage is documented, and the employee is given an opportunity to respond and improve performance or behaviour. If the issue persists after the final review, further action may include termination in accordance with local labour laws. The process is overseen by HR to ensure fairness and consistency."
+      ]
+    }
+  ]
+}

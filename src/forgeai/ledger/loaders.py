@@ -15,6 +15,38 @@ SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md", ".csv"}
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 
+_SENTENCE_END = (".", "!", "?", ":")
+
+
+def _looks_like_heading(line: str, previous: str | None, previous_was_heading: bool) -> bool:
+    """A short, capitalised line without end punctuation, right after a sentence ended
+    (or at the start, or after another heading). PDFs lose formatting, so we guess."""
+    words = line.split()
+    return (
+        1 <= len(words) <= 8
+        and line[:1].isupper()
+        and not line.endswith((*_SENTENCE_END, ",", ";"))
+        and (previous is None or previous_was_heading or previous.endswith(_SENTENCE_END))
+    )
+
+
+def _split_pdf_page(text: str) -> list[tuple[str, str]]:
+    """Split one page into (heading, body) parts."""
+    parts: list[tuple[str, list[str]]] = [("", [])]
+    previous: str | None = None
+    previous_was_heading = False
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        is_heading = _looks_like_heading(line, previous, previous_was_heading)
+        if is_heading:
+            parts.append((line, []))
+        else:
+            parts[-1][1].append(line)
+        previous, previous_was_heading = line, is_heading
+    return [(heading, "\n".join(lines)) for heading, lines in parts if lines]
+
 
 @dataclass(frozen=True)
 class Section:
@@ -92,10 +124,10 @@ def _read_text(path: Path) -> str:
 
 def _load_pdf(path: Path) -> Document:
     reader = PdfReader(path)
-    sections = [
-        Section(location=f"page {number}", text=page.extract_text() or "")
-        for number, page in enumerate(reader.pages, start=1)
-    ]
+    sections: list[Section] = []
+    for number, page in enumerate(reader.pages, start=1):
+        for heading, body in _split_pdf_page(page.extract_text() or ""):
+            sections.append(Section(location=f"page {number}", text=body, heading=heading))
     return Document(name=path.name, doc_type="pdf", sections=sections)
 
 

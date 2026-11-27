@@ -1,0 +1,37 @@
+part_no,name,category,compatible_engine,unit_price_usd,stock_qty,lead_time_days,supplier
+SP-1001,Fuel injection pump,Engine,MAN B&W 6S50MC,3981.42,2,5,MarineTech Supplies
+SP-1002,Fuel injection pump,Engine,Wartsila 6L32,4562.03,0,3,MarineTech Supplies
+SP-1003,Fuel injector nozzle,Engine,MAN B&W 6S50MC,408.31,40,30,MarineTech Supplies
+SP-1004,Fuel injector nozzle,Engine,Yanmar 6EY18,391.28,6,3,MarineTech Supplies
+SP-1005,Cylinder liner,Engine,MAN B&W 6S50MC,9174.03,10,5,MarineTech Supplies
+SP-1006,Cylinder liner,Engine,Wartsila 6L32,9819.32,10,21,BlueWave Marine
+SP-1007,Cylinder liner,Engine,Yanmar 6EY18,11493.94,25,5,BlueWave Marine
+SP-1008,Piston ring set,Engine,Wartsila 6L32,1477.20,10,10,MarineTech Supplies
+SP-1009,Piston ring set,Engine,Yanmar 6EY18,1085.41,4,14,MarineTech Supplies
+SP-1010,Exhaust valve spindle,Engine,MAN B&W 6S50MC,2979.69,10,7,BlueWave Marine
+SP-1011,Exhaust valve spindle,Engine,Wartsila 6L32,3075.54,6,5,MarineTech Supplies
+SP-1012,Turbocharger cartridge,Engine,MAN B&W 6S50MC,15427.45,40,10,BlueWave Marine
+SP-1013,Turbocharger cartridge,Engine,Wartsila 6L32,18281.97,0,10,MarineTech Supplies
+SP-1014,Cylinder head gasket kit,Engine,MAN B&W 6S50MC,598.01,10,10,BlueWave Marine
+SP-1015,Cylinder head gasket kit,Engine,Wartsila 6L32,645.28,25,7,BlueWave Marine
+SP-1016,Cylinder head gasket kit,Engine,Yanmar 6EY18,579.75,40,14,BlueWave Marine
+SP-1017,Lube oil filter element,Filters,MAN B&W 6S50MC,100.11,0,3,MarineTech Supplies
+SP-1018,Lube oil filter element,Filters,Wartsila 6L32,86.56,2,30,MarineTech Supplies
+SP-1019,Lube oil filter element,Filters,Yanmar 6EY18,95.37,25,14,MarineTech Supplies
+SP-1020,Fuel oil filter element,Filters,Wartsila 6L32,98.38,10,5,BlueWave Marine
+SP-1021,Fuel oil filter element,Filters,Yanmar 6EY18,87.03,25,3,BlueWave Marine
+SP-1022,Centrifugal pump impeller,Pumps,MAN B&W 6S50MC,1737.40,6,10,MarineTech Supplies
+SP-1023,Centrifugal pump impeller,Pumps,Yanmar 6EY18,1449.37,2,3,BlueWave Marine
+SP-1024,Pump mechanical seal,Pumps,MAN B&W 6S50MC,624.77,6,10,MarineTech Supplies
+SP-1025,Pump mechanical seal,Pumps,Wartsila 6L32,492.10,0,5,BlueWave Marine
+SP-1026,Pump mechanical seal,Pumps,Yanmar 6EY18,611.73,40,7,MarineTech Supplies
+SP-1027,Butterfly valve DN150,Valves,MAN B&W 6S50MC,923.13,15,10,MarineTech Supplies
+SP-1028,Butterfly valve DN150,Valves,Wartsila 6L32,987.61,15,21,BlueWave Marine
+SP-1029,Butterfly valve DN150,Valves,Yanmar 6EY18,1052.57,25,5,MarineTech Supplies
+SP-1030,Globe valve DN50,Valves,MAN B&W 6S50MC,266.11,40,10,MarineTech Supplies
+SP-1031,Globe valve DN50,Valves,Wartsila 6L32,264.39,0,10,MarineTech Supplies
+SP-1032,Air compressor valve plate,Compressors,MAN B&W 6S50MC,475.05,6,45,MarineTech Supplies
+SP-1033,Air compressor valve plate,Compressors,Wartsila 6L32,479.56,25,10,BlueWave Marine
+SP-1034,Emergency stop push button,Electrical,MAN B&W 6S50MC,66.82,10,30,BlueWave Marine
+SP-1035,Emergency stop push button,Electrical,Wartsila 6L32,62.21,0,5,MarineTech Supplies
+SP-1036,Emergency stop push button,Electrical,Yanmar 6EY18,60.66,10,5,MarineTech Supplies

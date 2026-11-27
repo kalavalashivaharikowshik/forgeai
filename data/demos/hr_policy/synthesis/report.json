@@ -1,0 +1,19 @@
+{
+  "documents": [
+    {
+      "file_name": "leave_policy.pdf",
+      "words": 381,
+      "appended_facts": []
+    },
+    {
+      "file_name": "travel_expense_policy.pdf",
+      "words": 359,
+      "appended_facts": []
+    },
+    {
+      "file_name": "code_of_conduct.pdf",
+      "words": 359,
+      "appended_facts": []
+    }
+  ]
+}
