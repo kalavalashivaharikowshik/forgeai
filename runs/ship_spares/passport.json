@@ -1,7 +1,7 @@
 {
   "agent_name": "procurement_assistant",
   "final_version": 0,
-  "generated_at": "2026-11-27T16:11:11+00:00",
+  "generated_at": "2026-11-27T16:18:46+00:00",
   "headline": "procurement_assistant v0 passes 27/28 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (retrieval_miss: 1).",
   "models": {
     "provider": "groq",
@@ -310,7 +310,8 @@
     "Multi-document test questions are sometimes two questions joined with 'and'.",
     "The leak check only catches questions that contain their whole answer, not partial leaks.",
     "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
-    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points."
+    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points.",
+    "spares_catalogue.csv holds 54% of the facts but only 27% of the exam's expected sources, so it is under-tested."
   ],
   "warnings": [
     "Agent will refuse 'spare parts lookup': Facts only cover warranties and returns, not lookup information."

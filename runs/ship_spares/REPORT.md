@@ -1,6 +1,6 @@
 # ForgeAI report: procurement_assistant
 
-_Generated 2026-11-27T16:11:11+00:00 by code from the run artifacts. No LLM wrote this report._
+_Generated 2026-11-27T16:18:46+00:00 by code from the run artifacts. No LLM wrote this report._
 
 ## Summary
 
@@ -118,6 +118,7 @@ Bias defences: judge from a different model family than the agent; yes/no per ke
 - The leak check only catches questions that contain their whole answer, not partial leaks.
 - Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.
 - The hidden set has only 8 cases, so one case moves the hidden score by about 12 points.
+- spares_catalogue.csv holds 54% of the facts but only 27% of the exam's expected sources, so it is under-tested.
 
 ## Warnings
 

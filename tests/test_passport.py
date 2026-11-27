@@ -1,5 +1,6 @@
 """Tests for the agent passport and the honest report (fake run folder, no LLM)."""
 
+from collections import Counter
 from pathlib import Path
 
 from forgeai.audit import Calibration, CaseResult, Evaluation, save_evaluation, summarize
@@ -20,6 +21,7 @@ from forgeai.exam import DroppedCase, ExamReport
 from forgeai.optimizer import IterationLog, OptimizationLog, Patch
 from forgeai.passport import build_passport, render_report
 from forgeai.passport.__main__ import main
+from forgeai.passport.builder import under_tested_documents
 from forgeai.runner import AgentTrace
 
 SAMPLE_FOLDER = PROJECT_ROOT / "data" / "samples" / "hr_mini"
@@ -201,3 +203,30 @@ def test_report_explains_tool_ablation(tmp_path: Path):
     assert "## Tool ablation" in report
     assert "current_date" in report
     assert "never called" in report
+
+
+def test_under_tested_rule_on_real_ship_numbers():
+    # Exact counts from the ship_spares run that the old 2x rule missed by 0.1 points.
+    facts = Counter(
+        {
+            "spares_catalogue.csv": 36,
+            "supplier_terms_bluewave.pdf": 16,
+            "supplier_terms_marinetech.pdf": 15,
+        }
+    )
+    exam = Counter(
+        {
+            "spares_catalogue.csv": 7,
+            "supplier_terms_bluewave.pdf": 10,
+            "supplier_terms_marinetech.pdf": 9,
+        }
+    )
+    flagged = under_tested_documents(facts, exam)
+    assert [doc for doc, _, _ in flagged] == ["spares_catalogue.csv"]
+
+
+def test_under_tested_rule_ignores_small_and_fairly_tested_documents():
+    facts = Counter({"big.pdf": 90, "tiny.csv": 10})
+    exam = Counter({"big.pdf": 20})
+    # tiny.csv is only 10% of the facts (too small to flag); big.pdf got all the questions.
+    assert under_tested_documents(facts, exam) == []

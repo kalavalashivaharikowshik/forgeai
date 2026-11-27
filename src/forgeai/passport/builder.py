@@ -15,6 +15,33 @@ from forgeai.ledger import build_ledger_from_folder
 from forgeai.optimizer import AblationReport, OptimizationLog, diagnose
 from forgeai.passport.models import Passport, RemainingFailure, VersionScore
 
+UNDER_TESTED_MIN_FACT_SHARE = 0.2  # ignore small documents
+UNDER_TESTED_RATIO = 0.6  # flag if exam share < 60% of fact share
+
+
+def under_tested_documents(
+    fact_counts: Counter[str], exam_counts: Counter[str]
+) -> list[tuple[str, float, float]]:
+    """Documents that hold many facts but get well under their fair share of exam questions.
+
+    Returns (document, fact_share, exam_share) for every flagged document.
+    """
+    total_facts = sum(fact_counts.values())
+    total_sources = sum(exam_counts.values())
+    if not total_facts:
+        return []
+    flagged: list[tuple[str, float, float]] = []
+    for doc, count in sorted(fact_counts.items()):
+        fact_share = count / total_facts
+        exam_share = exam_counts.get(doc, 0) / total_sources if total_sources else 0.0
+        if (
+            fact_share > UNDER_TESTED_MIN_FACT_SHARE
+            and exam_share < UNDER_TESTED_RATIO * fact_share
+        ):
+            flagged.append((doc, fact_share, exam_share))
+    return flagged
+
+
 T = TypeVar("T", bound=ForgeModel)
 
 STATIC_LIMITATIONS = [
@@ -155,15 +182,11 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
         )
     fact_counts = Counter(fact.source_doc for fact in ledger.facts)
     exam_counts = Counter(source for case in eval_set.cases for source in case.expected_sources)
-    total_facts, total_sources = sum(fact_counts.values()), sum(exam_counts.values())
-    for doc, count in sorted(fact_counts.items()):
-        fact_share = count / total_facts
-        exam_share = exam_counts.get(doc, 0) / total_sources if total_sources else 0.0
-        if fact_share > 0.2 and fact_share >= 2 * exam_share:
-            limitations.append(
-                f"{doc} holds {fact_share:.0%} of the facts but only {exam_share:.0%} of the "
-                "exam's expected sources, so it is under-tested."
-            )
+    for doc, fact_share, exam_share in under_tested_documents(fact_counts, exam_counts):
+        limitations.append(
+            f"{doc} holds {fact_share:.0%} of the facts but only {exam_share:.0%} of the "
+            "exam's expected sources, so it is under-tested."
+        )
     warnings = list(final.warnings)
     warnings += exam.warnings if exam else []
     warnings += generation.warnings if generation else []
