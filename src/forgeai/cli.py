@@ -47,6 +47,11 @@ def build_parser() -> argparse.ArgumentParser:
     report = commands.add_parser("report", help="Rebuild passport.json and REPORT.md.")
     report.add_argument("run_dir", type=Path)
     report.add_argument("docs", type=Path)
+
+    serve = commands.add_parser("serve", help="Start the ForgeAI HTTP API.")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
+
     return parser
 
 
@@ -99,6 +104,12 @@ def _run(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(errors="replace")
     args = build_parser().parse_args(argv)
+    if args.command == "serve":
+        import uvicorn  # imported here so other commands start fast
+
+        uvicorn.run("forgeai.api.app:app", host=args.host, port=args.port)
+        return 0
+
     if args.command == "chat":
         agent = args.run_dir / "agent_final.json"
         if not agent.exists():

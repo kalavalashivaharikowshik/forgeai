@@ -119,3 +119,8 @@ def test_read_brief_from_file(tmp_path: Path):
         ["run", "--docs", "d", "--brief-file", str(path), "--out", "o"]
     )
     assert read_brief(args) == "I need an HR assistant."
+
+
+def test_cli_has_a_serve_command():
+    args = build_parser().parse_args(["serve"])
+    assert (args.command, args.host, args.port) == ("serve", "127.0.0.1", 8000)

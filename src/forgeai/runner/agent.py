@@ -15,7 +15,7 @@ from typing import Any
 
 from forgeai.config import Settings
 from forgeai.core.llm import LLMClient, LLMError, generate_structured
-from forgeai.core.retrieval import Embedder, Retriever, format_context, retrieved_fact_ids
+from forgeai.core.retrieval import Chunk, Embedder, Retriever, format_context, retrieved_fact_ids
 from forgeai.core.schemas import AgentGenome, FactLedger, ToolName
 from forgeai.core.tools import ToolResult, build_tools, describe_tools_for_prompt
 from forgeai.ledger import build_ledger_from_folder
@@ -100,6 +100,9 @@ class AgentRunner:
             over_word_limit=len(final.answer.split()) > word_limit,
             **self._cost(tokens_before, start),
         )
+
+    def chunk(self, chunk_id: str) -> Chunk | None:
+        return self._chunks.get(chunk_id)
 
     def describe_source(self, chunk_id: str) -> str:
         chunk = self._chunks.get(chunk_id)
