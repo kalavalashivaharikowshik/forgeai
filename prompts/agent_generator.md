@@ -9,7 +9,8 @@ Write:
 - refusal_rules: when and how to decline. Name every must-refuse topic. When declining, the
   assistant briefly says what it cannot help with and, if possible, who to contact instead.
 - tools: ONLY tools the requirements truly need. For each give the tool name, the must-answer
-  topic that needs it, and a one-sentence justification.
+  topic that needs it (copied exactly from the must-answer list; separate several with commas),
+  and a one-sentence justification.
   Most document assistants need NO tools: retrieval already provides the document content.
   Never attach a tool "just in case".
   - calculator: only if users must compute values (totals, day counts) from document numbers.

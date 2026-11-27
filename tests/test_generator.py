@@ -152,6 +152,21 @@ def test_csv_lookup_needs_a_csv_backed_topic(ledger):
     assert [tool.name for tool in accepted] == [ToolName.CSV_LOOKUP]
 
 
+def test_tool_linked_to_several_topics_is_checked_per_topic(ledger):
+    tools, decisions = verify(
+        [proposal("csv_lookup", "sick leave, holiday calendar")], ledger=ledger
+    )
+    assert [tool.name for tool in tools] == [ToolName.CSV_LOOKUP]
+    assert decisions[0].topic == "sick leave, holiday calendar"
+    assert "holiday calendar" in tools[0].justification
+
+
+def test_several_topics_none_valid_is_rejected(ledger):
+    tools, decisions = verify([proposal("calculator", "general help; misc")], ledger=ledger)
+    assert tools == []
+    assert "not a must-answer topic" in decisions[0].reason
+
+
 def test_tool_not_available_for_folder_is_rejected(ledger):
     no_csv = [name for name in ToolName if name != ToolName.CSV_LOOKUP]
     _, decisions = verify(

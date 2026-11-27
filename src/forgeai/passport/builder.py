@@ -55,6 +55,7 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
     requirements = Requirements.load(run_dir / "requirements.json")
     grounding = GroundingReport.load(run_dir / "grounding.json")
     eval_set = EvalSet.load(run_dir / "evals.json")
+    ledger, _ = build_ledger_from_folder(docs_folder)
     generation = _load_optional(GenerationReport, run_dir / "generation_report.json")
     exam = _load_optional(ExamReport, run_dir / "exam_report.json")
     log = _load_optional(OptimizationLog, run_dir / "iteration_log.json")
@@ -152,13 +153,23 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
             f"The hidden set has only {hidden} cases, so one case moves the hidden score by "
             f"about {100 / hidden:.0f} points."
         )
+    fact_counts = Counter(fact.source_doc for fact in ledger.facts)
+    exam_counts = Counter(source for case in eval_set.cases for source in case.expected_sources)
+    total_facts, total_sources = sum(fact_counts.values()), sum(exam_counts.values())
+    for doc, count in sorted(fact_counts.items()):
+        fact_share = count / total_facts
+        exam_share = exam_counts.get(doc, 0) / total_sources if total_sources else 0.0
+        if fact_share > 0.2 and fact_share >= 2 * exam_share:
+            limitations.append(
+                f"{doc} holds {fact_share:.0%} of the facts but only {exam_share:.0%} of the "
+                "exam's expected sources, so it is under-tested."
+            )
     warnings = list(final.warnings)
     warnings += exam.warnings if exam else []
     warnings += generation.warnings if generation else []
     warnings += log.warnings if log else []
     warnings = list(dict.fromkeys(warnings))
 
-    ledger, _ = build_ledger_from_folder(docs_folder)
     settings = get_settings()
     return Passport(
         agent_name=genome.name,

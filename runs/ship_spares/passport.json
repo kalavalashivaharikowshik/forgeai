@@ -1,7 +1,7 @@
 {
   "agent_name": "procurement_assistant",
   "final_version": 0,
-  "generated_at": "2026-11-27T14:50:06+00:00",
+  "generated_at": "2026-11-27T16:11:11+00:00",
   "headline": "procurement_assistant v0 passes 27/28 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (retrieval_miss: 1).",
   "models": {
     "provider": "groq",

@@ -6,6 +6,7 @@ deterministic retrieval settings and verified tool choices.
 """
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -31,6 +32,7 @@ from forgeai.core.tools import TOOL_CATALOG, available_tool_names
 
 MAX_PROMPT_WORDS = 400  # every prompt word is paid on EVERY agent call
 WEATHER_WORDS = ("weather", "forecast", "temperature", "rain", "wind", "climate", "storm")
+_TOPIC_SPLIT_RE = re.compile(r"[,;/]")
 
 # Code-owned text: safety-critical, and the judge relies on it. Never paraphrased by an LLM.
 GROUNDING_RULE = (
@@ -123,6 +125,19 @@ def _topic_backed_by_csv(topic: str, grounding: GroundingReport, ledger: FactLed
     return False
 
 
+def _linked_topics(raw_topic: str, must_answer: set[str]) -> list[str]:
+    """Topics a proposal links to. Accepts one topic, or several separated by , ; /
+
+    The whole string is checked first, so a real topic like "gifts and conflicts of interest"
+    is never split apart.
+    """
+    whole = clean_topic(raw_topic)
+    if whole.lower() in must_answer:
+        return [whole]
+    parts = [clean_topic(part) for part in _TOPIC_SPLIT_RE.split(raw_topic)]
+    return [part for part in parts if part and part.lower() in must_answer]
+
+
 def verify_tools(
     proposals: list[ToolProposal],
     *,
@@ -138,7 +153,8 @@ def verify_tools(
     seen: set[ToolName] = set()
 
     for proposal in proposals:
-        topic = clean_topic(proposal.topic)
+        linked = _linked_topics(proposal.topic, must_answer)
+        label = ", ".join(linked) or clean_topic(proposal.topic)
         reason = ""
         try:
             tool = ToolName(proposal.name)
@@ -149,22 +165,24 @@ def verify_tools(
                 reason = "duplicate proposal"
             elif tool not in available:
                 reason = "not available for these documents"
-            elif topic.lower() not in must_answer:
-                reason = f"linked topic '{topic}' is not a must-answer topic"
+            elif not linked:
+                reason = f"linked topic '{label}' is not a must-answer topic"
             elif tool == ToolName.WEATHER and not _mentions_weather(requirements):
                 reason = "the requirements never ask for live weather"
-            elif tool == ToolName.CSV_LOOKUP and not _topic_backed_by_csv(topic, grounding, ledger):
-                reason = f"topic '{topic}' is not backed by any CSV document"
+            elif tool == ToolName.CSV_LOOKUP and not any(
+                _topic_backed_by_csv(topic, grounding, ledger) for topic in linked
+            ):
+                reason = f"topic '{label}' is not backed by any CSV document"
 
         if reason:
             decisions.append(
-                ToolDecision(tool=proposal.name, topic=topic, accepted=False, reason=reason)
+                ToolDecision(tool=proposal.name, topic=label, accepted=False, reason=reason)
             )
             continue
         seen.add(tool)
-        accepted.append(ToolSpec(name=tool, justification=f"{topic}: {proposal.justification}"))
+        accepted.append(ToolSpec(name=tool, justification=f"{label}: {proposal.justification}"))
         decisions.append(
-            ToolDecision(tool=tool.value, topic=topic, accepted=True, reason="verified")
+            ToolDecision(tool=tool.value, topic=label, accepted=True, reason="verified")
         )
     return accepted, decisions
 

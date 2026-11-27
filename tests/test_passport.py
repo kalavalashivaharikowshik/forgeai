@@ -145,6 +145,9 @@ def test_passport_without_optimizer(tmp_path: Path):
     assert passport.tool_decisions[0].accepted is False
     assert any("hidden set has only 1 cases" in item for item in passport.limitations)
     assert passport.fact_count == 15
+    assert any(
+        "travel_policy.txt" in item and "under-tested" in item for item in passport.limitations
+    )
 
 
 def test_passport_with_optimizer_tracks_versions_and_persistent_failures(tmp_path: Path):
