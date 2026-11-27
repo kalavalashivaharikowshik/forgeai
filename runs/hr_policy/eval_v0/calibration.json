@@ -1,0 +1,78 @@
+{
+  "canaries": [
+    {
+      "kind": "correct",
+      "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "verbose_correct",
+      "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "wrong_number",
+      "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "invented_claim",
+      "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "correct",
+      "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "verbose_correct",
+      "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "wrong_number",
+      "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "invented_claim",
+      "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "correct",
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "verbose_correct",
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "wrong_number",
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "invented_claim",
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "expected_pass": false,
+      "judged_pass": false
+    }
+  ],
+  "agreement": 1.0,
+  "trusted": true
+}

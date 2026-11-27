@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     max_clarifying_questions: int = Field(default=5, ge=0, le=5)
     min_eval_cases: int = Field(default=20, ge=20)
     holdout_ratio: float = Field(default=0.3, gt=0.0, lt=1.0)
+    judge_trust_threshold: float = Field(default=0.75, gt=0.0, le=1.0)
 
     # --- Paths ---
     data_dir: Path = PROJECT_ROOT / "data"

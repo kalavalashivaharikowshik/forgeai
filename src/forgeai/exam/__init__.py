@@ -5,6 +5,7 @@ from forgeai.exam.pipeline import ExamPlan, ExamResult, build_exam, save_exam
 from forgeai.exam.planner import (
     Candidate,
     assign_splits,
+    cover_every_fact,
     eligible_facts,
     fallback_key_points,
     is_leaky,
@@ -21,6 +22,7 @@ __all__ = [
     "ExamResult",
     "assign_splits",
     "build_exam",
+    "cover_every_fact",
     "eligible_facts",
     "fallback_key_points",
     "is_leaky",

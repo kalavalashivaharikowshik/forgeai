@@ -20,6 +20,7 @@ from forgeai.exam.models import DroppedCase, ExamReport
 from forgeai.exam.planner import (
     Candidate,
     assign_splits,
+    cover_every_fact,
     eligible_facts,
     fallback_key_points,
     is_leaky,
@@ -106,6 +107,8 @@ def build_exam(
         points = verified_key_points(candidate.key_points, candidate.facts) or fallback_key_points(
             candidate.facts
         )
+        if candidate.category == EvalCategory.MULTI_DOC:
+            points = cover_every_fact(points, candidate.facts)
         if not points:
             drop(candidate, "no checkable key points in the facts")
         elif is_leaky(candidate.question, points):

@@ -140,3 +140,15 @@ def assign_splits(cases: list[EvalCase], holdout_ratio: float) -> list[EvalCase]
         )
         for case in cases
     ]
+
+
+def cover_every_fact(points: list[str], facts: list[Fact]) -> list[str]:
+    """Multi-doc cases: make sure EVERY fact contributes at least one key point."""
+    result = list(points)
+    for fact in facts:
+        text = normalize(fact.text)
+        if not any(normalize(point) in text for point in result):
+            extra = fallback_key_points([fact], limit=1)
+            if extra:
+                result.append(extra[0])
+    return result
