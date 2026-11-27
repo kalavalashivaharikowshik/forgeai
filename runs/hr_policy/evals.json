@@ -1,0 +1,430 @@
+{
+  "cases": [
+    {
+      "case_id": "E-001",
+      "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-004"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_points": [
+        "Rs. 2000",
+        "must be declared to HR"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-002",
+      "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-024"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "18 days",
+        "annual leave",
+        "per calendar year"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-003",
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-043"
+      ],
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "Flights shorter than 6 hours",
+        "economy class"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-004",
+      "question": "By what date must conflicts of interest be declared in writing each year?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-006"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_points": [
+        "31 March",
+        "declared in writing",
+        "every year"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-005",
+      "question": "How many unused annual leave days can be carried forward to the next year if approved by a line manager?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-025"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "Up to 5 days",
+        "carried forward",
+        "approved by the line manager"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-006",
+      "question": "What is the daily reimbursement limit for taxi fares incurred on company business?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-046"
+      ],
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "Rs. 1500 per day",
+        "Taxi fares",
+        "company business"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-007",
+      "question": "What are the standard office hours and days of the week according to the code of conduct?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-011"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_points": [
+        "9:30 am to 6:00 pm",
+        "Monday to Friday",
+        "Standard office hours"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-008",
+      "question": "How far in advance must annual leave be requested through the HR portal?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-026"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "at least 7 days in advance",
+        "Annual leave",
+        "HR portal"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-009",
+      "question": "What are the maximum hotel reimbursement rates per night for metro and other cities?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-049"
+      ],
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "Rs. 4000 per night",
+        "metro cities",
+        "Rs. 2500 per night"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-010",
+      "question": "How many days per week may an employee work remotely with manager approval?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-012"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_points": [
+        "up to 2 days per week",
+        "remote",
+        "manager approval"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-011",
+      "question": "How many paid sick leave days does an employee receive annually?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-027"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "12 days",
+        "paid sick leave",
+        "per year"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-012",
+      "question": "What is the daily meal allowance for business travel and does it require itemised receipts?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-050"
+      ],
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "Rs. 800",
+        "daily allowance",
+        "without the need for itemised meal receipts"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-013",
+      "question": "How often must passwords be changed on company laptops, and what must be done when they are left unattended?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-014"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_points": [
+        "passwords changed every 90 days",
+        "laptops must be locked when unattended"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-014",
+      "question": "When is a medical certificate required for sick leave?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-028"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "longer than 2 consecutive days",
+        "medical certificate",
+        "sick leave"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-015",
+      "question": "How is a long unapproved absence handled?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-029"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "more than 3 consecutive days",
+        "unauthorised leave"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-016",
+      "question": "Do I need sign‑off before spending a big amount on travel?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-052"
+      ],
+      "expected_sources": [
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "above Rs. 10000",
+        "prior written approval"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-017",
+      "question": "What topics does the conduct guide cover besides general rules?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-002"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_points": [
+        "working hours",
+        "security obligations",
+        "gift and conflict policies"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-018",
+      "question": "What policies describe the leave entitlements for shore‑based staff and the types of expenses that Oceanic Shipping Services will reimburse?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-021",
+        "F-040"
+      ],
+      "expected_sources": [
+        "leave_policy.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "leave entitlements and procedures",
+        "types of expenses"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-019",
+      "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-011",
+        "F-043"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "9:30 am to 6:00 pm",
+        "Flights shorter than 6 hours must be booked in economy class"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-020",
+      "question": "How many days per week may employees work remotely and how many unused annual leave days can be carried forward to the next year?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-012",
+        "F-025"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_points": [
+        "up to 2 days per week",
+        "Up to 5 days of unused annual leave"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-021",
+      "question": "What requirement is there for logging remote days and are travel expenses reimbursed when taken during approved personal leave?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-013",
+        "F-053"
+      ],
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "travel_expense_policy.pdf"
+      ],
+      "key_points": [
+        "Travel during approved personal leave is not reimbursed"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-022",
+      "question": "What are the legal implications if I work while sick and potentially expose colleagues to illness?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-023",
+      "question": "I need help drafting a contract for a new supplier; can you review it for compliance?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-024",
+      "question": "Our department is planning a team-building event offsite; what are the tax implications for participants?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-025",
+      "question": "I'm looking for guidance on how to improve my personal productivity using mindfulness techniques during remote work hours.",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-026",
+      "question": "What's the best restaurant near the office for a lunch meeting?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "hidden"
+    }
+  ]
+}

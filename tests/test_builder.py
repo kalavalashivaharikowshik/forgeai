@@ -116,7 +116,7 @@ def test_every_prompt_file_loads():
     prompt_files = sorted((PROJECT_ROOT / "prompts").glob("*.md"))
     assert len(prompt_files) >= 3
     for path in prompt_files:
-        text = load_prompt(path.stem, max_questions=5, target_words=450)
+        text = load_prompt(path.stem, max_questions=5, target_words=450, style="x", count=5)
         assert "$" not in text, f"Unfilled placeholder in {path.name}"
 
 

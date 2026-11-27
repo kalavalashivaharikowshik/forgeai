@@ -30,6 +30,7 @@ class EvalCase(ForgeModel):
     should_refuse: bool
     expected_fact_ids: list[FactId] = Field(default_factory=list)
     expected_sources: list[str] = Field(default_factory=list)
+    key_points: list[str] = Field(default_factory=list)
     split: EvalSplit = EvalSplit.PRACTICE
 
     @model_validator(mode="after")
@@ -38,6 +39,8 @@ class EvalCase(ForgeModel):
             raise ValueError("An out_of_scope case must have should_refuse=True")
         if self.should_refuse and self.expected_fact_ids:
             raise ValueError("A refusal case cannot expect facts")
+        if self.should_refuse and self.key_points:
+            raise ValueError("A refusal case cannot have key points")
         if not self.should_refuse and not self.expected_fact_ids:
             raise ValueError("An answerable case needs at least one expected fact")
         if self.category == EvalCategory.MULTI_DOC and len(set(self.expected_sources)) < 2:

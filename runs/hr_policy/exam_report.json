@@ -1,0 +1,25 @@
+{
+  "generated": 28,
+  "kept": 26,
+  "by_category": {
+    "answerable": 14,
+    "ambiguous": 3,
+    "multi_doc": 4,
+    "out_of_scope": 5
+  },
+  "practice": 18,
+  "hidden": 8,
+  "dropped": [
+    {
+      "category": "ambiguous",
+      "question": "What does the company expect from us in terms of behavior?",
+      "reason": "verifier: not answerable from its facts (The fact only states that the Code of Conduct establishes standards, but does not list what those specific behavioral expectations are.)"
+    },
+    {
+      "category": "out_of_scope",
+      "question": "Can you advise me on how to handle a potential conflict of interest involving a personal relationship with a vendor?",
+      "reason": "verifier: the documents CAN answer it (The facts provide specific procedures for declaring conflicts of interest, including the deadline, method, and review process.)"
+    }
+  ],
+  "warnings": []
+}

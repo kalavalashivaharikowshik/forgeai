@@ -1,0 +1,36 @@
+{
+  "questions": [
+    {
+      "question": "Should the assistant also answer questions about travel expense policy, or limit its scope strictly to HR policies like code of conduct and leave?",
+      "why": "Clarifies whether travel expense documents are in scope for the HR assistant.",
+      "default_answer": "Include travel expense policy as part of the HR assistance scope."
+    },
+    {
+      "question": "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)?",
+      "why": "Ensures responses match the desired communication style.",
+      "default_answer": "Use a professional and friendly tone."
+    },
+    {
+      "question": "Are there any specific HR topics or document sections that should be excluded from the assistant's answers?",
+      "why": "Identifies any out‑of‑scope areas to avoid providing unwanted information.",
+      "default_answer": "No exclusions; all sections of the provided HR documents are in scope."
+    }
+  ],
+  "answers": [
+    {
+      "question": "Should the assistant also answer questions about travel expense policy, or limit its scope strictly to HR policies like code of conduct and leave?",
+      "answer": "Include travel expense policy as part of the HR assistance scope.",
+      "assumed": true
+    },
+    {
+      "question": "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)?",
+      "answer": "Use a professional and friendly tone.",
+      "assumed": true
+    },
+    {
+      "question": "Are there any specific HR topics or document sections that should be excluded from the assistant's answers?",
+      "answer": "No exclusions; all sections of the provided HR documents are in scope.",
+      "assumed": true
+    }
+  ]
+}
