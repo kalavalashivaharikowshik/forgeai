@@ -6,7 +6,7 @@ from forgeai.audit import Calibration, Scorecard
 from forgeai.builder.generator import ToolDecision
 from forgeai.core.schemas import ForgeModel, GapFlag, RetrievalConfig
 from forgeai.exam import ExamReport
-from forgeai.optimizer import IterationLog
+from forgeai.optimizer import AblationReport, IterationLog
 
 
 class VersionScore(ForgeModel):
@@ -54,6 +54,7 @@ class Passport(ForgeModel):
     scores: list[VersionScore] = Field(default_factory=list)
     iterations: list[IterationLog] = Field(default_factory=list)
     stop_reason: str = ""
+    ablation: AblationReport | None = None
     remaining_failures: list[RemainingFailure] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)

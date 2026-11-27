@@ -151,7 +151,7 @@ def test_passport_with_optimizer_tracks_versions_and_persistent_failures(tmp_pat
     write_run(tmp_path, optimized=True)
     passport = build_passport(tmp_path, SAMPLE_FOLDER)
     assert passport.final_version == 1
-    assert [s.label.split(" ")[0] for s in passport.scores] == ["baseline", "iteration", "final"]
+    assert [s.label.split(" ")[0] for s in passport.scores] == ["baseline", "iteration", "after"]
     assert passport.remaining_failures[0].persisted_after_fix is True
     assert passport.stop_reason == "no targeted fix left to try"
 
@@ -182,3 +182,19 @@ def test_cli_writes_passport_and_report(tmp_path: Path, capsys):
     assert (tmp_path / "passport.json").exists()
     assert (tmp_path / "REPORT.md").exists()
     assert "passes 2/3" in capsys.readouterr().out
+
+
+def test_report_explains_tool_ablation(tmp_path: Path):
+    from forgeai.optimizer import AblationReport, ToolAblation
+
+    write_run(tmp_path, optimized=False)
+    AblationReport(
+        results=[
+            ToolAblation(tool="current_date", kept=False, reason="never called in the whole exam")
+        ],
+        final_version=0,
+    ).save(tmp_path / "ablation.json")
+    report = render_report(build_passport(tmp_path, SAMPLE_FOLDER))
+    assert "## Tool ablation" in report
+    assert "current_date" in report
+    assert "never called" in report

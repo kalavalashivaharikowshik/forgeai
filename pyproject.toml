@@ -48,6 +48,9 @@ select = ["E", "F", "I", "B", "UP", "N", "SIM"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
 # Live tests call a real LLM, so they are skipped by default.
 addopts = "-m 'not live'"
 markers = [

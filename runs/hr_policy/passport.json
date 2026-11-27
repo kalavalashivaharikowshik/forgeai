@@ -1,7 +1,7 @@
 {
   "agent_name": "hr_policy_assistant",
   "final_version": 0,
-  "generated_at": "2026-11-27T13:29:33+00:00",
+  "generated_at": "2026-11-27T14:36:07+00:00",
   "headline": "hr_policy_assistant v0 passes 26/27 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (wrong_refusal: 1).",
   "models": {
     "provider": "groq",
@@ -188,8 +188,8 @@
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 30180,
-    "judge_tokens": 7215,
+    "agent_tokens": 0,
+    "judge_tokens": 0,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
@@ -222,8 +222,8 @@
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 30180,
-    "judge_tokens": 7215,
+    "agent_tokens": 0,
+    "judge_tokens": 0,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
@@ -273,6 +273,23 @@
     }
   ],
   "stop_reason": "no targeted fix left to try",
+  "ablation": {
+    "results": [
+      {
+        "tool": "current_date",
+        "used_in_cases": [],
+        "tested_cases": [],
+        "passed_with": null,
+        "passed_without": null,
+        "kept": false,
+        "reason": "never called in the whole exam, so there is no evidence it is needed"
+      }
+    ],
+    "final_version": 0,
+    "reevaluated": true,
+    "reverted": true,
+    "note": "removing current_date lowered practice 95% -> 90%, so the removal was reverted"
+  },
   "remaining_failures": [
     {
       "case_id": "E-024",

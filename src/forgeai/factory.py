@@ -13,6 +13,7 @@ from typing import Any, Literal, TypeVar
 
 from pydantic import Field
 
+from forgeai.audit import save_evaluation
 from forgeai.builder import (
     GroundabilityError,
     Requester,
@@ -30,7 +31,7 @@ from forgeai.core.retrieval import Embedder
 from forgeai.core.schemas import FactLedger, ForgeModel, GapFlag, Requirements
 from forgeai.exam import build_exam, save_exam
 from forgeai.ledger import build_ledger_from_folder
-from forgeai.optimizer import make_evaluator, optimize
+from forgeai.optimizer import ablate_tools, make_evaluator, optimize
 from forgeai.passport import build_passport, render_report
 
 T = TypeVar("T")
@@ -302,10 +303,9 @@ def run_factory(
 
     eval_set = stages.run("exam", exam_stage)
 
+    evaluate = make_evaluator(ledger, docs_folder, llm=llm, embedder=embedder, settings=settings)
+
     def optimize_stage():
-        evaluate = make_evaluator(
-            ledger, docs_folder, llm=llm, embedder=embedder, settings=settings
-        )
         result = optimize(
             genome,
             eval_set,
@@ -324,7 +324,43 @@ def run_factory(
         )
         return result, detail
 
-    stages.run("optimize", optimize_stage)
+    optimization = stages.run("optimize", optimize_stage)
+
+    def ablation_stage():
+        log = optimization.log
+        version = (
+            max(
+                [it.candidate_version for it in log.iterations],
+                default=optimization.best.version,
+            )
+            + 1
+        )
+
+        shipped, report, evaluation = ablate_tools(
+            optimization.best,
+            eval_set,
+            optimization.final,
+            evaluate=evaluate,
+            version=version,
+        )
+
+        report.save(run_dir / "ablation.json")
+
+        if evaluation is not None:
+            shipped.save(run_dir / f"agent_v{shipped.version}.json")
+            shipped.save(run_dir / "agent_final.json")
+            save_evaluation(evaluation, run_dir, name="eval_final")
+
+        if not report.results:
+            return report, "no tools to test"
+
+        kept = ", ".join(r.tool for r in report.results if r.kept) or "none"
+        removed = ", ".join(r.tool for r in report.results if not r.kept) or "none"
+        reverted = " (removal reverted)" if report.reverted else ""
+
+        return report, f"kept: {kept}; removed: {removed}{reverted}"
+
+    stages.run("ablation", ablation_stage)
 
     def report_stage():
         passport = build_passport(run_dir, docs_folder)

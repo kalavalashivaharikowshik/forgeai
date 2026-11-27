@@ -12,7 +12,7 @@ from forgeai.config import get_settings
 from forgeai.core.schemas import AgentGenome, EvalSet, ForgeModel, Requirements
 from forgeai.exam import ExamReport
 from forgeai.ledger import build_ledger_from_folder
-from forgeai.optimizer import OptimizationLog, diagnose
+from forgeai.optimizer import AblationReport, OptimizationLog, diagnose
 from forgeai.passport.models import Passport, RemainingFailure, VersionScore
 
 T = TypeVar("T", bound=ForgeModel)
@@ -62,7 +62,8 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
     agent_file = run_dir / "agent_final.json"
     genome = AgentGenome.load(agent_file if agent_file.exists() else run_dir / "agent_v0.json")
     changed = log is not None and log.final_version != log.baseline.agent_version
-    final_dir = run_dir / ("eval_final" if changed else "eval_v0")
+    ablation = _load_optional(AblationReport, run_dir / "ablation.json")
+    final_dir = run_dir / ("eval_final" if (run_dir / "eval_final").exists() else "eval_v0")
     final = Scorecard.load(final_dir / "scorecard.json")
     calibration = Calibration.load(final_dir / "calibration.json")
     traces = TraceLog.load(final_dir / "traces.json").traces
@@ -91,11 +92,23 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
                 cases=len(eval_set.practice),
             )
         )
-    if changed:
+    if changed and log is not None:
+        scores.append(
+            VersionScore(
+                version=log.final.agent_version,
+                label="after optimizer (full exam)",
+                practice=log.final.practice_score,
+                hidden=log.final.hidden_score,
+                overall=log.final.score,
+                cases=log.final.total,
+            )
+        )
+
+    if ablation and ablation.reevaluated and not ablation.reverted:
         scores.append(
             VersionScore(
                 version=final.agent_version,
-                label="final (full exam)",
+                label="after tool ablation (full exam)",
                 practice=final.practice_score,
                 hidden=final.hidden_score,
                 overall=final.score,
@@ -172,6 +185,7 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
         exam=exam,
         calibration=calibration,
         baseline=baseline,
+        ablation=ablation,
         final=final,
         scores=scores,
         iterations=log.iterations if log else [],

@@ -123,6 +123,16 @@ def render_report(p: Passport) -> str:
             f"Broke: {', '.join(it.broken_cases) or '-'}\n"
         )
 
+    add("## Tool ablation (does every tool earn its place?)\n")
+    if p.ablation is None or not p.ablation.results:
+        add("No tools were attached, so there was nothing to test.\n")
+    else:
+        for row in p.ablation.results:
+            add(f"- `{row.tool}`: {'KEPT' if row.kept else 'REMOVED'} - {row.reason}")
+        if p.ablation.note:
+            add(f"- Result: {p.ablation.note}")
+        add("")
+
     add("## What still fails and why\n")
     if not p.remaining_failures:
         add("All exam cases pass. Treat this with suspicion and review the exam quality.\n")

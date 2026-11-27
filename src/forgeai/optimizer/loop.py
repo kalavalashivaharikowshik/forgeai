@@ -44,6 +44,7 @@ Record = tuple[EvalCase, AgentTrace, CaseResult]
 class OptimizationResult:
     best: AgentGenome
     log: OptimizationLog
+    final: Evaluation
 
 
 def make_evaluator(
@@ -265,4 +266,4 @@ def optimize(
     if run_dir:
         log.save(run_dir / "iteration_log.json")
         best_genome.save(run_dir / "agent_final.json")
-    return OptimizationResult(best=best_genome, log=log)
+    return OptimizationResult(best=best_genome, log=log, final=final)

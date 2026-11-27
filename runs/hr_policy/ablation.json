@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "tool": "current_date",
+      "used_in_cases": [],
+      "tested_cases": [],
+      "passed_with": null,
+      "passed_without": null,
+      "kept": false,
+      "reason": "never called in the whole exam, so there is no evidence it is needed"
+    }
+  ],
+  "final_version": 0,
+  "reevaluated": true,
+  "reverted": true,
+  "note": "removing current_date lowered practice 95% -> 90%, so the removal was reverted"
+}

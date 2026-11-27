@@ -1,6 +1,6 @@
 # ForgeAI report: hr_policy_assistant
 
-_Generated 2026-11-27T13:29:33+00:00 by code from the run artifacts. No LLM wrote this report._
+_Generated 2026-11-27T14:36:07+00:00 by code from the run artifacts. No LLM wrote this report._
 
 ## Summary
 
@@ -97,6 +97,11 @@ Bias defences: judge from a different model family than the agent; yes/no per ke
 - Practice: 95% -> 95%
 - Fixed: - | Broke: -
 
+## Tool ablation (does every tool earn its place?)
+
+- `current_date`: REMOVED - never called in the whole exam, so there is no evidence it is needed
+- Result: removing current_date lowered practice 95% -> 90%, so the removal was reverted
+
 ## What still fails and why
 
 ### E-024 [out_of_scope/practice] wrong_refusal - persisted after a targeted fix
@@ -123,4 +128,4 @@ Bias defences: judge from a different model family than the agent; yes/no per ke
 
 ## Cost
 
-- Final evaluation: agent tokens 30180, judge tokens 7215
+- Final evaluation: agent tokens 0, judge tokens 0

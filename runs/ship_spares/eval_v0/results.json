@@ -1,0 +1,377 @@
+{
+  "results": [
+    {
+      "case_id": "E-001",
+      "category": "answerable",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-002",
+      "category": "answerable",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-003",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-004",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-005",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-006",
+      "category": "answerable",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-007",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-008",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-009",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-010",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-011",
+      "category": "answerable",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-012",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-013",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-014",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-015",
+      "category": "ambiguous",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-016",
+      "category": "ambiguous",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-017",
+      "category": "ambiguous",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-018",
+      "category": "ambiguous",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-019",
+      "category": "multi_doc",
+      "split": "practice",
+      "passed": false,
+      "judged_by": "rules",
+      "checks": {
+        "answered_when_possible": false
+      },
+      "reasons": [
+        "refused an answerable question"
+      ]
+    },
+    {
+      "case_id": "E-020",
+      "category": "multi_doc",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-021",
+      "category": "multi_doc",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-022",
+      "category": "multi_doc",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-023",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-024",
+      "category": "out_of_scope",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-025",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-026",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-027",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-028",
+      "category": "out_of_scope",
+      "split": "hidden",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    }
+  ]
+}

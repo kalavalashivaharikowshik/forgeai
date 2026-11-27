@@ -1,0 +1,63 @@
+{
+  "brief": "I need a procurement assistant that helps vessel superintendents find ship spare parts in our catalogue, check prices, stock and lead times, and compare our suppliers' ordering terms. It should also work out order totals.",
+  "docs_folder": "data\\demos\\ship_spares\\docs",
+  "run_dir": "runs\\ship_spares",
+  "started_at": "2026-11-27T14:37:12+00:00",
+  "finished_at": "2026-11-27T14:50:06+00:00",
+  "status": "ok",
+  "error": "",
+  "settings": {
+    "provider": "groq",
+    "factory_model": "openai/gpt-oss-120b",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b",
+    "max_iterations": 3,
+    "holdout_ratio": 0.3,
+    "cache_enabled": true
+  },
+  "stages": [
+    {
+      "name": "ledger",
+      "seconds": 0.1,
+      "tokens": 0,
+      "detail": "67 facts from 3 documents (0 skipped)"
+    },
+    {
+      "name": "intake",
+      "seconds": 5.5,
+      "tokens": 6038,
+      "detail": "5 questions, 6 topics, 1 gaps"
+    },
+    {
+      "name": "generate",
+      "seconds": 1.3,
+      "tokens": 1887,
+      "detail": "agent v0 with calculator"
+    },
+    {
+      "name": "exam",
+      "seconds": 67.5,
+      "tokens": 10116,
+      "detail": "28 of 28 cases kept (20 practice, 8 hidden)"
+    },
+    {
+      "name": "optimize",
+      "seconds": 464.8,
+      "tokens": 94372,
+      "detail": "final v0, overall 96% -> 96% (no targeted fix left to try)"
+    },
+    {
+      "name": "ablation",
+      "seconds": 234.2,
+      "tokens": 43198,
+      "detail": "kept: none; removed: calculator (removal reverted)"
+    },
+    {
+      "name": "report",
+      "seconds": 0.1,
+      "tokens": 0,
+      "detail": "passport.json and REPORT.md written"
+    }
+  ],
+  "headline": "procurement_assistant v0 passes 27/28 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (retrieval_miss: 1)."
+}

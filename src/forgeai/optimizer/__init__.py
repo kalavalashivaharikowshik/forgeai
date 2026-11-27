@@ -1,5 +1,6 @@
 """Critic-optimizer loop: evidence-based diagnosis, targeted patches, rollback."""
 
+from forgeai.optimizer.ablation import AblationReport, ToolAblation, ablate_tools
 from forgeai.optimizer.diagnosis import diagnose, plan_fixes
 from forgeai.optimizer.loop import (
     Evaluator,
@@ -45,4 +46,7 @@ __all__ = [
     "plan_fixes",
     "prompt_defect_patch",
     "retrieval_patch",
+    "AblationReport",
+    "ToolAblation",
+    "ablate_tools",
 ]

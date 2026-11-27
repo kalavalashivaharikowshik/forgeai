@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "agent_version": 0,
+    "total": 28,
+    "passed": 27,
+    "score": 0.964,
+    "practice_score": 0.95,
+    "hidden_score": 1.0,
+    "by_category": {
+      "answerable": {
+        "passed": 14,
+        "total": 14
+      },
+      "ambiguous": {
+        "passed": 4,
+        "total": 4
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "judge_agreement": 1.0,
+    "judge_trusted": true,
+    "agent_tokens": 39854,
+    "judge_tokens": 12507,
+    "warnings": [],
+    "provider": "groq",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b"
+  },
+  "final": {
+    "agent_version": 0,
+    "total": 28,
+    "passed": 27,
+    "score": 0.964,
+    "practice_score": 0.95,
+    "hidden_score": 1.0,
+    "by_category": {
+      "answerable": {
+        "passed": 14,
+        "total": 14
+      },
+      "ambiguous": {
+        "passed": 4,
+        "total": 4
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "judge_agreement": 1.0,
+    "judge_trusted": true,
+    "agent_tokens": 39854,
+    "judge_tokens": 12507,
+    "warnings": [],
+    "provider": "groq",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b"
+  },
+  "final_version": 0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "candidate_version": 1,
+      "failure_counts": {
+        "retrieval_miss": 1
+      },
+      "patch": {
+        "category": "retrieval_miss",
+        "target": "retrieval",
+        "before": "chunk_size=81 overlap=20 top_k=4 mode=hybrid",
+        "after": "chunk_size=81 overlap=20 top_k=6 mode=hybrid",
+        "reason": "Expected facts were not retrieved, so the agent never saw them.",
+        "addressed_cases": [
+          "E-019"
+        ]
+      },
+      "practice_before": 0.95,
+      "practice_after": 0.9,
+      "accepted": false,
+      "fixed_cases": [],
+      "broken_cases": [
+        "E-015"
+      ],
+      "note": "rolled back: practice score did not improve"
+    }
+  ],
+  "stop_reason": "no targeted fix left to try",
+  "warnings": []
+}

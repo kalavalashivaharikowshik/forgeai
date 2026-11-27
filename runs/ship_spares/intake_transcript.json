@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "question": "Should the assistant provide responses in a formal, technical tone suitable for vessel superintendents?",
+      "why": "Tone affects phrasing and detail level of answers.",
+      "default_answer": "Yes, use a formal, technical tone."
+    },
+    {
+      "question": "Do you want the assistant to include currency conversion (e.g., USD to local currency) when calculating order totals?",
+      "why": "Currency handling changes calculation logic.",
+      "default_answer": "No, keep totals in USD as listed."
+    },
+    {
+      "question": "Which specific supplier ordering terms should be compared (e.g., payment terms, discounts, delivery lead times, warranty)?",
+      "why": "Clarifies scope of term comparison.",
+      "default_answer": "Compare payment terms, discounts, delivery lead times, and warranty periods."
+    },
+    {
+      "question": "Should the assistant suggest alternative parts when the requested part is out of stock?",
+      "why": "Impacts recommendation behavior.",
+      "default_answer": "Yes, suggest compatible alternatives from the catalogue."
+    },
+    {
+      "question": "Is there a maximum order quantity or budget limit that the assistant must enforce?",
+      "why": "Limits affect order total calculations.",
+      "default_answer": "No specific limits; calculate totals based on requested quantities."
+    }
+  ],
+  "answers": [
+    {
+      "question": "Should the assistant provide responses in a formal, technical tone suitable for vessel superintendents?",
+      "answer": "Yes, use a formal, technical tone.",
+      "assumed": true
+    },
+    {
+      "question": "Do you want the assistant to include currency conversion (e.g., USD to local currency) when calculating order totals?",
+      "answer": "No, keep totals in USD as listed.",
+      "assumed": true
+    },
+    {
+      "question": "Which specific supplier ordering terms should be compared (e.g., payment terms, discounts, delivery lead times, warranty)?",
+      "answer": "Compare payment terms, discounts, delivery lead times, and warranty periods.",
+      "assumed": true
+    },
+    {
+      "question": "Should the assistant suggest alternative parts when the requested part is out of stock?",
+      "answer": "Yes, suggest compatible alternatives from the catalogue.",
+      "assumed": true
+    },
+    {
+      "question": "Is there a maximum order quantity or budget limit that the assistant must enforce?",
+      "answer": "No specific limits; calculate totals based on requested quantities.",
+      "assumed": true
+    }
+  ]
+}

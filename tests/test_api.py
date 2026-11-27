@@ -164,3 +164,10 @@ def test_chat_with_a_runs_agent(make_client):
 def test_chat_with_unknown_run_is_404(make_client):
     client, _, _ = make_client()
     assert client.post("/runs/nope/chat", json={"question": "Hello?"}).status_code == 404
+
+
+def test_root_redirects_to_the_docs(make_client):
+    client, _, _ = make_client()
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"

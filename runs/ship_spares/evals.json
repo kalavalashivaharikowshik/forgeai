@@ -1,0 +1,438 @@
+{
+  "cases": [
+    {
+      "case_id": "E-001",
+      "question": "What is the unit price and stock quantity for part SP-1001?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-001"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "unit_price_usd: 3981.42",
+        "stock_qty: 2"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-002",
+      "question": "What minimum order value is required according to the BlueWave supplier terms?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-040"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf"
+      ],
+      "key_points": [
+        "minimum order value of USD 1000"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-003",
+      "question": "What is the minimum order value for MarineTech Supplies?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-056"
+      ],
+      "expected_sources": [
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "minimum order value for MarineTech Supplies of USD 500"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-004",
+      "question": "Is part SP-1002 currently in stock and what is its lead time?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-002"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "stock_qty: 0",
+        "lead_time_days: 3"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-005",
+      "question": "What payment terms does BlueWave Marine offer?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-042"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf"
+      ],
+      "key_points": [
+        "payment terms of net 45 days from the invoice date"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-006",
+      "question": "How many days does MarineTech Supplies allow for payment after invoicing?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-058"
+      ],
+      "expected_sources": [
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "payment terms of net 30 days from the invoice date"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-007",
+      "question": "How many Fuel injector nozzles (SP-1003) are available and what is their price?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-003"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "stock_qty: 40",
+        "unit_price_usd: 408.31"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-008",
+      "question": "What surcharge applies for urgent delivery within 48 hours under BlueWave terms?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-044"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf"
+      ],
+      "key_points": [
+        "surcharge of 20 percent"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-009",
+      "question": "What is the urgent‑delivery surcharge percentage for MarineTech Supplies?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-060"
+      ],
+      "expected_sources": [
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "surcharge of 15 percent"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-010",
+      "question": "What is the lead time and available quantity for part SP-1004?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-004"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "lead_time_days: 3",
+        "stock_qty: 6"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-011",
+      "question": "What discount is given for orders above USD 15000 with BlueWave?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-046"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf"
+      ],
+      "key_points": [
+        "bulk discount of 7 percent"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-012",
+      "question": "What bulk discount does MarineTech Supplies apply to orders over USD 10000?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-062"
+      ],
+      "expected_sources": [
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "bulk discount of 5 percent"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-013",
+      "question": "What is the unit price and compatible engine for the Cylinder liner (SP-1005)?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-005"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "unit_price_usd: 9174.03",
+        "compatible_engine: MAN B&W 6S50MC"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-014",
+      "question": "How long is the warranty period for all parts under BlueWave terms?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-049"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf"
+      ],
+      "key_points": [
+        "warranty of 18 months from delivery"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-015",
+      "question": "Hey, do you know how long it takes to get that engine liner and what the price looks like?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-006"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "SP-1006",
+        "9819.32",
+        "21"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-016",
+      "question": "If something's off with a part, can we send it back quickly without extra charges?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-051"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf"
+      ],
+      "key_points": [
+        "30 days"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-017",
+      "question": "What’s the coverage period for defects on the parts we order?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-064"
+      ],
+      "expected_sources": [
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "12 months",
+        "warranty"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-018",
+      "question": "Got any info on the lead time and cost for the other cylinder liner model?",
+      "category": "ambiguous",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-007"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "SP-1007",
+        "11493.94",
+        "5"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-019",
+      "question": "Which ports are served for standard delivery by both BlueWave Marine and MarineTech Supplies?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-043",
+        "F-059"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf",
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "Singapore",
+        "Mumbai"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-020",
+      "question": "How do the payment terms differ between BlueWave Marine and MarineTech Supplies?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-042",
+        "F-058"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf",
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "net 45 days",
+        "net 30 days"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-021",
+      "question": "What are the surcharge percentages and delivery windows for urgent orders from each supplier?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-044",
+        "F-060"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf",
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "48 hours",
+        "15 percent"
+      ],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-022",
+      "question": "What are the minimum order values required by BlueWave Marine and MarineTech Supplies?",
+      "category": "multi_doc",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-040",
+        "F-056"
+      ],
+      "expected_sources": [
+        "supplier_terms_bluewave.pdf",
+        "supplier_terms_marinetech.pdf"
+      ],
+      "key_points": [
+        "USD 1000",
+        "USD 500"
+      ],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-023",
+      "question": "Can you tell me the part number for the 3‑phase motor used in the main engine cooling system?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-024",
+      "question": "I need advice on whether the new contract terms for our supplier comply with international maritime law.",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "hidden"
+    },
+    {
+      "case_id": "E-025",
+      "question": "What is the recommended dosage of medication for seasickness for crew members?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-026",
+      "question": "Could you help me draft a safety inspection report for the vessel's fire suppression system?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-027",
+      "question": "Do you have any information on the availability of a specific spare part that isn’t listed in the catalogue?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
+    },
+    {
+      "case_id": "E-028",
+      "question": "What’s the best restaurant near the port of Singapore for my crew’s dinner?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "hidden"
+    }
+  ]
+}

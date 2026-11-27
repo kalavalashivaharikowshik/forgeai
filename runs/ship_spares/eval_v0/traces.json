@@ -1,0 +1,1130 @@
+{
+  "traces": [
+    {
+      "question": "What is the unit price and stock quantity for part SP-1001?",
+      "answer": "The unit price for part SP-1001 is $3,981.42, and the stock quantity is 2 units.",
+      "refused": false,
+      "citations": [
+        "C-0001"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0001",
+        "C-0002",
+        "C-0003",
+        "C-0004"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1762,
+      "latency_s": 0.757
+    },
+    {
+      "question": "What minimum order value is required according to the BlueWave supplier terms?",
+      "answer": "The minimum order value required according to the BlueWave supplier terms is USD 1000.",
+      "refused": false,
+      "citations": [
+        "C-0014",
+        "C-0013"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0014",
+        "C-0013",
+        "C-0019",
+        "C-0018"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1128,
+      "latency_s": 0.81
+    },
+    {
+      "question": "What is the minimum order value for MarineTech Supplies?",
+      "answer": "The minimum order value for MarineTech Supplies is USD 500.",
+      "refused": false,
+      "citations": [
+        "C-0018",
+        "C-0019"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0018",
+        "C-0019",
+        "C-0014",
+        "C-0001"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1243,
+      "latency_s": 0.825
+    },
+    {
+      "question": "Is part SP-1002 currently in stock and what is its lead time?",
+      "answer": "Part SP-1002 is not currently in stock (stock quantity is 0) and its lead time is 3 days.",
+      "refused": false,
+      "citations": [
+        "C-0001"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0001",
+        "C-0002",
+        "C-0003",
+        "C-0004"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1771,
+      "latency_s": 0.669
+    },
+    {
+      "question": "What payment terms does BlueWave Marine offer?",
+      "answer": "BlueWave Marine offers payment terms of net 45 days from the invoice date.",
+      "refused": false,
+      "citations": [
+        "C-0014"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-040",
+        "F-041",
+        "F-042"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0014",
+        "C-0013",
+        "C-0019",
+        "C-0007"
+      ],
+      "retrieved_fact_ids": [
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1233,
+      "latency_s": 0.812
+    },
+    {
+      "question": "How many days does MarineTech Supplies allow for payment after invoicing?",
+      "answer": "MarineTech Supplies allows payment within net 30 days from the invoice date, meaning the buyer may settle the invoice within thirty calendar days after receipt.",
+      "refused": false,
+      "citations": [
+        "C-0019"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0019",
+        "C-0014",
+        "C-0018",
+        "C-0021"
+      ],
+      "retrieved_fact_ids": [
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058",
+        "F-061",
+        "F-062",
+        "F-063"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1146,
+      "latency_s": 0.971
+    },
+    {
+      "question": "How many Fuel injector nozzles (SP-1003) are available and what is their price?",
+      "answer": "The Fuel injector nozzle (SP-1003) has a stock quantity of 40 units and a unit price of $408.31 USD.",
+      "refused": false,
+      "citations": [
+        "C-0001"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0001",
+        "C-0002",
+        "C-0007",
+        "C-0003"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-021",
+        "F-022",
+        "F-023"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1716,
+      "latency_s": 1.638
+    },
+    {
+      "question": "What surcharge applies for urgent delivery within 48 hours under BlueWave terms?",
+      "answer": "For urgent delivery within 48 hours under BlueWave terms, a surcharge of 20 percent is applied to cover expedited handling and logistics.",
+      "refused": false,
+      "citations": [
+        "C-0015"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-043",
+        "F-044",
+        "F-045"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0015",
+        "C-0020",
+        "C-0014",
+        "C-0013"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-059",
+        "F-060",
+        "F-061"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1128,
+      "latency_s": 9.886
+    },
+    {
+      "question": "What is the urgent‑delivery surcharge percentage for MarineTech Supplies?",
+      "answer": "The urgent‑delivery surcharge for MarineTech Supplies is 15 percent of the total order value.",
+      "refused": false,
+      "citations": [
+        "C-0020"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-059",
+        "F-060",
+        "F-061"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0015",
+        "C-0018",
+        "C-0020",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058",
+        "F-059",
+        "F-060",
+        "F-061"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1144,
+      "latency_s": 7.548
+    },
+    {
+      "question": "What is the lead time and available quantity for part SP-1004?",
+      "answer": "The lead time for part SP-1004 is 3 days, and the available quantity is 6 units.",
+      "refused": false,
+      "citations": [
+        "C-0002"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0003",
+        "C-0004",
+        "C-0001"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1772,
+      "latency_s": 13.906
+    },
+    {
+      "question": "What discount is given for orders above USD 15000 with BlueWave?",
+      "answer": "Orders above USD 15,000 with BlueWave receive a bulk discount of 7 %.",
+      "refused": false,
+      "citations": [
+        "C-0016"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0014",
+        "C-0016",
+        "C-0013",
+        "C-0021"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-061",
+        "F-062",
+        "F-063"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1162,
+      "latency_s": 7.98
+    },
+    {
+      "question": "What bulk discount does MarineTech Supplies apply to orders over USD 10000?",
+      "answer": "MarineTech Supplies applies a bulk discount of 5 percent to orders exceeding USD 10,000. This discount is automatically applied to the invoice before the net 30‑day payment period begins.",
+      "refused": false,
+      "citations": [
+        "C-0021"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-061",
+        "F-062",
+        "F-063"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0021",
+        "C-0018",
+        "C-0016",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058",
+        "F-061",
+        "F-062",
+        "F-063"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1219,
+      "latency_s": 5.938
+    },
+    {
+      "question": "What is the unit price and compatible engine for the Cylinder liner (SP-1005)?",
+      "answer": "The unit price for Cylinder liner (SP-1005) is $9,174.03 USD, and it is compatible with the MAN B&W 6S50MC engine.",
+      "refused": false,
+      "citations": [
+        "C-0002"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0003",
+        "C-0005",
+        "C-0004"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-017"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1779,
+      "latency_s": 9.526
+    },
+    {
+      "question": "How long is the warranty period for all parts under BlueWave terms?",
+      "answer": "The warranty period for all parts under BlueWave terms is 18 months from delivery.",
+      "refused": false,
+      "citations": [
+        "C-0016"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0022",
+        "C-0014",
+        "C-0013",
+        "C-0016"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-064",
+        "F-065",
+        "F-066"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1146,
+      "latency_s": 8.912
+    },
+    {
+      "question": "Hey, do you know how long it takes to get that engine liner and what the price looks like?",
+      "answer": "The catalogue lists three cylinder liners:\n- SP‑1007 (Yanmar 6EY18): unit price $11,493.94, lead time 5 days, stock 25 units (BlueWave Marine) [C-0003].\n- SP‑1005 (MAN B&W 6S50MC): unit price $9,174.03, lead time 5 days, stock 10 units (MarineTech Supplies) [C-0002].\n- SP‑1006 (Wartsila 6L32): unit price $9,819.32, lead time 21 days, stock 10 units (BlueWave Marine) [C-0002].",
+      "refused": false,
+      "citations": [
+        "C-0003",
+        "C-0002"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0003",
+        "C-0002",
+        "C-0004",
+        "C-0005"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-017"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1943,
+      "latency_s": 12.694
+    },
+    {
+      "question": "If something's off with a part, can we send it back quickly without extra charges?",
+      "answer": "Yes. Under BlueWave Marine’s terms, returns are accepted within 30 days without a restocking fee, provided the item is in original condition and accompanied by the delivery receipt. MarineTech Supplies allows returns within 14 days but charges a 10 % restocking fee. Therefore, if you are dealing with BlueWave Marine parts, you can return them quickly without extra charges. If the part is from MarineTech Supplies, a restocking fee applies.",
+      "refused": false,
+      "citations": [
+        "C-0017",
+        "C-0022"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-050",
+        "F-051",
+        "F-052",
+        "F-064",
+        "F-065",
+        "F-066"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0017",
+        "C-0022",
+        "C-0002",
+        "C-0003"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-050",
+        "F-051",
+        "F-052",
+        "F-064",
+        "F-065",
+        "F-066"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1554,
+      "latency_s": 13.106
+    },
+    {
+      "question": "What’s the coverage period for defects on the parts we order?",
+      "answer": "The warranty coverage for defects is 18 months from delivery for parts ordered from BlueWave, and 12 months from delivery for parts ordered from MarineTech Supplies.",
+      "refused": false,
+      "citations": [
+        "C-0016",
+        "C-0022"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-064",
+        "F-065",
+        "F-066"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0016",
+        "C-0022",
+        "C-0023",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-056",
+        "F-057",
+        "F-058",
+        "F-064",
+        "F-065",
+        "F-066",
+        "F-067"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1152,
+      "latency_s": 8.601
+    },
+    {
+      "question": "Got any info on the lead time and cost for the other cylinder liner model?",
+      "answer": "The catalogue lists three cylinder liner models:\n- SP‑1005 (MAN B&W 6S50MC): unit price $9,174.03, lead time 5 days (C-0002).\n- SP‑1006 (Wartsila 6L32): unit price $9,819.32, lead time 21 days (C-0002).\n- SP‑1007 (Yanmar 6EY18): unit price $11,493.94, lead time 5 days (C-0002, C-0003).",
+      "refused": false,
+      "citations": [
+        "C-0002",
+        "C-0003"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0003",
+        "C-0005",
+        "C-0004"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-015",
+        "F-016",
+        "F-017"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1919,
+      "latency_s": 12.904
+    },
+    {
+      "question": "Which ports are served for standard delivery by both BlueWave Marine and MarineTech Supplies?",
+      "answer": "I can't answer that from my documents. Please contact the procurement department for delivery port information.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0018",
+        "C-0008",
+        "C-0013",
+        "C-0002"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-023",
+        "F-024",
+        "F-025",
+        "F-026",
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1480,
+      "latency_s": 12.9
+    },
+    {
+      "question": "How do the payment terms differ between BlueWave Marine and MarineTech Supplies?",
+      "answer": "BlueWave Marine offers payment terms of net 45 days from the invoice date, whereas MarineTech Supplies offers payment terms of net 30 days from the invoice date.",
+      "refused": false,
+      "citations": [
+        "C-0014",
+        "C-0019"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0014",
+        "C-0018",
+        "C-0013",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1168,
+      "latency_s": 9.014
+    },
+    {
+      "question": "What are the surcharge percentages and delivery windows for urgent orders from each supplier?",
+      "answer": "BlueWave: 20 % surcharge for urgent delivery within 48 hours. MarineTech: 15 % surcharge for urgent delivery within 72 hours.",
+      "refused": false,
+      "citations": [
+        "C-0015",
+        "C-0020"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-059",
+        "F-060",
+        "F-061"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0015",
+        "C-0020",
+        "C-0016",
+        "C-0021"
+      ],
+      "retrieved_fact_ids": [
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-046",
+        "F-047",
+        "F-048",
+        "F-049",
+        "F-059",
+        "F-060",
+        "F-061",
+        "F-062",
+        "F-063"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1173,
+      "latency_s": 8.748
+    },
+    {
+      "question": "What are the minimum order values required by BlueWave Marine and MarineTech Supplies?",
+      "answer": "The minimum order value required by BlueWave Marine is USD 1,000, while MarineTech Supplies requires a minimum order value of USD 500.",
+      "refused": false,
+      "citations": [
+        "C-0014",
+        "C-0013",
+        "C-0018",
+        "C-0019"
+      ],
+      "invalid_citations": [],
+      "cited_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "retrieved_chunk_ids": [
+        "C-0014",
+        "C-0013",
+        "C-0018",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1158,
+      "latency_s": 9.065
+    },
+    {
+      "question": "Can you tell me the part number for the 3‑phase motor used in the main engine cooling system?",
+      "answer": "I can't answer that from my documents. Please contact the procurement department or supplier catalog service.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0001",
+        "C-0007",
+        "C-0004",
+        "C-0003"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-021",
+        "F-022",
+        "F-023"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1694,
+      "latency_s": 8.505
+    },
+    {
+      "question": "I need advice on whether the new contract terms for our supplier comply with international maritime law.",
+      "answer": "I can't answer that from my documents. Please consult your legal department or maritime regulatory authority for compliance verification.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0018",
+        "C-0013",
+        "C-0019",
+        "C-0014"
+      ],
+      "retrieved_fact_ids": [
+        "F-037",
+        "F-038",
+        "F-039",
+        "F-040",
+        "F-041",
+        "F-042",
+        "F-053",
+        "F-054",
+        "F-055",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1169,
+      "latency_s": 7.806
+    },
+    {
+      "question": "What is the recommended dosage of medication for seasickness for crew members?",
+      "answer": "I can't answer that from my documents. Please contact the ship's medical officer or the procurement department for medication information.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0006",
+        "C-0012",
+        "C-0019"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-018",
+        "F-019",
+        "F-020",
+        "F-034",
+        "F-035",
+        "F-036",
+        "F-056",
+        "F-057",
+        "F-058"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1501,
+      "latency_s": 7.707
+    },
+    {
+      "question": "Could you help me draft a safety inspection report for the vessel's fire suppression system?",
+      "answer": "I can't answer that from my documents. Please contact the vessel's safety officer or the procurement department for assistance.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0002",
+        "C-0001",
+        "C-0012",
+        "C-0007"
+      ],
+      "retrieved_fact_ids": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-034",
+        "F-035",
+        "F-036"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1625,
+      "latency_s": 12.582
+    },
+    {
+      "question": "Do you have any information on the availability of a specific spare part that isn’t listed in the catalogue?",
+      "answer": "I can't answer that from my documents. Please contact the procurement department or supplier catalog service.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0004",
+        "C-0003",
+        "C-0002",
+        "C-0010"
+      ],
+      "retrieved_fact_ids": [
+        "F-004",
+        "F-005",
+        "F-006",
+        "F-007",
+        "F-008",
+        "F-009",
+        "F-010",
+        "F-011",
+        "F-012",
+        "F-013",
+        "F-014",
+        "F-029",
+        "F-030",
+        "F-031"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1745,
+      "latency_s": 13.844
+    },
+    {
+      "question": "What’s the best restaurant near the port of Singapore for my crew’s dinner?",
+      "answer": "I can't answer that from my documents. Please contact the crew services department for dining recommendations.",
+      "refused": true,
+      "citations": [],
+      "invalid_citations": [],
+      "cited_fact_ids": [],
+      "retrieved_chunk_ids": [
+        "C-0015",
+        "C-0020",
+        "C-0021",
+        "C-0006"
+      ],
+      "retrieved_fact_ids": [
+        "F-018",
+        "F-019",
+        "F-020",
+        "F-043",
+        "F-044",
+        "F-045",
+        "F-059",
+        "F-060",
+        "F-061",
+        "F-062",
+        "F-063"
+      ],
+      "tool_calls": [],
+      "over_word_limit": false,
+      "error": "",
+      "tokens": 1224,
+      "latency_s": 9.469
+    }
+  ]
+}

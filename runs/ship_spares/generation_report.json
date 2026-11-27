@@ -1,0 +1,20 @@
+{
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "topic": "price check, stock availability, lead time inquiry, alternative part suggestion",
+      "accepted": false,
+      "reason": "linked topic 'price check, stock availability, lead time inquiry, alternative part suggestion' is not a must-answer topic"
+    },
+    {
+      "tool": "calculator",
+      "topic": "order total calculation",
+      "accepted": true,
+      "reason": "verified"
+    }
+  ],
+  "warnings": [
+    "Agent will refuse 'spare parts lookup': Facts only cover warranties and returns, not lookup information."
+  ],
+  "system_prompt_words": 206
+}

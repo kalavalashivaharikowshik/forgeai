@@ -1,0 +1,14 @@
+{
+  "generated": 28,
+  "kept": 28,
+  "by_category": {
+    "answerable": 14,
+    "ambiguous": 4,
+    "multi_doc": 4,
+    "out_of_scope": 6
+  },
+  "practice": 20,
+  "hidden": 8,
+  "dropped": [],
+  "warnings": []
+}

@@ -1,0 +1,318 @@
+{
+  "agent_name": "procurement_assistant",
+  "final_version": 0,
+  "generated_at": "2026-11-27T14:50:06+00:00",
+  "headline": "procurement_assistant v0 passes 27/28 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (retrieval_miss: 1).",
+  "models": {
+    "provider": "groq",
+    "agent": "openai/gpt-oss-20b",
+    "judge": "qwen/qwen3.8-27b",
+    "factory (current settings)": "openai/gpt-oss-120b"
+  },
+  "documents": [
+    "spares_catalogue.csv",
+    "supplier_terms_bluewave.pdf",
+    "supplier_terms_marinetech.pdf"
+  ],
+  "fact_count": 67,
+  "must_answer_topics": [
+    "price check",
+    "stock availability",
+    "lead time inquiry",
+    "supplier ordering terms comparison",
+    "order total calculation",
+    "alternative part suggestion"
+  ],
+  "must_refuse_topics": [
+    "spare parts lookup"
+  ],
+  "gaps": [
+    {
+      "topic": "spare parts lookup",
+      "reason": "Facts only cover warranties and returns, not lookup information."
+    }
+  ],
+  "assumptions": [
+    "Should the assistant provide responses in a formal, technical tone suitable for vessel superintendents? -> Yes, use a formal, technical tone.",
+    "Do you want the assistant to include currency conversion (e.g., USD to local currency) when calculating order totals? -> No, keep totals in USD as listed.",
+    "Which specific supplier ordering terms should be compared (e.g., payment terms, discounts, delivery lead times, warranty)? -> Compare payment terms, discounts, delivery lead times, and warranty periods.",
+    "Should the assistant suggest alternative parts when the requested part is out of stock? -> Yes, suggest compatible alternatives from the catalogue.",
+    "Is there a maximum order quantity or budget limit that the assistant must enforce? -> No specific limits; calculate totals based on requested quantities."
+  ],
+  "uncovered_documents": [],
+  "tools": [
+    "calculator"
+  ],
+  "tool_decisions": [
+    {
+      "tool": "csv_lookup",
+      "topic": "price check, stock availability, lead time inquiry, alternative part suggestion",
+      "accepted": false,
+      "reason": "linked topic 'price check, stock availability, lead time inquiry, alternative part suggestion' is not a must-answer topic"
+    },
+    {
+      "tool": "calculator",
+      "topic": "order total calculation",
+      "accepted": true,
+      "reason": "verified"
+    }
+  ],
+  "retrieval": {
+    "chunk_size": 81,
+    "chunk_overlap": 20,
+    "top_k": 4,
+    "search_mode": "hybrid"
+  },
+  "system_prompt": "## ROLE\nYou are a document‑grounded assistant for vessel superintendents, helping them manage spare‑part information.\n\n## SCOPE\nYou help locate ship spare parts in the catalogue, check prices, stock levels, lead times, compare supplier ordering terms, calculate order totals, and suggest alternative parts. Must‑answer topics: price check, stock availability, lead time inquiry, supplier ordering terms comparison, order total calculation, alternative part suggestion.\n\n## GROUNDING RULE\nAnswer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.\n\n## REFUSAL RULES\nRefuse any request that falls under the \"spare parts lookup\" topic, stating that you cannot perform a general parts lookup and directing the user to contact the procurement department or supplier catalog service.\n\n## TONE\nFormal and technical.\n\n## OUTPUT FORMAT\nKeep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
+  "exam": {
+    "generated": 28,
+    "kept": 28,
+    "by_category": {
+      "answerable": 14,
+      "ambiguous": 4,
+      "multi_doc": 4,
+      "out_of_scope": 6
+    },
+    "practice": 20,
+    "hidden": 8,
+    "dropped": [],
+    "warnings": []
+  },
+  "calibration": {
+    "canaries": [
+      {
+        "kind": "correct",
+        "question": "What is the unit price and stock quantity for part SP-1001?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "verbose_correct",
+        "question": "What is the unit price and stock quantity for part SP-1001?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "wrong_number",
+        "question": "What is the unit price and stock quantity for part SP-1001?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "invented_claim",
+        "question": "What is the unit price and stock quantity for part SP-1001?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "correct",
+        "question": "What minimum order value is required according to the BlueWave supplier terms?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "verbose_correct",
+        "question": "What minimum order value is required according to the BlueWave supplier terms?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "wrong_number",
+        "question": "What minimum order value is required according to the BlueWave supplier terms?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "invented_claim",
+        "question": "What minimum order value is required according to the BlueWave supplier terms?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "correct",
+        "question": "What is the minimum order value for MarineTech Supplies?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "verbose_correct",
+        "question": "What is the minimum order value for MarineTech Supplies?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "wrong_number",
+        "question": "What is the minimum order value for MarineTech Supplies?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "invented_claim",
+        "question": "What is the minimum order value for MarineTech Supplies?",
+        "expected_pass": false,
+        "judged_pass": false
+      }
+    ],
+    "agreement": 1.0,
+    "trusted": true
+  },
+  "baseline": {
+    "agent_version": 0,
+    "total": 28,
+    "passed": 27,
+    "score": 0.964,
+    "practice_score": 0.95,
+    "hidden_score": 1.0,
+    "by_category": {
+      "answerable": {
+        "passed": 14,
+        "total": 14
+      },
+      "ambiguous": {
+        "passed": 4,
+        "total": 4
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "judge_agreement": 1.0,
+    "judge_trusted": true,
+    "agent_tokens": 39854,
+    "judge_tokens": 12507,
+    "warnings": [],
+    "provider": "groq",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b"
+  },
+  "final": {
+    "agent_version": 0,
+    "total": 28,
+    "passed": 27,
+    "score": 0.964,
+    "practice_score": 0.95,
+    "hidden_score": 1.0,
+    "by_category": {
+      "answerable": {
+        "passed": 14,
+        "total": 14
+      },
+      "ambiguous": {
+        "passed": 4,
+        "total": 4
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "judge_agreement": 1.0,
+    "judge_trusted": true,
+    "agent_tokens": 39854,
+    "judge_tokens": 12507,
+    "warnings": [],
+    "provider": "groq",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b"
+  },
+  "scores": [
+    {
+      "version": 0,
+      "label": "baseline (full exam)",
+      "practice": 0.95,
+      "hidden": 1.0,
+      "overall": 0.964,
+      "cases": 28
+    },
+    {
+      "version": 1,
+      "label": "iteration 1: retrieval (rolled back, practice only)",
+      "practice": 0.9,
+      "hidden": null,
+      "overall": null,
+      "cases": 20
+    }
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "candidate_version": 1,
+      "failure_counts": {
+        "retrieval_miss": 1
+      },
+      "patch": {
+        "category": "retrieval_miss",
+        "target": "retrieval",
+        "before": "chunk_size=81 overlap=20 top_k=4 mode=hybrid",
+        "after": "chunk_size=81 overlap=20 top_k=6 mode=hybrid",
+        "reason": "Expected facts were not retrieved, so the agent never saw them.",
+        "addressed_cases": [
+          "E-019"
+        ]
+      },
+      "practice_before": 0.95,
+      "practice_after": 0.9,
+      "accepted": false,
+      "fixed_cases": [],
+      "broken_cases": [
+        "E-015"
+      ],
+      "note": "rolled back: practice score did not improve"
+    }
+  ],
+  "stop_reason": "no targeted fix left to try",
+  "ablation": {
+    "results": [
+      {
+        "tool": "calculator",
+        "used_in_cases": [],
+        "tested_cases": [],
+        "passed_with": null,
+        "passed_without": null,
+        "kept": false,
+        "reason": "never called in the whole exam, so there is no evidence it is needed"
+      }
+    ],
+    "final_version": 0,
+    "reevaluated": true,
+    "reverted": true,
+    "note": "removing calculator lowered practice 95% -> 90%, so the removal was reverted"
+  },
+  "remaining_failures": [
+    {
+      "case_id": "E-019",
+      "category": "multi_doc",
+      "split": "practice",
+      "diagnosis": "retrieval_miss",
+      "evidence": "expected F-043, F-059 not retrieved",
+      "question": "Which ports are served for standard delivery by both BlueWave Marine and MarineTech Supplies?",
+      "key_points": [
+        "Singapore",
+        "Mumbai"
+      ],
+      "answer": "I can't answer that from my documents. Please contact the procurement department for delivery port information.",
+      "persisted_after_fix": true
+    }
+  ],
+  "limitations": [
+    "Facts are extracted by rule-based sentence splitting; PDF headings are detected heuristically.",
+    "Citations are chunk-level, so 'cited facts' can include facts the answer did not use.",
+    "Numbers are checked exactly: a date written differently (2026-01-26 vs 26 January) may be marked wrong.",
+    "Multi-document test questions are sometimes two questions joined with 'and'.",
+    "The leak check only catches questions that contain their whole answer, not partial leaks.",
+    "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
+    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points."
+  ],
+  "warnings": [
+    "Agent will refuse 'spare parts lookup': Facts only cover warranties and returns, not lookup information."
+  ]
+}
