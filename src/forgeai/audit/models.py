@@ -63,6 +63,9 @@ class Scorecard(ForgeModel):
     agent_tokens: int = 0
     judge_tokens: int = 0
     warnings: list[str] = Field(default_factory=list)
+    provider: str = ""
+    agent_model: str = ""
+    judge_model: str = ""
 
 
 class TraceLog(ForgeModel):

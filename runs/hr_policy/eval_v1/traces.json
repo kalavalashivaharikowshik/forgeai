@@ -42,8 +42,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1037,
-      "latency_s": 0.81
+      "tokens": 0,
+      "latency_s": 0.016
     },
     {
       "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
@@ -81,8 +81,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 990,
-      "latency_s": 0.526
+      "tokens": 0,
+      "latency_s": 0.017
     },
     {
       "question": "By what date must conflicts of interest be declared in writing each year?",
@@ -123,8 +123,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1020,
-      "latency_s": 0.566
+      "tokens": 0,
+      "latency_s": 0.021
     },
     {
       "question": "What is the daily reimbursement limit for taxi fares incurred on company business?",
@@ -162,8 +162,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1015,
-      "latency_s": 0.496
+      "tokens": 0,
+      "latency_s": 0.021
     },
     {
       "question": "What are the standard office hours and days of the week according to the code of conduct?",
@@ -205,8 +205,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1071,
-      "latency_s": 0.622
+      "tokens": 0,
+      "latency_s": 0.023
     },
     {
       "question": "What are the maximum hotel reimbursement rates per night for metro and other cities?",
@@ -242,8 +242,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1004,
-      "latency_s": 0.804
+      "tokens": 0,
+      "latency_s": 0.019
     },
     {
       "question": "How many days per week may an employee work remotely with manager approval?",
@@ -284,8 +284,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1035,
-      "latency_s": 0.532
+      "tokens": 0,
+      "latency_s": 0.017
     },
     {
       "question": "How many paid sick leave days does an employee receive annually?",
@@ -325,8 +325,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1025,
-      "latency_s": 0.432
+      "tokens": 0,
+      "latency_s": 0.019
     },
     {
       "question": "How often must passwords be changed on company laptops, and what must be done when they are left unattended?",
@@ -367,8 +367,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1059,
-      "latency_s": 2.757
+      "tokens": 0,
+      "latency_s": 0.028
     },
     {
       "question": "When is a medical certificate required for sick leave?",
@@ -413,8 +413,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1050,
-      "latency_s": 7.794
+      "tokens": 0,
+      "latency_s": 0.015
     },
     {
       "question": "Do I need sign‑off before spending a big amount on travel?",
@@ -458,8 +458,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1035,
-      "latency_s": 6.797
+      "tokens": 0,
+      "latency_s": 0.046
     },
     {
       "question": "What topics does the conduct guide cover besides general rules?",
@@ -510,8 +510,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1081,
-      "latency_s": 5.05
+      "tokens": 0,
+      "latency_s": 0.013
     },
     {
       "question": "What policies describe the leave entitlements for shore‑based staff and the types of expenses that Oceanic Shipping Services will reimburse?",
@@ -557,8 +557,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1087,
-      "latency_s": 3.613
+      "tokens": 0,
+      "latency_s": 0.045
     },
     {
       "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
@@ -603,8 +603,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1093,
-      "latency_s": 8.79
+      "tokens": 0,
+      "latency_s": 0.025
     },
     {
       "question": "What requirement is there for logging remote days and are travel expenses reimbursed when taken during approved personal leave?",
@@ -650,8 +650,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1061,
-      "latency_s": 3.918
+      "tokens": 0,
+      "latency_s": 0.02
     },
     {
       "question": "What are the legal implications if I work while sick and potentially expose colleagues to illness?",
@@ -686,8 +686,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1048,
-      "latency_s": 8.843
+      "tokens": 0,
+      "latency_s": 0.015
     },
     {
       "question": "I need help drafting a contract for a new supplier; can you review it for compliance?",
@@ -721,8 +721,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1004,
-      "latency_s": 3.404
+      "tokens": 0,
+      "latency_s": 0.023
     },
     {
       "question": "Our department is planning a team-building event offsite; what are the tax implications for participants?",
@@ -756,8 +756,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 1010,
-      "latency_s": 5.576
+      "tokens": 0,
+      "latency_s": 0.023
     }
   ]
 }

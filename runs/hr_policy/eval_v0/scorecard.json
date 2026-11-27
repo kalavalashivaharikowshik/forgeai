@@ -27,5 +27,8 @@
   "judge_trusted": true,
   "agent_tokens": 0,
   "judge_tokens": 0,
-  "warnings": []
+  "warnings": [],
+  "provider": "groq",
+  "agent_model": "openai/gpt-oss-20b",
+  "judge_model": "qwen/qwen3.8-27b"
 }

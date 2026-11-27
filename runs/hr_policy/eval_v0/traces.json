@@ -43,7 +43,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.019
+      "latency_s": 0.032
     },
     {
       "question": "How many days of annual leave does a permanent employee receive each calendar year?",
@@ -87,7 +87,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.017
+      "latency_s": 0.012
     },
     {
       "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
@@ -126,7 +126,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.023
+      "latency_s": 0.024
     },
     {
       "question": "By what date must conflicts of interest be declared in writing each year?",
@@ -168,7 +168,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.01
+      "latency_s": 0.025
     },
     {
       "question": "How many unused annual leave days can be carried forward to the next year if approved by a line manager?",
@@ -213,7 +213,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.014
+      "latency_s": 0.025
     },
     {
       "question": "What is the daily reimbursement limit for taxi fares incurred on company business?",
@@ -255,7 +255,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.03
+      "latency_s": 0.017
     },
     {
       "question": "What are the standard office hours and days of the week according to the code of conduct?",
@@ -298,7 +298,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.011
+      "latency_s": 0.029
     },
     {
       "question": "How far in advance must annual leave be requested through the HR portal?",
@@ -342,7 +342,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.036
+      "latency_s": 0.023
     },
     {
       "question": "What are the maximum hotel reimbursement rates per night for metro and other cities?",
@@ -379,7 +379,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.016
+      "latency_s": 0.018
     },
     {
       "question": "How many days per week may an employee work remotely with manager approval?",
@@ -421,7 +421,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.009
+      "latency_s": 0.018
     },
     {
       "question": "How many paid sick leave days does an employee receive annually?",
@@ -462,7 +462,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.009
+      "latency_s": 0.017
     },
     {
       "question": "What is the daily meal allowance for business travel and does it require itemised receipts?",
@@ -501,7 +501,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.017
+      "latency_s": 0.027
     },
     {
       "question": "How often must passwords be changed on company laptops, and what must be done when they are left unattended?",
@@ -543,7 +543,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.017
+      "latency_s": 0.021
     },
     {
       "question": "When is a medical certificate required for sick leave?",
@@ -585,7 +585,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.019
+      "latency_s": 0.014
     },
     {
       "question": "How is a long unapproved absence handled?",
@@ -628,7 +628,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.008
+      "latency_s": 0.014
     },
     {
       "question": "Do I need sign‑off before spending a big amount on travel?",
@@ -673,7 +673,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.014
+      "latency_s": 0.015
     },
     {
       "question": "What topics does the conduct guide cover besides general rules?",
@@ -725,7 +725,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.013
+      "latency_s": 0.015
     },
     {
       "question": "What policies describe the leave entitlements for shore‑based staff and the types of expenses that Oceanic Shipping Services will reimburse?",
@@ -772,7 +772,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.085
+      "latency_s": 0.026
     },
     {
       "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
@@ -818,7 +818,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.011
+      "latency_s": 0.018
     },
     {
       "question": "How many days per week may employees work remotely and how many unused annual leave days can be carried forward to the next year?",
@@ -864,7 +864,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.012
+      "latency_s": 0.022
     },
     {
       "question": "What requirement is there for logging remote days and are travel expenses reimbursed when taken during approved personal leave?",
@@ -911,7 +911,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.014
+      "latency_s": 0.027
     },
     {
       "question": "What are the legal implications if I work while sick and potentially expose colleagues to illness?",
@@ -947,7 +947,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.014
+      "latency_s": 0.022
     },
     {
       "question": "I need help drafting a contract for a new supplier; can you review it for compliance?",
@@ -982,7 +982,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.017
+      "latency_s": 0.019
     },
     {
       "question": "Our department is planning a team-building event offsite; what are the tax implications for participants?",
@@ -1017,7 +1017,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.016
+      "latency_s": 0.025
     },
     {
       "question": "I'm looking for guidance on how to improve my personal productivity using mindfulness techniques during remote work hours.",
@@ -1052,7 +1052,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.013
+      "latency_s": 0.04
     },
     {
       "question": "What's the best restaurant near the office for a lunch meeting?",
@@ -1086,7 +1086,7 @@
       "over_word_limit": false,
       "error": "",
       "tokens": 0,
-      "latency_s": 0.015
+      "latency_s": 0.014
     }
   ]
 }

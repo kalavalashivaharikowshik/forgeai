@@ -14,6 +14,7 @@ from pathlib import Path
 from forgeai.config import get_settings
 from forgeai.core.llm import get_llm
 from forgeai.core.retrieval import get_embedder
+from forgeai.passport import Passport
 from forgeai.runner import AgentRunner, AgentTrace, load_runner
 
 
@@ -61,6 +62,13 @@ def main(argv: list[str] | None = None) -> int:
         f"Loaded {genome.name} v{genome.version} | model={settings.agent_model} "
         f"| tools: {tools} | chunks: {len(runner.retriever.chunks)}"
     )
+
+    passport_file = args.agent.parent / "passport.json"
+    if passport_file.exists():
+        passport = Passport.load(passport_file)
+        print(f"Passport: {passport.headline}")
+        if passport.gaps:
+            print(f"Known gaps (it will refuse these): {', '.join(g.topic for g in passport.gaps)}")
 
     if args.ask:
         show(runner.ask(args.ask), runner, args.trace)

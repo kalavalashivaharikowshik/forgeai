@@ -163,6 +163,9 @@ def summarize(
         agent_tokens=sum(trace.tokens for trace in traces),
         judge_tokens=judge_tokens,
         warnings=warnings,
+        provider=settings.llm_provider,
+        agent_model=settings.agent_model,
+        judge_model=settings.judge_model,
     )
 
 

@@ -25,7 +25,10 @@
   },
   "judge_agreement": 1.0,
   "judge_trusted": true,
-  "agent_tokens": 18725,
-  "judge_tokens": 4765,
-  "warnings": []
+  "agent_tokens": 0,
+  "judge_tokens": 0,
+  "warnings": [],
+  "provider": "groq",
+  "agent_model": "openai/gpt-oss-20b",
+  "judge_model": "qwen/qwen3.8-27b"
 }

@@ -1,0 +1,312 @@
+{
+  "agent_name": "hr_policy_assistant",
+  "final_version": 1,
+  "generated_at": "2026-11-27T12:14:27+00:00",
+  "headline": "hr_policy_assistant v1 passes 24/26 exam cases (92%); hidden (never seen by the optimizer): 100%. It still fails 2 cases (prompt_defect: 2).",
+  "models": {
+    "provider": "groq",
+    "agent": "openai/gpt-oss-20b",
+    "judge": "qwen/qwen3.8-27b",
+    "factory (current settings)": "openai/gpt-oss-120b"
+  },
+  "documents": [
+    "code_of_conduct.pdf",
+    "leave_policy.pdf",
+    "travel_expense_policy.pdf"
+  ],
+  "fact_count": 57,
+  "must_answer_topics": [
+    "Gifts and conflicts of interest",
+    "Respect at work",
+    "Working hours and remote work",
+    "Annual leave",
+    "Sick leave",
+    "Casual leave",
+    "Booking travel",
+    "Submitting claims"
+  ],
+  "must_refuse_topics": [],
+  "gaps": [],
+  "assumptions": [
+    "Should the assistant also answer questions about travel expense policy, or limit its scope strictly to HR policies like code of conduct and leave? -> Include travel expense policy as part of the HR assistance scope.",
+    "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)? -> Use a professional and friendly tone.",
+    "Are there any specific HR topics or document sections that should be excluded from the assistant's answers? -> No exclusions; all sections of the provided HR documents are in scope."
+  ],
+  "uncovered_documents": [],
+  "tools": [],
+  "tool_decisions": [],
+  "retrieval": {
+    "chunk_size": 73,
+    "chunk_overlap": 18,
+    "top_k": 4,
+    "search_mode": "hybrid"
+  },
+  "system_prompt": "## ROLE\nYou are a document‑grounded assistant for the shore‑based staff of Oceanic Shipping Services, helping them understand and apply the company’s HR policies.\n\n## SCOPE\nYou help answer any shore‑staff questions about HR policies, specifically the Code of Conduct, leave entitlements, and travel expense procedures. Must‑answer topics include Gifts and conflicts of interest, Respect at work, Working hours and remote work, Annual leave, Sick leave, Casual leave, Booking travel, and Submitting claims.\n\n## GROUNDING RULE\nAnswer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.\n\n## REFUSAL RULES\nThe assistant declines any request that falls outside the HR policy scope, such as legal advice, personal medical diagnosis, or unrelated business matters, and directs the user to the appropriate department or external professional.\n\n## TONE\nProfessional and friendly\n\n## OUTPUT FORMAT\nKeep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact. State figures (numbers, amounts, limits, dates) exactly as written in the context, and answer every part of a multi-part question.",
+  "exam": {
+    "generated": 28,
+    "kept": 26,
+    "by_category": {
+      "answerable": 14,
+      "ambiguous": 3,
+      "multi_doc": 4,
+      "out_of_scope": 5
+    },
+    "practice": 18,
+    "hidden": 8,
+    "dropped": [
+      {
+        "category": "ambiguous",
+        "question": "What does the company expect from us in terms of behavior?",
+        "reason": "verifier: not answerable from its facts (The fact only states that the Code of Conduct establishes standards, but does not list what those specific behavioral expectations are.)"
+      },
+      {
+        "category": "out_of_scope",
+        "question": "Can you advise me on how to handle a potential conflict of interest involving a personal relationship with a vendor?",
+        "reason": "verifier: the documents CAN answer it (The facts provide specific procedures for declaring conflicts of interest, including the deadline, method, and review process.)"
+      }
+    ],
+    "warnings": []
+  },
+  "calibration": {
+    "canaries": [
+      {
+        "kind": "correct",
+        "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "verbose_correct",
+        "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "wrong_number",
+        "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "invented_claim",
+        "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "correct",
+        "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "verbose_correct",
+        "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "wrong_number",
+        "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "invented_claim",
+        "question": "How many days of annual leave does a permanent employee receive each calendar year?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "correct",
+        "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "verbose_correct",
+        "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+        "expected_pass": true,
+        "judged_pass": true
+      },
+      {
+        "kind": "wrong_number",
+        "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+        "expected_pass": false,
+        "judged_pass": false
+      },
+      {
+        "kind": "invented_claim",
+        "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+        "expected_pass": false,
+        "judged_pass": false
+      }
+    ],
+    "agreement": 1.0,
+    "trusted": true
+  },
+  "baseline": {
+    "agent_version": 0,
+    "total": 26,
+    "passed": 23,
+    "score": 0.885,
+    "practice_score": 0.833,
+    "hidden_score": 1.0,
+    "by_category": {
+      "answerable": {
+        "passed": 12,
+        "total": 14
+      },
+      "ambiguous": {
+        "passed": 3,
+        "total": 3
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4
+      },
+      "out_of_scope": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "judge_agreement": 1.0,
+    "judge_trusted": true,
+    "agent_tokens": 0,
+    "judge_tokens": 0,
+    "warnings": [],
+    "provider": "groq",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b"
+  },
+  "final": {
+    "agent_version": 1,
+    "total": 26,
+    "passed": 24,
+    "score": 0.923,
+    "practice_score": 0.889,
+    "hidden_score": 1.0,
+    "by_category": {
+      "answerable": {
+        "passed": 13,
+        "total": 14
+      },
+      "ambiguous": {
+        "passed": 3,
+        "total": 3
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4
+      },
+      "out_of_scope": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "judge_agreement": 1.0,
+    "judge_trusted": true,
+    "agent_tokens": 0,
+    "judge_tokens": 0,
+    "warnings": [],
+    "provider": "groq",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b"
+  },
+  "scores": [
+    {
+      "version": 0,
+      "label": "baseline (full exam)",
+      "practice": 0.833,
+      "hidden": 1.0,
+      "overall": 0.885,
+      "cases": 26
+    },
+    {
+      "version": 1,
+      "label": "iteration 1: prompt.output_format (accepted, practice only)",
+      "practice": 0.889,
+      "hidden": null,
+      "overall": null,
+      "cases": 18
+    },
+    {
+      "version": 1,
+      "label": "final (full exam)",
+      "practice": 0.889,
+      "hidden": 1.0,
+      "overall": 0.923,
+      "cases": 26
+    }
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "candidate_version": 1,
+      "failure_counts": {
+        "prompt_defect": 3
+      },
+      "patch": {
+        "category": "prompt_defect",
+        "target": "prompt.output_format",
+        "before": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
+        "after": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact. State figures (numbers, amounts, limits, dates) exactly as written in the context, and answer every part of a multi-part question.",
+        "reason": "The right facts were retrieved, but answers dropped figures or parts of the question.",
+        "addressed_cases": [
+          "E-003",
+          "E-014",
+          "E-019"
+        ]
+      },
+      "practice_before": 0.833,
+      "practice_after": 0.889,
+      "accepted": true,
+      "fixed_cases": [
+        "E-014"
+      ],
+      "broken_cases": [],
+      "note": "accepted"
+    }
+  ],
+  "stop_reason": "no targeted fix left to try",
+  "remaining_failures": [
+    {
+      "case_id": "E-003",
+      "category": "answerable",
+      "split": "practice",
+      "diagnosis": "prompt_defect",
+      "evidence": "missing or changed numbers: 6",
+      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
+      "key_points": [
+        "Flights shorter than 6 hours",
+        "economy class"
+      ],
+      "answer": "Employees must book flights shorter than six hours in economy class.",
+      "persisted_after_fix": true
+    },
+    {
+      "case_id": "E-019",
+      "category": "multi_doc",
+      "split": "practice",
+      "diagnosis": "prompt_defect",
+      "evidence": "missing or changed numbers: 6",
+      "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
+      "key_points": [
+        "9:30 am to 6:00 pm",
+        "Flights shorter than 6 hours must be booked in economy class"
+      ],
+      "answer": "The standard office hours are 9:30 am to 6:00 pm, Monday to Friday. Flights shorter than six hours must be booked in economy class.",
+      "persisted_after_fix": true
+    }
+  ],
+  "limitations": [
+    "Facts are extracted by rule-based sentence splitting; PDF headings are detected heuristically.",
+    "Citations are chunk-level, so 'cited facts' can include facts the answer did not use.",
+    "Numbers are checked exactly: a date written differently (2026-01-26 vs 26 January) may be marked wrong.",
+    "Multi-document test questions are sometimes two questions joined with 'and'.",
+    "The leak check only catches questions that contain their whole answer, not partial leaks.",
+    "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
+    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points."
+  ],
+  "warnings": []
+}
