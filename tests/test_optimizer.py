@@ -246,3 +246,25 @@ def test_optimize_accepts_improvements_rolls_back_the_rest_and_hides_hidden(tmp_
     assert calls[-1] == (3, 5, True)  # final: full exam, reused calibration
     assert (tmp_path / "iteration_log.json").exists()
     assert (tmp_path / "agent_final.json").exists()
+
+
+def test_optimizer_stops_early_when_the_token_budget_would_be_exceeded(tmp_path: Path):
+    cases = [make_case(f"E-00{i}") for i in range(1, 5)]
+    cases.append(make_case("E-005", split=EvalSplit.HIDDEN))
+    settings = Settings(_env_file=None)
+
+    def evaluate(genome: AgentGenome, subset: EvalSet, calibration):
+        pairs = [outcome(case, "retrieval_miss") for case in subset.cases]
+        traces = [trace.model_copy(update={"tokens": 100}) for trace, _ in pairs]
+        results = [result for _, result in pairs]
+        calibration = calibration or Calibration(agreement=1.0, trusted=True)
+        card = summarize(results, traces, calibration, version=0, settings=settings, judge_tokens=0)
+        return Evaluation(traces=traces, results=results, calibration=calibration, scorecard=card)
+
+    result = optimize(
+        make_genome(), EvalSet(cases=cases), REQUIREMENTS, evaluate=evaluate,
+        llm=FakeLLM([]), settings=settings, token_budget=300,
+    )  # fmt: skip
+    assert result.log.iterations == []
+    assert "token budget" in result.log.stop_reason
+    assert result.best.version == 0

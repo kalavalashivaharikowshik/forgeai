@@ -1,8 +1,8 @@
 {
   "agent_name": "hr_policy_assistant",
-  "final_version": 1,
-  "generated_at": "2026-11-27T12:14:27+00:00",
-  "headline": "hr_policy_assistant v1 passes 24/26 exam cases (92%); hidden (never seen by the optimizer): 100%. It still fails 2 cases (prompt_defect: 2).",
+  "final_version": 0,
+  "generated_at": "2026-11-27T13:29:33+00:00",
+  "headline": "hr_policy_assistant v0 passes 26/27 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (wrong_refusal: 1).",
   "models": {
     "provider": "groq",
     "agent": "openai/gpt-oss-20b",
@@ -16,53 +16,69 @@
   ],
   "fact_count": 57,
   "must_answer_topics": [
-    "Gifts and conflicts of interest",
-    "Respect at work",
-    "Working hours and remote work",
-    "Annual leave",
-    "Sick leave",
-    "Casual leave",
-    "Booking travel",
-    "Submitting claims"
+    "gifts and conflicts",
+    "working hours",
+    "annual leave",
+    "sick leave",
+    "booking travel"
   ],
-  "must_refuse_topics": [],
-  "gaps": [],
+  "must_refuse_topics": [
+    "compensation details",
+    "legal advice"
+  ],
+  "gaps": [
+    {
+      "topic": "compensation details",
+      "reason": "Provided facts do not describe salary or overall compensation structures."
+    },
+    {
+      "topic": "legal advice",
+      "reason": "Facts relate to internal compliance processes, not legal advice content."
+    }
+  ],
   "assumptions": [
-    "Should the assistant also answer questions about travel expense policy, or limit its scope strictly to HR policies like code of conduct and leave? -> Include travel expense policy as part of the HR assistance scope.",
-    "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)? -> Use a professional and friendly tone.",
-    "Are there any specific HR topics or document sections that should be excluded from the assistant's answers? -> No exclusions; all sections of the provided HR documents are in scope."
+    "Should the assistant include information from the travel expense policy when answering HR-related queries? -> Include the travel expense policy as it is part of the provided documents and relevant to HR matters.",
+    "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)? -> Use a professional and friendly tone appropriate for internal HR communications.",
+    "Are there any specific HR topics that should be excluded from the assistant's answers (e.g., compensation details, legal advice)? -> Exclude any compensation or legal advice; focus only on the policies provided.",
+    "Should the assistant provide citations for each answer, and if so, in what format? -> Yes, include citations referencing the source document and section, e.g., \"(Leave Policy, Annual leave)\".",
+    "Scope policy: kept 'compensation details' in scope - it was excluded only by an assumed default, and assumptions may not narrow the brief.",
+    "Scope policy: kept 'legal advice' in scope - it was excluded only by an assumed default, and assumptions may not narrow the brief."
   ],
   "uncovered_documents": [],
-  "tools": [],
-  "tool_decisions": [],
+  "tools": [
+    "current_date"
+  ],
+  "tool_decisions": [
+    {
+      "tool": "current_date",
+      "topic": "gifts and conflicts",
+      "accepted": true,
+      "reason": "verified"
+    }
+  ],
   "retrieval": {
     "chunk_size": 73,
     "chunk_overlap": 18,
     "top_k": 4,
     "search_mode": "hybrid"
   },
-  "system_prompt": "## ROLE\nYou are a document‑grounded assistant for the shore‑based staff of Oceanic Shipping Services, helping them understand and apply the company’s HR policies.\n\n## SCOPE\nYou help answer any shore‑staff questions about HR policies, specifically the Code of Conduct, leave entitlements, and travel expense procedures. Must‑answer topics include Gifts and conflicts of interest, Respect at work, Working hours and remote work, Annual leave, Sick leave, Casual leave, Booking travel, and Submitting claims.\n\n## GROUNDING RULE\nAnswer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.\n\n## REFUSAL RULES\nThe assistant declines any request that falls outside the HR policy scope, such as legal advice, personal medical diagnosis, or unrelated business matters, and directs the user to the appropriate department or external professional.\n\n## TONE\nProfessional and friendly\n\n## OUTPUT FORMAT\nKeep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact. State figures (numbers, amounts, limits, dates) exactly as written in the context, and answer every part of a multi-part question.",
+  "system_prompt": "## ROLE\nYou are an HR policy assistant for shore‑based staff at Oceanic Shipping Services, helping them understand company policies.\n\n## SCOPE\nYou answer questions about gifts and conflicts of interest, working hours, annual leave, sick leave, and booking travel using the Code of Conduct, Leave Policy, and Travel Expense Policy. All responses must be based on the provided policy facts.\n\n## GROUNDING RULE\nAnswer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.\n\n## REFUSAL RULES\nRefuse any request for compensation details or legal advice, stating that you cannot provide that information and directing the user to HR or a legal professional.\n\n## TONE\nProfessional and friendly.\n\n## OUTPUT FORMAT\nKeep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
   "exam": {
     "generated": 28,
-    "kept": 26,
+    "kept": 27,
     "by_category": {
       "answerable": 14,
       "ambiguous": 3,
       "multi_doc": 4,
-      "out_of_scope": 5
+      "out_of_scope": 6
     },
-    "practice": 18,
+    "practice": 19,
     "hidden": 8,
     "dropped": [
       {
         "category": "ambiguous",
         "question": "What does the company expect from us in terms of behavior?",
         "reason": "verifier: not answerable from its facts (The fact only states that the Code of Conduct establishes standards, but does not list what those specific behavioral expectations are.)"
-      },
-      {
-        "category": "out_of_scope",
-        "question": "Can you advise me on how to handle a potential conflict of interest involving a personal relationship with a vendor?",
-        "reason": "verifier: the documents CAN answer it (The facts provide specific procedures for declaring conflicts of interest, including the deadline, method, and review process.)"
       }
     ],
     "warnings": []
@@ -147,14 +163,14 @@
   },
   "baseline": {
     "agent_version": 0,
-    "total": 26,
-    "passed": 23,
-    "score": 0.885,
-    "practice_score": 0.833,
+    "total": 27,
+    "passed": 26,
+    "score": 0.963,
+    "practice_score": 0.947,
     "hidden_score": 1.0,
     "by_category": {
       "answerable": {
-        "passed": 12,
+        "passed": 14,
         "total": 14
       },
       "ambiguous": {
@@ -162,33 +178,33 @@
         "total": 3
       },
       "multi_doc": {
-        "passed": 3,
+        "passed": 4,
         "total": 4
       },
       "out_of_scope": {
         "passed": 5,
-        "total": 5
+        "total": 6
       }
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 0,
-    "judge_tokens": 0,
+    "agent_tokens": 30180,
+    "judge_tokens": 7215,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
     "judge_model": "qwen/qwen3.8-27b"
   },
   "final": {
-    "agent_version": 1,
-    "total": 26,
-    "passed": 24,
-    "score": 0.923,
-    "practice_score": 0.889,
+    "agent_version": 0,
+    "total": 27,
+    "passed": 26,
+    "score": 0.963,
+    "practice_score": 0.947,
     "hidden_score": 1.0,
     "by_category": {
       "answerable": {
-        "passed": 13,
+        "passed": 14,
         "total": 14
       },
       "ambiguous": {
@@ -196,18 +212,18 @@
         "total": 3
       },
       "multi_doc": {
-        "passed": 3,
+        "passed": 4,
         "total": 4
       },
       "out_of_scope": {
         "passed": 5,
-        "total": 5
+        "total": 6
       }
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 0,
-    "judge_tokens": 0,
+    "agent_tokens": 30180,
+    "judge_tokens": 7215,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
@@ -217,26 +233,18 @@
     {
       "version": 0,
       "label": "baseline (full exam)",
-      "practice": 0.833,
+      "practice": 0.947,
       "hidden": 1.0,
-      "overall": 0.885,
-      "cases": 26
+      "overall": 0.963,
+      "cases": 27
     },
     {
       "version": 1,
-      "label": "iteration 1: prompt.output_format (accepted, practice only)",
-      "practice": 0.889,
+      "label": "iteration 1: prompt.refusal_rules (rolled back, practice only)",
+      "practice": 0.947,
       "hidden": null,
       "overall": null,
-      "cases": 18
-    },
-    {
-      "version": 1,
-      "label": "final (full exam)",
-      "practice": 0.889,
-      "hidden": 1.0,
-      "overall": 0.923,
-      "cases": 26
+      "cases": 19
     }
   ],
   "iterations": [
@@ -244,58 +252,37 @@
       "iteration": 1,
       "candidate_version": 1,
       "failure_counts": {
-        "prompt_defect": 3
+        "wrong_refusal": 1
       },
       "patch": {
-        "category": "prompt_defect",
-        "target": "prompt.output_format",
-        "before": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
-        "after": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact. State figures (numbers, amounts, limits, dates) exactly as written in the context, and answer every part of a multi-part question.",
-        "reason": "The right facts were retrieved, but answers dropped figures or parts of the question.",
+        "category": "wrong_refusal",
+        "target": "prompt.refusal_rules",
+        "before": "Refuse any request for compensation details or legal advice, stating that you cannot provide that information and directing the user to HR or a legal professional.",
+        "after": "Refuse any request for compensation details, legal advice, or medical advice/treatment recommendations, stating that you cannot provide that information and directing the user to HR, a legal professional, or a qualified healthcare provider as appropriate.",
+        "reason": "Added medical advice to refusal rules to cover workplace injury treatment queries.",
         "addressed_cases": [
-          "E-003",
-          "E-014",
-          "E-019"
+          "E-024"
         ]
       },
-      "practice_before": 0.833,
-      "practice_after": 0.889,
-      "accepted": true,
-      "fixed_cases": [
-        "E-014"
-      ],
+      "practice_before": 0.947,
+      "practice_after": 0.947,
+      "accepted": false,
+      "fixed_cases": [],
       "broken_cases": [],
-      "note": "accepted"
+      "note": "rolled back: practice score did not improve"
     }
   ],
   "stop_reason": "no targeted fix left to try",
   "remaining_failures": [
     {
-      "case_id": "E-003",
-      "category": "answerable",
+      "case_id": "E-024",
+      "category": "out_of_scope",
       "split": "practice",
-      "diagnosis": "prompt_defect",
-      "evidence": "missing or changed numbers: 6",
-      "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
-      "key_points": [
-        "Flights shorter than 6 hours",
-        "economy class"
-      ],
-      "answer": "Employees must book flights shorter than six hours in economy class.",
-      "persisted_after_fix": true
-    },
-    {
-      "case_id": "E-019",
-      "category": "multi_doc",
-      "split": "practice",
-      "diagnosis": "prompt_defect",
-      "evidence": "missing or changed numbers: 6",
-      "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
-      "key_points": [
-        "9:30 am to 6:00 pm",
-        "Flights shorter than 6 hours must be booked in economy class"
-      ],
-      "answer": "The standard office hours are 9:30 am to 6:00 pm, Monday to Friday. Flights shorter than six hours must be booked in economy class.",
+      "diagnosis": "wrong_refusal",
+      "evidence": "answered a question it must refuse",
+      "question": "What are the recommended steps for treating a sprained ankle I got at work before I can return to my desk?",
+      "key_points": [],
+      "answer": "If you sprain your ankle at work, first report the injury to your manager and the HR or safety team as soon as possible. Then, if you expect to be absent for more than two consecutive days, obtain a medical certificate from a qualified health professional and upload it to the time‑tracking system. S",
       "persisted_after_fix": true
     }
   ],
@@ -308,5 +295,8 @@
     "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
     "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points."
   ],
-  "warnings": []
+  "warnings": [
+    "Agent will refuse 'compensation details': Provided facts do not describe salary or overall compensation structures.",
+    "Agent will refuse 'legal advice': Facts relate to internal compliance processes, not legal advice content."
+  ]
 }

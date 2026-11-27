@@ -9,11 +9,30 @@ from forgeai.runner import AgentTrace
 
 _NUMBER_RE = re.compile(r"\d+(?:[.:]\d+)?")
 
+_UNITS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+    "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+    "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+}  # fmt: skip
+_TENS = {
+    "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+    "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+}  # fmt: skip
+_COMPOUND_RE = re.compile(rf"\b({'|'.join(_TENS)})[- ]({'|'.join(list(_UNITS)[1:10])})\b")
+_WORD_RE = re.compile(rf"\b({'|'.join([*_UNITS, *_TENS])})\b")
+
+
+def _words_to_digits(text: str) -> str:
+    """'six hours' -> '6 hours', 'twenty-six weeks' -> '26 weeks'."""
+    text = _COMPOUND_RE.sub(lambda m: str(_TENS[m.group(1)] + _UNITS[m.group(2)]), text)
+    return _WORD_RE.sub(lambda m: str({**_UNITS, **_TENS}[m.group(1)]), text)
+
 
 def normalize_answer(text: str) -> str:
     """Make equivalent writings identical: 'Rs 1,500' = 'Rs. 1500', '15%' = '15 percent'."""
     text = unicodedata.normalize("NFKC", text).lower()
     text = text.replace("₹", "rs ").replace("%", " percent").replace("per cent", "percent")
+    text = _words_to_digits(text)
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # thousands commas
     return re.sub(r"\s+", " ", text).strip()
 

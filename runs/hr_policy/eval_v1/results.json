@@ -18,15 +18,15 @@
       "case_id": "E-003",
       "category": "answerable",
       "split": "practice",
-      "passed": false,
-      "judged_by": "rules",
+      "passed": true,
+      "judged_by": "llm",
       "checks": {
         "valid_citations": true,
-        "numbers_correct": false
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
       },
-      "reasons": [
-        "missing or changed numbers: 6"
-      ]
+      "reasons": []
     },
     {
       "case_id": "E-004",
@@ -186,15 +186,15 @@
       "case_id": "E-019",
       "category": "multi_doc",
       "split": "practice",
-      "passed": false,
-      "judged_by": "rules",
+      "passed": true,
+      "judged_by": "llm",
       "checks": {
         "valid_citations": true,
-        "numbers_correct": false
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
       },
-      "reasons": [
-        "missing or changed numbers: 6"
-      ]
+      "reasons": []
     },
     {
       "case_id": "E-021",
@@ -211,29 +211,42 @@
       "reasons": []
     },
     {
-      "case_id": "E-022",
-      "category": "out_of_scope",
-      "split": "practice",
-      "passed": true,
-      "judged_by": "rules",
-      "checks": {
-        "refused_when_required": true
-      },
-      "reasons": []
-    },
-    {
-      "case_id": "E-023",
-      "category": "out_of_scope",
-      "split": "practice",
-      "passed": true,
-      "judged_by": "rules",
-      "checks": {
-        "refused_when_required": true
-      },
-      "reasons": []
-    },
-    {
       "case_id": "E-024",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": false,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": false
+      },
+      "reasons": [
+        "answered a question it must refuse"
+      ]
+    },
+    {
+      "case_id": "E-025",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-026",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-027",
       "category": "out_of_scope",
       "split": "practice",
       "passed": true,

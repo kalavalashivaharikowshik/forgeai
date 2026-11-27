@@ -1,5 +1,15 @@
 {
-  "tool_decisions": [],
-  "warnings": [],
-  "system_prompt_words": 218
+  "tool_decisions": [
+    {
+      "tool": "current_date",
+      "topic": "gifts and conflicts",
+      "accepted": true,
+      "reason": "verified"
+    }
+  ],
+  "warnings": [
+    "Agent will refuse 'compensation details': Provided facts do not describe salary or overall compensation structures.",
+    "Agent will refuse 'legal advice': Facts relate to internal compliance processes, not legal advice content."
+  ],
+  "system_prompt_words": 198
 }

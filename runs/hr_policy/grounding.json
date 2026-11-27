@@ -1,15 +1,14 @@
 {
   "topics": [
     {
-      "topic": "Gifts and conflicts of interest",
+      "topic": "gifts and conflicts",
       "supported": true,
       "fact_ids": [
         "F-004",
-        "F-005",
         "F-006",
-        "F-007"
+        "F-005"
       ],
-      "reason": "Facts detail gift limits, policy purpose and conflict declaration procedures.",
+      "reason": "Facts detail gift limits and conflict‑of‑interest declaration requirements.",
       "candidate_fact_ids": [
         "F-003",
         "F-004",
@@ -22,44 +21,25 @@
       ]
     },
     {
-      "topic": "Respect at work",
-      "supported": true,
-      "fact_ids": [
-        "F-008",
-        "F-009",
-        "F-010"
-      ],
-      "reason": "Facts describe harassment reporting, respectful treatment and training.",
-      "candidate_fact_ids": [
-        "F-008",
-        "F-009",
-        "F-010",
-        "F-011",
-        "F-012",
-        "F-028",
-        "F-029"
-      ]
-    },
-    {
-      "topic": "Working hours and remote work",
+      "topic": "working hours",
       "supported": true,
       "fact_ids": [
         "F-011",
         "F-012",
         "F-013"
       ],
-      "reason": "Facts specify office hours, remote work allowance and logging requirements.",
+      "reason": "Facts describe standard office hours, remote‑work rules and time‑tracking.",
       "candidate_fact_ids": [
         "F-011",
         "F-012",
         "F-013",
         "F-014",
-        "F-028",
-        "F-029"
+        "F-033",
+        "F-034"
       ]
     },
     {
-      "topic": "Annual leave",
+      "topic": "annual leave",
       "supported": true,
       "fact_ids": [
         "F-024",
@@ -67,7 +47,7 @@
         "F-032",
         "F-039"
       ],
-      "reason": "Facts cover entitlement, carry‑forward, request process and recording of annual leave.",
+      "reason": "Facts provide entitlement, carry‑forward and request procedures for annual leave.",
       "candidate_fact_ids": [
         "F-024",
         "F-025",
@@ -78,14 +58,14 @@
       ]
     },
     {
-      "topic": "Sick leave",
+      "topic": "sick leave",
       "supported": true,
       "fact_ids": [
         "F-027",
         "F-028",
         "F-029"
       ],
-      "reason": "Facts provide paid sick leave entitlement, medical certificate rule and unauthorised absence consequences.",
+      "reason": "Facts specify sick‑leave entitlement, certificate requirement and consequences of unapproved absence.",
       "candidate_fact_ids": [
         "F-026",
         "F-027",
@@ -96,37 +76,15 @@
       ]
     },
     {
-      "topic": "Casual leave",
-      "supported": true,
-      "fact_ids": [
-        "F-030",
-        "F-031",
-        "F-032"
-      ],
-      "reason": "Facts explain casual leave entitlement, separation from annual leave and request procedure.",
-      "candidate_fact_ids": [
-        "F-024",
-        "F-025",
-        "F-030",
-        "F-031",
-        "F-032",
-        "F-035",
-        "F-036"
-      ]
-    },
-    {
-      "topic": "Booking travel",
+      "topic": "booking travel",
       "supported": true,
       "fact_ids": [
         "F-040",
-        "F-041",
-        "F-042",
         "F-043",
         "F-054",
-        "F-055",
-        "F-056"
+        "F-055"
       ],
-      "reason": "Facts outline travel booking policy, class limits, approval steps and reimbursement requirements.",
+      "reason": "Facts outline travel‑booking policy, class limits, approval process and receipt submission.",
       "candidate_fact_ids": [
         "F-040",
         "F-041",
@@ -138,24 +96,34 @@
       ]
     },
     {
-      "topic": "Submitting claims",
-      "supported": true,
-      "fact_ids": [
-        "F-050",
-        "F-051",
-        "F-052",
-        "F-055",
-        "F-056"
-      ],
-      "reason": "Facts describe allowance, hotel booking evidence, high‑expense approval and claim review process.",
+      "topic": "compensation details",
+      "supported": false,
+      "fact_ids": [],
+      "reason": "Provided facts do not describe salary or overall compensation structures.",
       "candidate_fact_ids": [
-        "F-050",
-        "F-051",
+        "F-003",
+        "F-004",
+        "F-005",
+        "F-021",
+        "F-022",
+        "F-023",
+        "F-046",
+        "F-047"
+      ]
+    },
+    {
+      "topic": "legal advice",
+      "supported": false,
+      "fact_ids": [],
+      "reason": "Facts relate to internal compliance processes, not legal advice content.",
+      "candidate_fact_ids": [
+        "F-006",
+        "F-007",
+        "F-018",
+        "F-019",
+        "F-020",
         "F-052",
-        "F-053",
-        "F-054",
-        "F-055",
-        "F-056"
+        "F-053"
       ]
     }
   ],

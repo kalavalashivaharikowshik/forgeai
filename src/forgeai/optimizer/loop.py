@@ -141,7 +141,9 @@ def optimize(
     settings: Settings,
     run_dir: Path | None = None,
     progress: Callable[[str], None] | None = None,
+    token_budget: int | None = None,
 ) -> OptimizationResult:
+    start_tokens = llm.usage.total_tokens
     say = progress or (lambda message: None)
     practice_set = EvalSet(cases=eval_set.practice)
 
@@ -155,6 +157,9 @@ def optimize(
     best_genome = genome
     best = _practice_records(eval_set.cases, baseline)
     best_score = baseline.scorecard.practice_score or 0.0
+    base_card = baseline.scorecard
+    per_case = (base_card.agent_tokens + base_card.judge_tokens) / max(1, base_card.total)
+    iteration_cost = int(per_case * len(practice_set.cases))
     say(f"v{genome.version} practice score: {best_score:.0%}")
 
     iterations: list[IterationLog] = []
@@ -168,6 +173,13 @@ def optimize(
         counts = dict(Counter(d.category for d in diagnoses))
         if not diagnoses:
             stop_reason = "no practice failures left"
+            break
+        spent = llm.usage.total_tokens - start_tokens
+        if token_budget is not None and spent + iteration_cost > token_budget:
+            stop_reason = (
+                f"token budget: the next iteration (~{iteration_cost} tokens) would exceed "
+                f"the budget of {token_budget} (spent {spent})"
+            )
             break
 
         proposal, chosen = None, ""

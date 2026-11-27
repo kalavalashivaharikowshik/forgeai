@@ -1,35 +1,45 @@
 {
   "questions": [
     {
-      "question": "Should the assistant also answer questions about travel expense policy, or limit its scope strictly to HR policies like code of conduct and leave?",
-      "why": "Clarifies whether travel expense documents are in scope for the HR assistant.",
-      "default_answer": "Include travel expense policy as part of the HR assistance scope."
+      "question": "Should the assistant include information from the travel expense policy when answering HR-related queries?",
+      "why": "Clarifies whether travel expense policy is in scope for HR questions.",
+      "default_answer": "Include the travel expense policy as it is part of the provided documents and relevant to HR matters."
     },
     {
       "question": "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)?",
       "why": "Ensures responses match the desired communication style.",
-      "default_answer": "Use a professional and friendly tone."
+      "default_answer": "Use a professional and friendly tone appropriate for internal HR communications."
     },
     {
-      "question": "Are there any specific HR topics or document sections that should be excluded from the assistant's answers?",
-      "why": "Identifies any out‑of‑scope areas to avoid providing unwanted information.",
-      "default_answer": "No exclusions; all sections of the provided HR documents are in scope."
+      "question": "Are there any specific HR topics that should be excluded from the assistant's answers (e.g., compensation details, legal advice)?",
+      "why": "Defines the boundaries of the assistant's scope.",
+      "default_answer": "Exclude any compensation or legal advice; focus only on the policies provided."
+    },
+    {
+      "question": "Should the assistant provide citations for each answer, and if so, in what format?",
+      "why": "Determines citation requirements for transparency.",
+      "default_answer": "Yes, include citations referencing the source document and section, e.g., \"(Leave Policy, Annual leave)\"."
     }
   ],
   "answers": [
     {
-      "question": "Should the assistant also answer questions about travel expense policy, or limit its scope strictly to HR policies like code of conduct and leave?",
-      "answer": "Include travel expense policy as part of the HR assistance scope.",
+      "question": "Should the assistant include information from the travel expense policy when answering HR-related queries?",
+      "answer": "Include the travel expense policy as it is part of the provided documents and relevant to HR matters.",
       "assumed": true
     },
     {
       "question": "What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)?",
-      "answer": "Use a professional and friendly tone.",
+      "answer": "Use a professional and friendly tone appropriate for internal HR communications.",
       "assumed": true
     },
     {
-      "question": "Are there any specific HR topics or document sections that should be excluded from the assistant's answers?",
-      "answer": "No exclusions; all sections of the provided HR documents are in scope.",
+      "question": "Are there any specific HR topics that should be excluded from the assistant's answers (e.g., compensation details, legal advice)?",
+      "answer": "Exclude any compensation or legal advice; focus only on the policies provided.",
+      "assumed": true
+    },
+    {
+      "question": "Should the assistant provide citations for each answer, and if so, in what format?",
+      "answer": "Yes, include citations referencing the source document and section, e.g., \"(Leave Policy, Annual leave)\".",
       "assumed": true
     }
   ]

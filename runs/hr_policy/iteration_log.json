@@ -1,14 +1,14 @@
 {
   "baseline": {
     "agent_version": 0,
-    "total": 26,
-    "passed": 23,
-    "score": 0.885,
-    "practice_score": 0.833,
+    "total": 27,
+    "passed": 26,
+    "score": 0.963,
+    "practice_score": 0.947,
     "hidden_score": 1.0,
     "by_category": {
       "answerable": {
-        "passed": 12,
+        "passed": 14,
         "total": 14
       },
       "ambiguous": {
@@ -16,33 +16,33 @@
         "total": 3
       },
       "multi_doc": {
-        "passed": 3,
+        "passed": 4,
         "total": 4
       },
       "out_of_scope": {
         "passed": 5,
-        "total": 5
+        "total": 6
       }
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 0,
-    "judge_tokens": 0,
+    "agent_tokens": 30180,
+    "judge_tokens": 7215,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
     "judge_model": "qwen/qwen3.8-27b"
   },
   "final": {
-    "agent_version": 1,
-    "total": 26,
-    "passed": 24,
-    "score": 0.923,
-    "practice_score": 0.889,
+    "agent_version": 0,
+    "total": 27,
+    "passed": 26,
+    "score": 0.963,
+    "practice_score": 0.947,
     "hidden_score": 1.0,
     "by_category": {
       "answerable": {
-        "passed": 13,
+        "passed": 14,
         "total": 14
       },
       "ambiguous": {
@@ -50,51 +50,47 @@
         "total": 3
       },
       "multi_doc": {
-        "passed": 3,
+        "passed": 4,
         "total": 4
       },
       "out_of_scope": {
         "passed": 5,
-        "total": 5
+        "total": 6
       }
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 0,
-    "judge_tokens": 0,
+    "agent_tokens": 30180,
+    "judge_tokens": 7215,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
     "judge_model": "qwen/qwen3.8-27b"
   },
-  "final_version": 1,
+  "final_version": 0,
   "iterations": [
     {
       "iteration": 1,
       "candidate_version": 1,
       "failure_counts": {
-        "prompt_defect": 3
+        "wrong_refusal": 1
       },
       "patch": {
-        "category": "prompt_defect",
-        "target": "prompt.output_format",
-        "before": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
-        "after": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact. State figures (numbers, amounts, limits, dates) exactly as written in the context, and answer every part of a multi-part question.",
-        "reason": "The right facts were retrieved, but answers dropped figures or parts of the question.",
+        "category": "wrong_refusal",
+        "target": "prompt.refusal_rules",
+        "before": "Refuse any request for compensation details or legal advice, stating that you cannot provide that information and directing the user to HR or a legal professional.",
+        "after": "Refuse any request for compensation details, legal advice, or medical advice/treatment recommendations, stating that you cannot provide that information and directing the user to HR, a legal professional, or a qualified healthcare provider as appropriate.",
+        "reason": "Added medical advice to refusal rules to cover workplace injury treatment queries.",
         "addressed_cases": [
-          "E-003",
-          "E-014",
-          "E-019"
+          "E-024"
         ]
       },
-      "practice_before": 0.833,
-      "practice_after": 0.889,
-      "accepted": true,
-      "fixed_cases": [
-        "E-014"
-      ],
+      "practice_before": 0.947,
+      "practice_after": 0.947,
+      "accepted": false,
+      "fixed_cases": [],
       "broken_cases": [],
-      "note": "accepted"
+      "note": "rolled back: practice score did not improve"
     }
   ],
   "stop_reason": "no targeted fix left to try",

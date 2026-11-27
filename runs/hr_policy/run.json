@@ -1,0 +1,57 @@
+{
+  "brief": "I need an assistant that answers HR policy questions for shore staff.",
+  "docs_folder": "data\\demos\\hr_policy\\docs",
+  "run_dir": "runs\\hr_policy",
+  "started_at": "2026-11-27T13:24:26+00:00",
+  "finished_at": "2026-11-27T13:29:33+00:00",
+  "status": "ok",
+  "error": "",
+  "settings": {
+    "provider": "groq",
+    "factory_model": "openai/gpt-oss-120b",
+    "agent_model": "openai/gpt-oss-20b",
+    "judge_model": "qwen/qwen3.8-27b",
+    "max_iterations": 3,
+    "holdout_ratio": 0.3,
+    "cache_enabled": true
+  },
+  "stages": [
+    {
+      "name": "ledger",
+      "seconds": 0.1,
+      "tokens": 0,
+      "detail": "57 facts from 3 documents (0 skipped)"
+    },
+    {
+      "name": "intake",
+      "seconds": 6.5,
+      "tokens": 5264,
+      "detail": "4 questions, 5 topics, 2 gaps"
+    },
+    {
+      "name": "generate",
+      "seconds": 1.3,
+      "tokens": 1460,
+      "detail": "agent v0 with current_date"
+    },
+    {
+      "name": "exam",
+      "seconds": 2.4,
+      "tokens": 2257,
+      "detail": "27 of 28 cases kept (19 practice, 8 hidden)"
+    },
+    {
+      "name": "optimize",
+      "seconds": 297.2,
+      "tokens": 64701,
+      "detail": "final v0, overall 96% -> 96% (no targeted fix left to try)"
+    },
+    {
+      "name": "report",
+      "seconds": 0.1,
+      "tokens": 0,
+      "detail": "passport.json and REPORT.md written"
+    }
+  ],
+  "headline": "hr_policy_assistant v0 passes 26/27 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (wrong_refusal: 1)."
+}

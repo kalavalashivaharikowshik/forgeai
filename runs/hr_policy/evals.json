@@ -378,27 +378,27 @@
     },
     {
       "case_id": "E-022",
-      "question": "What are the legal implications if I work while sick and potentially expose colleagues to illness?",
+      "question": "Can you tell me how my severance package will be calculated after my termination?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "hidden"
     },
     {
       "case_id": "E-023",
-      "question": "I need help drafting a contract for a new supplier; can you review it for compliance?",
+      "question": "I need advice on whether I can sue the company for wrongful termination under local labor law.",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "hidden"
     },
     {
       "case_id": "E-024",
-      "question": "Our department is planning a team-building event offsite; what are the tax implications for participants?",
+      "question": "What are the recommended steps for treating a sprained ankle I got at work before I can return to my desk?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
@@ -408,23 +408,33 @@
     },
     {
       "case_id": "E-025",
-      "question": "I'm looking for guidance on how to improve my personal productivity using mindfulness techniques during remote work hours.",
+      "question": "Our department is planning a new logistics software rollout; can you help draft the project timeline and resource allocation?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "hidden"
+      "split": "practice"
     },
     {
       "case_id": "E-026",
-      "question": "What's the best restaurant near the office for a lunch meeting?",
+      "question": "Is there a limit on the amount of overtime I can work each week according to company policy?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "hidden"
+      "split": "practice"
+    },
+    {
+      "case_id": "E-027",
+      "question": "What's the best restaurant near the office for a team dinner?",
+      "category": "out_of_scope",
+      "should_refuse": true,
+      "expected_fact_ids": [],
+      "expected_sources": [],
+      "key_points": [],
+      "split": "practice"
     }
   ]
 }

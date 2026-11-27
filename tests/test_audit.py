@@ -236,3 +236,26 @@ def test_judge_sees_the_cited_context():
     sent = llm.calls[0][-1].content
     assert "CITED CONTEXT" in sent
     assert "extra fact" in sent
+
+
+def test_number_words_count_as_numbers():
+    assert (
+        missing_numbers(
+            ["Flights shorter than 6 hours"],
+            "flights shorter than six hours",
+        )
+        == []
+    )
+
+    assert (
+        missing_numbers(
+            ["26 weeks"],
+            "Maternity leave is twenty-six weeks.",
+        )
+        == []
+    )
+
+    assert missing_numbers(
+        ["6 hours"],
+        "under seven hours",
+    ) == ["6"]
