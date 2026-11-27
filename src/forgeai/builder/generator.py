@@ -95,7 +95,8 @@ def output_format_block(contract: OutputContract) -> str:
         parts.append("Always list the chunk ids you used as citations.")
     if contract.allow_refusal:
         parts.append(
-            f'When you must decline, set refused to true and answer exactly: "{contract.refusal_message}"'
+            "When you must decline, set refused to true and start your answer with: "
+            f'"{contract.refusal_message}" You may add one short sentence on who to contact.'
         )
     return " ".join(parts)
 

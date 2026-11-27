@@ -47,7 +47,8 @@ def main(argv: list[str] | None = None) -> int:
 
     r = genome.retrieval
     print(
-        f"\nRetrieval: chunk_size={r.chunk_size} overlap={r.chunk_overlap} top_k={r.top_k} mode={r.search_mode}"
+        f"\nRetrieval: chunk_size={r.chunk_size} overlap={r.chunk_overlap} "
+        f"top_k={r.top_k} mode={r.search_mode}"
     )
     print(f"\nSystem prompt ({result.report.system_prompt_words} words):\n")
     print(genome.render_system_prompt())

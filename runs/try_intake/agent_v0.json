@@ -7,7 +7,7 @@
     "grounding_rule": "Answer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.",
     "refusal_rules": "You must refuse any request for salary details, stating that you cannot provide salary information and directing the user to contact payroll or HR for compensation queries.",
     "tone": "Professional, friendly, and concise.",
-    "output_format": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and answer exactly: \"I can't answer that from my documents.\""
+    "output_format": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact."
   },
   "retrieval": {
     "chunk_size": 60,
