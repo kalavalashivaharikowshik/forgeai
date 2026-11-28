@@ -16,6 +16,7 @@ from forgeai.core.schemas import (
     Requirements,
     RetrievalConfig,
 )
+from forgeai.exam.calculations import calculation_cases
 from forgeai.exam.models import DroppedCase, ExamReport
 from forgeai.exam.planner import (
     Candidate,
@@ -149,7 +150,9 @@ def build_exam(
             kept.append(candidate)
 
     # 4) ids, split, report
-    eval_set = EvalSet(cases=assign_splits(_to_cases(kept), settings.holdout_ratio))
+    cases = _to_cases(kept)
+    cases += calculation_cases(requirements.must_answer_topics, ledger, first_number=len(cases) + 1)
+    eval_set = EvalSet(cases=assign_splits(cases, settings.holdout_ratio))
     by_category = dict(Counter(case.category.value for case in eval_set.cases))
     warnings = []
     if len(eval_set.cases) < settings.min_eval_cases:

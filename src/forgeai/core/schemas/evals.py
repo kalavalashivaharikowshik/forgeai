@@ -32,6 +32,7 @@ class EvalCase(ForgeModel):
     expected_sources: list[str] = Field(default_factory=list)
     key_points: list[str] = Field(default_factory=list)
     split: EvalSplit = EvalSplit.PRACTICE
+    computed: bool = False
 
     @model_validator(mode="after")
     def check_consistency(self) -> Self:

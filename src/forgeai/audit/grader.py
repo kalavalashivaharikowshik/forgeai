@@ -66,7 +66,11 @@ def grade_cases(
     max_retries: int = 2,
 ) -> list[CaseResult]:
     rule_checks = [rule_check(case, trace) for case, trace in zip(cases, traces, strict=True)]
-    pending = [index for index, check in enumerate(rule_checks) if not check.final]
+    pending = [
+        index
+        for index, check in enumerate(rule_checks)
+        if not check.final and not cases[index].computed  # computed answers: rules only
+    ]
     items = [
         JudgeItem(
             question=cases[i].question,
@@ -87,6 +91,8 @@ def grade_cases(
         reasons = list(check.reasons)
         if check.final:
             passed, judged_by = check.passed, "rules"
+        elif case.computed:
+            passed, judged_by = bool(checks) and all(checks.values()), "rules"
         else:
             judged_by = "llm"
             verdict = verdicts[index]

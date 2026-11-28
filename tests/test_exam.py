@@ -1,6 +1,8 @@
 """Tests for the exam room (FakeLLM + HashEmbedder, hermetic hr_mini sample)."""
 
 import json
+import re
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -23,6 +25,7 @@ from forgeai.exam import (
     save_exam,
     verified_key_points,
 )
+from forgeai.exam.calculations import calculation_cases
 from forgeai.ledger import build_ledger_from_folder
 
 SAMPLE_FOLDER = PROJECT_ROOT / "data" / "samples" / "hr_mini"
@@ -170,3 +173,25 @@ def test_build_exam_tests_the_tests_and_records_drops(ledger, tmp_path: Path):
     save_exam(result, tmp_path)
     assert (tmp_path / "evals.json").exists()
     assert (tmp_path / "exam_report.json").exists()
+
+
+PARTS_CSV = "part_no,name,unit_price_usd\nSP-1,Pump,10.50\nSP-2,Valve,3\nSP-3,Seal,0.75\n"
+
+
+def test_calculation_cases_are_computed_by_code(tmp_path):
+    (tmp_path / "parts.csv").write_text(PARTS_CSV, encoding="utf-8")
+    ledger, _ = build_ledger_from_folder(tmp_path)
+    cases = calculation_cases(["order total calculation"], ledger, first_number=7)
+    assert len(cases) == 3 and all(case.computed for case in cases)
+    assert [case.case_id for case in cases] == ["E-007", "E-008", "E-009"]
+    for case in cases:
+        quantity = int(re.search(r"What would (\d+) units", case.question).group(1))
+        row = ledger.get(case.expected_fact_ids[0]).text
+        price = Decimal(re.search(r"unit_price_usd: ([\d.]+)", row).group(1))
+        assert case.key_points == [f"total: {price * quantity}"]  # exact decimal maths
+
+
+def test_no_calculation_cases_without_a_calculation_topic(tmp_path):
+    (tmp_path / "parts.csv").write_text(PARTS_CSV, encoding="utf-8")
+    ledger, _ = build_ledger_from_folder(tmp_path)
+    assert calculation_cases(["price check"], ledger, first_number=1) == []
