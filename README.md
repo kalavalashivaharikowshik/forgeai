@@ -1,6 +1,8 @@
 # ForgeAI: The Agent That Builds Agents
 
-**Live demo:** https://forgeai-llm.streamlit.app/
+**Live demo:** https://forgeai-llm.streamlit.app/ (shared and public: anything you upload or
+build there is visible to other visitors, so use non-confidential documents. Building an agent
+uses the shared Groq budget, so one run may be all it allows per day.)
 
 Give ForgeAI a one-paragraph **brief** and a **folder of documents**. It autonomously builds a
 working, tested AI agent (system prompt, retrieval config, tools, output contract), writes its
@@ -79,8 +81,7 @@ python -m venv .venv
 pip install -e ".[dev,ui]"
 
 python -m forgeai report runs\ship_spares data\demos\ship_spares\docs   # rebuild a report, no LLM calls
-python -m forgeai serve                                               # terminal 1: the API
-python -m streamlit run frontend/app.py                               # terminal 2: the UI
+python -m streamlit run frontend/app.py                               # the UI (starts the API itself)
 ```
 Open the **Runs** and **Report** pages to browse both demos. Building new agents and chatting
 need a Groq key (below).
@@ -135,8 +136,8 @@ python -m forgeai serve
 ## Web UI
 
 ```powershell
-python -m forgeai serve                    # terminal 1: the API
-python -m streamlit run frontend/app.py    # terminal 2: the UI (http://localhost:8501)
+python -m streamlit run frontend/app.py    # http://localhost:8501 (starts the API itself)
+python -m forgeai serve                    # optional: run the API separately (docs at /docs)
 ```
 
 | Page | What you can do |
@@ -223,7 +224,7 @@ ruff check .
 |---|---|
 | ForgeAI uses an old API key | Environment variables override `.env`: `Get-ChildItem Env:FORGEAI* \| Remove-Item`, then open a new terminal |
 | `forge` is blocked or not found | Use `python -m forgeai …` instead |
-| UI says "Backend not reachable" | Start the API first: `python -m forgeai serve` |
+| UI says "Backend not reachable" | Check the API URL in the sidebar; or start the API yourself with `python -m forgeai serve` |
 | UI shows a white page | Stop every Streamlit process (`netstat -ano \| findstr :8501`), then start one again |
 | A run stops with "daily token limit" | Wait (the budget refills gradually) and re-run; the cache replays finished work for free |
 
