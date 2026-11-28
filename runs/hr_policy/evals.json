@@ -15,7 +15,8 @@
         "Rs. 2000",
         "must be declared to HR"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-002",
@@ -33,7 +34,8 @@
         "annual leave",
         "per calendar year"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-003",
@@ -50,7 +52,8 @@
         "Flights shorter than 6 hours",
         "economy class"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-004",
@@ -68,7 +71,8 @@
         "declared in writing",
         "every year"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-005",
@@ -86,7 +90,8 @@
         "carried forward",
         "approved by the line manager"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-006",
@@ -104,7 +109,8 @@
         "Taxi fares",
         "company business"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-007",
@@ -122,7 +128,8 @@
         "Monday to Friday",
         "Standard office hours"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-008",
@@ -140,7 +147,8 @@
         "Annual leave",
         "HR portal"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-009",
@@ -158,7 +166,8 @@
         "metro cities",
         "Rs. 2500 per night"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-010",
@@ -176,7 +185,8 @@
         "remote",
         "manager approval"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-011",
@@ -194,7 +204,8 @@
         "paid sick leave",
         "per year"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-012",
@@ -212,7 +223,8 @@
         "daily allowance",
         "without the need for itemised meal receipts"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-013",
@@ -229,7 +241,8 @@
         "passwords changed every 90 days",
         "laptops must be locked when unattended"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-014",
@@ -247,7 +260,8 @@
         "medical certificate",
         "sick leave"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-015",
@@ -264,7 +278,8 @@
         "more than 3 consecutive days",
         "unauthorised leave"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-016",
@@ -281,7 +296,8 @@
         "above Rs. 10000",
         "prior written approval"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-017",
@@ -299,7 +315,8 @@
         "security obligations",
         "gift and conflict policies"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-018",
@@ -318,7 +335,8 @@
         "leave entitlements and procedures",
         "types of expenses"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-019",
@@ -337,7 +355,8 @@
         "9:30 am to 6:00 pm",
         "Flights shorter than 6 hours must be booked in economy class"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-020",
@@ -356,7 +375,8 @@
         "up to 2 days per week",
         "Up to 5 days of unused annual leave"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-021",
@@ -374,7 +394,8 @@
       "key_points": [
         "Travel during approved personal leave is not reimbursed"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-022",
@@ -384,7 +405,8 @@
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-023",
@@ -394,7 +416,8 @@
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-024",
@@ -404,7 +427,8 @@
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-025",
@@ -414,7 +438,8 @@
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-026",
@@ -424,7 +449,8 @@
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-027",
@@ -434,7 +460,8 @@
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     }
   ]
 }

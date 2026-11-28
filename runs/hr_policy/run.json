@@ -2,8 +2,8 @@
   "brief": "I need an assistant that answers HR policy questions for shore staff.",
   "docs_folder": "data\\demos\\hr_policy\\docs",
   "run_dir": "runs\\hr_policy",
-  "started_at": "2026-11-27T14:33:37+00:00",
-  "finished_at": "2026-11-27T14:36:07+00:00",
+  "started_at": "2026-11-28T11:26:57+00:00",
+  "finished_at": "2026-11-28T11:35:47+00:00",
   "status": "ok",
   "error": "",
   "settings": {
@@ -24,15 +24,15 @@
     },
     {
       "name": "intake",
-      "seconds": 0.6,
-      "tokens": 0,
+      "seconds": 2.3,
+      "tokens": 3005,
       "detail": "4 questions, 5 topics, 2 gaps"
     },
     {
       "name": "generate",
-      "seconds": 0.0,
-      "tokens": 0,
-      "detail": "agent v0 with current_date"
+      "seconds": 1.4,
+      "tokens": 1557,
+      "detail": "agent v0 with calculator, current_date"
     },
     {
       "name": "exam",
@@ -42,15 +42,15 @@
     },
     {
       "name": "optimize",
-      "seconds": 1.9,
-      "tokens": 0,
-      "detail": "final v0, overall 96% -> 96% (no targeted fix left to try)"
+      "seconds": 387.1,
+      "tokens": 86081,
+      "detail": "final v1, overall 96% -> 100% (no practice failures left)"
     },
     {
       "name": "ablation",
-      "seconds": 146.6,
-      "tokens": 32637,
-      "detail": "kept: none; removed: current_date (removal reverted)"
+      "seconds": 138.5,
+      "tokens": 36214,
+      "detail": "kept: none; removed: calculator, current_date (removed calculator, current_date; practice 19 -> 19 passing cases (within the 1-case noise tolerance))"
     },
     {
       "name": "report",
@@ -59,5 +59,5 @@
       "detail": "passport.json and REPORT.md written"
     }
   ],
-  "headline": "hr_policy_assistant v0 passes 26/27 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (wrong_refusal: 1)."
+  "headline": "hr_policy_assistant v2 passes 27/27 exam cases (100%); hidden (never seen by the optimizer): 100%."
 }

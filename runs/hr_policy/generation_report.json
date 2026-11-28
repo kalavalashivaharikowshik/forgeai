@@ -1,15 +1,21 @@
 {
   "tool_decisions": [
     {
+      "tool": "calculator",
+      "topic": "gifts and conflicts, working hours, annual leave, sick leave, booking travel",
+      "accepted": true,
+      "reason": "verified"
+    },
+    {
       "tool": "current_date",
-      "topic": "gifts and conflicts",
+      "topic": "gifts and conflicts, working hours, annual leave, sick leave, booking travel",
       "accepted": true,
       "reason": "verified"
     }
   ],
   "warnings": [
-    "Agent will refuse 'compensation details': Provided facts do not describe salary or overall compensation structures.",
-    "Agent will refuse 'legal advice': Facts relate to internal compliance processes, not legal advice content."
+    "Agent will refuse 'compensation details': No facts provide salary or compensation specifics.",
+    "Agent will refuse 'legal advice': Facts relate to policy compliance, not legal advice."
   ],
-  "system_prompt_words": 198
+  "system_prompt_words": 225
 }

@@ -25,11 +25,11 @@
   "gaps": [
     {
       "topic": "compensation details",
-      "reason": "Provided facts do not describe salary or overall compensation structures."
+      "reason": "No facts provide salary or compensation specifics."
     },
     {
       "topic": "legal advice",
-      "reason": "Facts relate to internal compliance processes, not legal advice content."
+      "reason": "Facts relate to policy compliance, not legal advice."
     }
   ]
 }

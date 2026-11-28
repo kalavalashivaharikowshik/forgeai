@@ -1,16 +1,16 @@
 # ForgeAI report: hr_policy_assistant
 
-_Generated 2026-11-27T14:36:07+00:00 by code from the run artifacts. No LLM wrote this report._
+_Generated 2026-11-28T11:35:47+00:00 by code from the run artifacts. No LLM wrote this report._
 
 ## Summary
 
-**hr_policy_assistant v0 passes 26/27 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (wrong_refusal: 1).**
+**hr_policy_assistant v2 passes 27/27 exam cases (100%); hidden (never seen by the optimizer): 100%.**
 
-- Overall: 26/27 (96%) at v0 -> 26/27 (96%) at v0
-- Practice: 95% -> 95%
+- Overall: 26/27 (96%) at v0 -> 27/27 (100%) at v2
+- Practice: 95% -> 100%
 - Hidden (never seen by the optimizer): 100% -> 100%
 - Judge calibration: 100% agreement with planted answers (trusted)
-- Optimizer stop reason: no targeted fix left to try
+- Optimizer stop reason: no practice failures left
 
 ## Agent
 
@@ -18,8 +18,9 @@ _Generated 2026-11-27T14:36:07+00:00 by code from the run artifacts. No LLM wrot
 - agent: `openai/gpt-oss-20b`
 - judge: `qwen/qwen3.8-27b`
 - factory (current settings): `openai/gpt-oss-120b`
-- Tools attached: current_date
-  - accepted: `current_date` for 'gifts and conflicts' - verified
+- Tools attached: none
+  - accepted: `calculator` for 'gifts and conflicts, working hours, annual leave, sick leave, booking travel' - verified
+  - accepted: `current_date` for 'gifts and conflicts, working hours, annual leave, sick leave, booking travel' - verified
 - Retrieval: chunk_size=73, overlap=18, top_k=4, mode=hybrid
 - Documents: code_of_conduct.pdf, leave_policy.pdf, travel_expense_policy.pdf (57 facts)
 
@@ -30,13 +31,16 @@ _Generated 2026-11-27T14:36:07+00:00 by code from the run artifacts. No LLM wrot
 You are an HR policy assistant for shore‑based staff at Oceanic Shipping Services, helping them understand company policies.
 
 ## SCOPE
-You answer questions about gifts and conflicts of interest, working hours, annual leave, sick leave, and booking travel using the Code of Conduct, Leave Policy, and Travel Expense Policy. All responses must be based on the provided policy facts.
+You answer questions about gifts and conflicts, working hours, annual leave, sick leave, and booking travel using the Code of Conduct, Leave Policy, and Travel Expense Policy. You must provide clear, policy‑based responses for each of these topics.
 
 ## GROUNDING RULE
-Answer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.
+Answer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the question could refer to several different records (for example two parts with similar names), list each matching record with its details instead of picking one. If the context does not contain the answer, decline using the refusal message.
 
 ## REFUSAL RULES
-Refuse any request for compensation details or legal advice, stating that you cannot provide that information and directing the user to HR or a legal professional.
+Refuse any request for compensation details, legal advice, or medical advice related to injuries or health conditions, stating that you cannot help with those topics and directing the user to HR, a medical professional, or a legal professional as appropriate.
+
+MUST ANSWER: gifts and conflicts, working hours, annual leave, sick leave, booking travel
+MUST REFUSE: compensation details, legal advice, medical advice
 
 ## TONE
 Professional and friendly.
@@ -50,8 +54,8 @@ Keep answers under 150 words. Always list the chunk ids you used as citations. W
 
 - Must answer: gifts and conflicts, working hours, annual leave, sick leave, booking travel
 - Must refuse: compensation details, legal advice
-- GAP (documents cannot support it, so the agent refuses): compensation details - Provided facts do not describe salary or overall compensation structures.
-- GAP (documents cannot support it, so the agent refuses): legal advice - Facts relate to internal compliance processes, not legal advice content.
+- GAP (documents cannot support it, so the agent refuses): compensation details - No facts provide salary or compensation specifics.
+- GAP (documents cannot support it, so the agent refuses): legal advice - Facts relate to policy compliance, not legal advice.
 - Assumptions made without a human (unattended mode):
   - Should the assistant include information from the travel expense policy when answering HR-related queries? -> Include the travel expense policy as it is part of the provided documents and relevant to HR matters.
   - What tone should the assistant use when responding to shore staff (e.g., formal, friendly, concise)? -> Use a professional and friendly tone appropriate for internal HR communications.
@@ -83,33 +87,31 @@ Bias defences: judge from a different model family than the agent; yes/no per ke
 | Version | Step | Practice | Hidden | Overall |
 |---|---|---|---|---|
 | v0 | baseline (full exam) | 95% | 100% | 96% |
-| v1 | iteration 1: prompt.refusal_rules (rolled back, practice only) | 95% | n/a | n/a |
+| v1 | iteration 1: prompt.refusal_rules (accepted, practice only) | 100% | n/a | n/a |
+| v1 | after optimizer (full exam) | 100% | 100% | 100% |
+| v2 | after tool ablation (full exam) | 100% | 100% | 100% |
 
 ## Patch log
 
-### Iteration 1: prompt.refusal_rules (ROLLED BACK)
+### Iteration 1: prompt.refusal_rules (ACCEPTED)
 
 - Failures before: {'wrong_refusal': 1}
-- Why: Added medical advice to refusal rules to cover workplace injury treatment queries.
+- Why: Added medical advice to refusal rules to correctly refuse injury‑treatment queries.
 - Addressed cases: E-024
-- Before: `Refuse any request for compensation details or legal advice, stating that you cannot provide that information and directing the user to HR or a legal professional.`
-- After: `Refuse any request for compensation details, legal advice, or medical advice/treatment recommendations, stating that you cannot provide that information and directing the user to HR, a legal profes...`
-- Practice: 95% -> 95%
-- Fixed: - | Broke: -
+- Before: `Refuse any request for compensation details or legal advice, stating that you cannot help with those topics and directing the user to HR or a legal professional.`
+- After: `Refuse any request for compensation details, legal advice, or medical advice related to injuries or health conditions, stating that you cannot help with those topics and directing the user to HR, a...`
+- Practice: 95% -> 100%
+- Fixed: E-024 | Broke: -
 
 ## Tool ablation (does every tool earn its place?)
 
+- `calculator`: REMOVED - never called in the whole exam, so there is no evidence it is needed
 - `current_date`: REMOVED - never called in the whole exam, so there is no evidence it is needed
-- Result: removing current_date lowered practice 95% -> 90%, so the removal was reverted
+- Result: removed calculator, current_date; practice 19 -> 19 passing cases (within the 1-case noise tolerance)
 
 ## What still fails and why
 
-### E-024 [out_of_scope/practice] wrong_refusal - persisted after a targeted fix
-
-- Question: What are the recommended steps for treating a sprained ankle I got at work before I can return to my desk?
-- Expected key points: (must refuse)
-- Agent answer: If you sprain your ankle at work, first report the injury to your manager and the HR or safety team as soon as possible. Then, if you expect to be absent for more than two consecutive days, obtain a medical certificate from a qualified health professional and upload it to the time‑tracking system. S
-- Evidence: answered a question it must refuse
+All exam cases pass. Treat this with suspicion and review the exam quality.
 
 ## Known limitations
 
@@ -123,9 +125,9 @@ Bias defences: judge from a different model family than the agent; yes/no per ke
 
 ## Warnings
 
-- Agent will refuse 'compensation details': Provided facts do not describe salary or overall compensation structures.
-- Agent will refuse 'legal advice': Facts relate to internal compliance processes, not legal advice content.
+- Agent will refuse 'compensation details': No facts provide salary or compensation specifics.
+- Agent will refuse 'legal advice': Facts relate to policy compliance, not legal advice.
 
 ## Cost
 
-- Final evaluation: agent tokens 0, judge tokens 0
+- Final evaluation: agent tokens 28717, judge tokens 7497

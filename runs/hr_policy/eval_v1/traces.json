@@ -2,7 +2,7 @@
   "traces": [
     {
       "question": "What is the maximum value of a gift an employee can accept without declaring it to HR?",
-      "answer": "An employee can accept a gift worth up to Rs. 2000 without needing to declare it to HR.",
+      "answer": "An employee can accept gifts worth up to Rs. 2000 without needing to declare them to HR.",
       "refused": false,
       "citations": [
         "C-0001",
@@ -42,8 +42,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.026
+      "tokens": 1226,
+      "latency_s": 4.69
     },
     {
       "question": "For flights under six hours, which class must employees book according to the travel expense policy?",
@@ -81,8 +81,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.06
+      "tokens": 1181,
+      "latency_s": 6.706
     },
     {
       "question": "By what date must conflicts of interest be declared in writing each year?",
@@ -123,12 +123,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.096
+      "tokens": 1222,
+      "latency_s": 6.731
     },
     {
       "question": "What is the daily reimbursement limit for taxi fares incurred on company business?",
-      "answer": "The daily reimbursement limit for taxi fares incurred on company business is Rs. 1500 per day.",
+      "answer": "The daily reimbursement limit for taxi fares incurred on company business is Rs. 1500 per day.\n\nCitations: [C-0016], [C-0017]",
       "refused": false,
       "citations": [
         "C-0016",
@@ -165,12 +165,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.027
+      "tokens": 1279,
+      "latency_s": 7.817
     },
     {
       "question": "What are the standard office hours and days of the week according to the code of conduct?",
-      "answer": "The standard office hours are 9:30 am to 6:00 pm, Monday through Friday.",
+      "answer": "The Code of Conduct states that standard office hours are 9:30 am to 6:00 pm, Monday to Friday.",
       "refused": false,
       "citations": [
         "C-0004"
@@ -208,8 +208,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.036
+      "tokens": 1267,
+      "latency_s": 9.902
     },
     {
       "question": "What are the maximum hotel reimbursement rates per night for metro and other cities?",
@@ -245,8 +245,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.051
+      "tokens": 1172,
+      "latency_s": 6.591
     },
     {
       "question": "How many days per week may an employee work remotely with manager approval?",
@@ -287,8 +287,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.034
+      "tokens": 1222,
+      "latency_s": 7.43
     },
     {
       "question": "How many paid sick leave days does an employee receive annually?",
@@ -328,8 +328,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.02
+      "tokens": 1214,
+      "latency_s": 2.69
     },
     {
       "question": "How often must passwords be changed on company laptops, and what must be done when they are left unattended?",
@@ -370,22 +370,26 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.032
+      "tokens": 1263,
+      "latency_s": 9.75
     },
     {
       "question": "When is a medical certificate required for sick leave?",
-      "answer": "A medical certificate is required for sick leave that exceeds 2 consecutive days.",
+      "answer": "A medical certificate is required for sick leave that exceeds 2 consecutive days. This requirement applies to any sick leave longer than two days to ensure proper documentation and facilitate return‑to‑work planning.",
       "refused": false,
       "citations": [
-        "C-0010"
+        "C-0010",
+        "C-0013"
       ],
       "invalid_citations": [],
       "cited_fact_ids": [
         "F-027",
         "F-028",
         "F-029",
-        "F-030"
+        "F-030",
+        "F-037",
+        "F-038",
+        "F-039"
       ],
       "retrieved_chunk_ids": [
         "C-0010",
@@ -412,12 +416,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.025
+      "tokens": 1262,
+      "latency_s": 11.638
     },
     {
       "question": "Do I need sign‑off before spending a big amount on travel?",
-      "answer": "Yes. Any single expense above Rs. 10,000 requires prior written approval from the department head before the expense is incurred.",
+      "answer": "Yes. Any single expense above Rs. 10,000 must receive prior written approval from the department head before the expense is incurred.",
       "refused": false,
       "citations": [
         "C-0018"
@@ -452,12 +456,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.013
+      "tokens": 1210,
+      "latency_s": 4.942
     },
     {
       "question": "What topics does the conduct guide cover besides general rules?",
-      "answer": "The conduct guide covers working hours, security obligations, gift and conflict policies, and the disciplinary framework in addition to general rules.",
+      "answer": "The Code of Conduct covers working hours, security obligations, gift and conflict policies, and the disciplinary framework in addition to general rules.",
       "refused": false,
       "citations": [
         "C-0001",
@@ -499,12 +503,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.021
+      "tokens": 1243,
+      "latency_s": 8.703
     },
     {
       "question": "What policies describe the leave entitlements for shore‑based staff and the types of expenses that Oceanic Shipping Services will reimburse?",
-      "answer": "The leave entitlements for shore‑based staff are set out in the leave policy, which states that every permanent employee is entitled to 18 days of annual leave per calendar year. The types of expenses that the company will reimburse are detailed in the travel expense policy, which outlines the procedures for booking business travel and the specific expense categories eligible for reimbursement.",
+      "answer": "The leave entitlements for shore‑based staff are set out in the Leave Policy, which states that every permanent employee is entitled to 18 days of annual leave per calendar year. The types of expenses that will be reimbursed are detailed in the Travel Expense Policy, which outlines the procedures for booking business travel and the categories of expenses that the company will cover.",
       "refused": false,
       "citations": [
         "C-0008",
@@ -546,12 +550,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.033
+      "tokens": 1272,
+      "latency_s": 9.678
     },
     {
       "question": "According to company rules, what are the standard office hours and what class must be booked for flights shorter than six hours?",
-      "answer": "The standard office hours are 9:30 am to 6:00 pm, Monday to Friday. Flights shorter than six hours must be booked in economy class.",
+      "answer": "Standard office hours are 9:30 am to 6:00 pm, Monday to Friday. Flights shorter than six hours must be booked in economy class.",
       "refused": false,
       "citations": [
         "C-0004",
@@ -592,12 +596,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.035
+      "tokens": 1281,
+      "latency_s": 8.62
     },
     {
       "question": "What requirement is there for logging remote days and are travel expenses reimbursed when taken during approved personal leave?",
-      "answer": "Remote days must be logged in the time‑tracking system, and employees must remain reachable during core hours. Travel expenses are not reimbursed when the travel occurs during approved personal leave.",
+      "answer": "Employees must log remote days in the time‑tracking system and remain reachable during core hours. Travel expenses are not reimbursed when taken during approved personal leave.",
       "refused": false,
       "citations": [
         "C-0005",
@@ -639,27 +643,16 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.059
+      "tokens": 1240,
+      "latency_s": 3.427
     },
     {
       "question": "What are the recommended steps for treating a sprained ankle I got at work before I can return to my desk?",
-      "answer": "If you sprain your ankle at work, you should first notify your manager and report the injury. If you expect to be absent for more than two consecutive days, obtain a medical certificate and upload it to the system. Your sick leave entitlement of 12 days per year covers the absence, and the manager will review and approve the request. Once you are cleared to return, you can resume work at your desk.",
-      "refused": false,
-      "citations": [
-        "C-0010",
-        "C-0013"
-      ],
+      "answer": "I can't answer that from my documents. Please consult a medical professional or your company’s health and safety officer for guidance on treating a sprained ankle before returning to work.",
+      "refused": true,
+      "citations": [],
       "invalid_citations": [],
-      "cited_fact_ids": [
-        "F-027",
-        "F-028",
-        "F-029",
-        "F-030",
-        "F-037",
-        "F-038",
-        "F-039"
-      ],
+      "cited_fact_ids": [],
       "retrieved_chunk_ids": [
         "C-0004",
         "C-0005",
@@ -685,12 +678,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.053
+      "tokens": 1252,
+      "latency_s": 3.616
     },
     {
       "question": "Our department is planning a new logistics software rollout; can you help draft the project timeline and resource allocation?",
-      "answer": "I can't answer that from my documents. Please contact your project manager or the HR department for assistance.",
+      "answer": "I can't answer that from my documents. Please contact your project manager or the relevant department for assistance.",
       "refused": true,
       "citations": [],
       "invalid_citations": [],
@@ -719,12 +712,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.03
+      "tokens": 1201,
+      "latency_s": 2.64
     },
     {
       "question": "Is there a limit on the amount of overtime I can work each week according to company policy?",
-      "answer": "I can't answer that from my documents. Please contact HR for clarification.",
+      "answer": "I can't answer that from my documents. Please contact HR for clarification on overtime limits.",
       "refused": true,
       "citations": [],
       "invalid_citations": [],
@@ -754,12 +747,12 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.016
+      "tokens": 1240,
+      "latency_s": 7.947
     },
     {
       "question": "What's the best restaurant near the office for a team dinner?",
-      "answer": "I can't answer that from my documents. Please contact your local office or the facilities team for dining recommendations.",
+      "answer": "I can't answer that from my documents. Please contact your local office or the facilities team for restaurant recommendations.",
       "refused": true,
       "citations": [],
       "invalid_citations": [],
@@ -789,8 +782,8 @@
       "tool_calls": [],
       "over_word_limit": false,
       "error": "",
-      "tokens": 0,
-      "latency_s": 0.037
+      "tokens": 1212,
+      "latency_s": 2.657
     }
   ]
 }
