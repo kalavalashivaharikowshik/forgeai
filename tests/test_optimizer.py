@@ -32,7 +32,7 @@ from forgeai.optimizer import (
     prompt_defect_patch,
     retrieval_patch,
 )
-from forgeai.optimizer.loop import UnusableEvaluationError, check_usable
+from forgeai.optimizer.loop import UnusableEvaluationError, check_usable, overfitting_warning
 from forgeai.runner import AgentTrace
 
 REQUIREMENTS = Requirements(
@@ -287,3 +287,22 @@ def test_mostly_errored_evaluation_stops_the_run():
 def test_a_few_errors_are_still_usable():
     evaluation = _evaluation(errors=1, ok=3)
     assert check_usable(evaluation) is evaluation
+
+
+def _scored(practice: tuple[int, int], hidden: tuple[int, int]):
+    def rows(split, passed, total):
+        return [SimpleNamespace(split=split, passed=i < passed) for i in range(total)]
+
+    return SimpleNamespace(
+        results=rows(EvalSplit.PRACTICE, *practice) + rows(EvalSplit.HIDDEN, *hidden)
+    )
+
+
+def test_one_case_hidden_wobble_is_not_overfitting():
+    # The real ship_spares numbers: practice 18 -> 19, hidden 9 -> 8.
+    assert overfitting_warning(_scored((18, 22), (9, 9)), _scored((19, 22), (8, 9))) is None
+
+
+def test_real_hidden_drop_is_flagged():
+    warning = overfitting_warning(_scored((18, 22), (9, 9)), _scored((20, 22), (6, 9)))
+    assert warning is not None and "by 3 cases" in warning
