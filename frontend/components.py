@@ -80,15 +80,17 @@ def chips(items: list[Any], tone: str = "neutral") -> str:
     return "".join(badge(item, tone) for item in items) or '<span class="fa-muted">none</span>'
 
 
-def ring(fraction: Any, label: str) -> str:
+def ring(fraction: Any, label: str, *, small: bool = False) -> str:
     """A circular score: green >= 90%, amber >= 70%, red below."""
     value = max(0.0, min(1.0, fraction)) if isinstance(fraction, (int, float)) else None
     shown = pct(value) if value is not None else "—"
     filled = value or 0.0
     color = "#1D9E75" if filled >= 0.9 else "#BA7517" if filled >= 0.7 else "#E24B4A"
+    size = " fa-ring-sm" if small else ""
     return (
-        f'<div class="fa-ring" style="background:conic-gradient({color} {round(filled * 360)}deg,'
-        f'#E5E7EB 0)"><div class="fa-ring-in"><b>{shown}</b><span>{esc(label)}</span></div></div>'
+        f'<div class="fa-ring{size}" style="background:conic-gradient({color} '
+        f'{round(filled * 360)}deg,#E5E7EB 0)"><div class="fa-ring-in"><b>{shown}</b>'
+        f"<span>{esc(label)}</span></div></div>"
     )
 
 
@@ -118,3 +120,23 @@ def timeline(steps: list[tuple[str, str]]) -> str:
         for tone, inner in steps
     )
     return f'<div class="fa-tl">{body}</div>'
+
+
+def stepper(rows: list[dict[str, str]]) -> str:
+    """A horizontal step tracker.
+
+    Symbols: ✓ done, … running, ✕ failed, n pending.
+    """
+    parts = []
+    for number, row in enumerate(rows, start=1):
+        state = row.get("state", "")
+        kind = next((k for k in ("done", "running", "failed") if k in state), "pending")
+        symbol = {"done": "✓", "running": "…", "failed": "✕"}.get(kind, str(number))
+        parts.append(
+            f'<div class="fa-st fa-st-{kind}" '
+            f'title="{esc(row.get("detail", ""))}">'
+            f'<div class="fa-st-dot">{symbol}</div>'
+            f'<div class="fa-st-name">{esc(row["stage"])}</div>'
+            "</div>"
+        )
+    return '<div class="fa-steps">' + "".join(parts) + "</div>"

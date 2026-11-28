@@ -38,7 +38,9 @@ if not runs:
     st.info("No runs yet. Build one on the Build page.")
     st.stop()
 
-name = st.selectbox("Run", [run["name"] for run in runs])
+names = [run["name"] for run in runs]
+chosen = st.session_state.get("selected_run")
+name = st.selectbox("Run", names, index=names.index(chosen) if chosen in names else 0)
 try:
     passport = client.artifact(name, "passport.json")
 except ApiError:

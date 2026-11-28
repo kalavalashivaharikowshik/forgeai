@@ -19,7 +19,8 @@ if not ready:
 
 chats: dict[str, list[dict]] = st.session_state.setdefault("chats", {})
 left, right = st.columns([4, 1])
-name = left.selectbox("Agent", ready)
+chosen = st.session_state.get("selected_run")
+name = left.selectbox("Agent", ready, index=ready.index(chosen) if chosen in ready else 0)
 if right.button("Clear chat", use_container_width=False):
     chats[name] = []
 headline = next((run.get("headline", "") for run in runs if run["name"] == name), "")

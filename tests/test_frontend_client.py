@@ -5,7 +5,7 @@ import json
 import httpx
 import pytest
 from api_client import ApiError, ForgeClient
-from components import badge, esc, markdown_table, pct, ring, stage_checklist
+from components import badge, esc, markdown_table, pct, ring, stage_checklist, stepper
 
 
 def _client(handler) -> ForgeClient:
@@ -128,3 +128,16 @@ def test_ring_clamps_and_formats():
 
 def test_esc_keeps_line_breaks_but_not_tags():
     assert esc("a\n<b>") == "a<br>&lt;b&gt;"
+
+
+def test_stepper_shows_each_state():
+    rows = stage_checklist([{"name": "ledger", "detail": "67 facts"}], active=True, failed=False)
+    tracker = stepper(rows)
+    assert "fa-st-done" in tracker and "✓" in tracker
+    assert "fa-st-running" in tracker  # the next stage is running
+    assert 'title="67 facts"' in tracker  # hover shows the stage detail
+
+
+def test_small_ring_has_its_own_size():
+    assert "fa-ring-sm" in ring(0.5, "overall", small=True)
+    assert "fa-ring-sm" not in ring(0.5, "overall")
