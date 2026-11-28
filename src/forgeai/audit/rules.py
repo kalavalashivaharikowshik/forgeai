@@ -28,11 +28,27 @@ def _words_to_digits(text: str) -> str:
     return _WORD_RE.sub(lambda m: str({**_UNITS, **_TENS}[m.group(1)]), text)
 
 
+_ZERO_PHRASES_RE = re.compile(
+    r"\b(?:out of stock"
+    r"|not (?:currently )?(?:in stock|available)"
+    r"|no (?:units? )?(?:in )?stock"
+    r"|none (?:in stock|available|left)"
+    r"|zero)\b",
+    re.IGNORECASE,
+)
+
+
+def _zero_phrases_to_digit(text: str) -> str:
+    """People write 0 as words: 'not in stock', 'out of stock', 'zero'. Add an explicit 0
+    so the number rule can see it. The original words are kept."""
+    return _ZERO_PHRASES_RE.sub(lambda match: f"{match.group(0)} (0)", text)
+
+
 def normalize_answer(text: str) -> str:
     """Make equivalent writings identical: 'Rs 1,500' = 'Rs. 1500', '15%' = '15 percent'."""
     text = unicodedata.normalize("NFKC", text).lower()
     text = text.replace("₹", "rs ").replace("%", " percent").replace("per cent", "percent")
-    text = _words_to_digits(text)
+    text = _words_to_digits(_zero_phrases_to_digit(text))
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # thousands commas
     return re.sub(r"\s+", " ", text).strip()
 

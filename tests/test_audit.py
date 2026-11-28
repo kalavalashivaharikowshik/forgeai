@@ -1,6 +1,7 @@
 """Tests for the audit room: rules, LLM judge, calibration, full evaluation (no Groq calls)."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,7 @@ from forgeai.audit import (
     rule_check,
     save_evaluation,
 )
+from forgeai.audit.rules import _zero_phrases_to_digit, normalize_answer
 from forgeai.config import PROJECT_ROOT, Settings
 from forgeai.core.llm import FakeLLM
 from forgeai.core.retrieval import HashEmbedder, Retriever
@@ -259,3 +261,19 @@ def test_number_words_count_as_numbers():
         ["6 hours"],
         "under seven hours",
     ) == ["6"]
+
+
+def test_zero_phrases_become_a_visible_zero():
+    assert _zero_phrases_to_digit("SP-1002 is not currently in stock.") == (
+        "SP-1002 is not currently in stock (0)."
+    )
+    assert "(0)" in _zero_phrases_to_digit("That part is Out of Stock")
+    assert "(0)" in _zero_phrases_to_digit("We have zero units")
+    # Ordinary "no" is left alone, so we don't invent zeros.
+    assert _zero_phrases_to_digit("No, it ships from Singapore.") == "No, it ships from Singapore."
+
+
+def test_real_e004_answer_now_contains_zero():
+    # The exact correct answer that the number rule marked wrong in the ship_spares run.
+    answer = "Part SP-1002 is not currently in stock; its lead time is 3 days."
+    assert re.search(r"\b0\b", normalize_answer(answer))
