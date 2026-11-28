@@ -1,5 +1,7 @@
 # ForgeAI: The Agent That Builds Agents
 
+**Live demo:** https://forgeai-llm.streamlit.app/
+
 Give ForgeAI a one-paragraph **brief** and a **folder of documents**. It autonomously builds a
 working, tested AI agent (system prompt, retrieval config, tools, output contract), writes its
 own exam, improves the agent (at most 3 iterations), and ships it with an **honest report**.
@@ -147,6 +149,9 @@ python -m streamlit run frontend/app.py    # terminal 2: the UI (http://localhos
 The UI contains **no factory logic**: every button calls the same tested API, so the web page
 and the CLI always behave the same. It follows your light/dark setting (menu ⋮ → Settings →
 Theme) and avoids pandas, which some locked-down Windows PCs block.
+
+Hosted on Streamlit Community Cloud in single-process mode: when no API is running, the UI
+starts it in a background thread (`frontend/embedded_api.py`).
 
 ## Project structure
 
