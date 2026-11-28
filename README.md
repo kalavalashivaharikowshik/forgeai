@@ -175,7 +175,7 @@ forgeai/
 ├── data/demos/       demo briefs, documents and synthesis outputs
 ├── runs/             the two committed demo runs
 ├── scripts/          check_groq.py (budget check)
-└── tests/            258 hermetic tests
+└── tests/            260 hermetic tests
 ```
 
 ## Cost and rate limits
@@ -191,7 +191,7 @@ model per day, so plan about **one full run per day per account**.
 ## Tests
 
 ```powershell
-pytest            # 258 hermetic tests: no network, no API key needed
+pytest            # 260 hermetic tests: no network, no API key needed
 pytest -m live    # optional live tests against the configured provider
 ruff check .
 ```
