@@ -151,7 +151,11 @@ def build_exam(
 
     # 4) ids, split, report
     cases = _to_cases(kept)
-    cases += calculation_cases(requirements.must_answer_topics, ledger, first_number=len(cases) + 1)
+    computed = calculation_cases(
+        requirements.must_answer_topics, ledger, first_number=len(cases) + 1
+    )
+    cases += computed
+    generated += len(computed)  # code-written cases count as generated too
     eval_set = EvalSet(cases=assign_splits(cases, settings.holdout_ratio))
     by_category = dict(Counter(case.category.value for case in eval_set.cases))
     warnings = []

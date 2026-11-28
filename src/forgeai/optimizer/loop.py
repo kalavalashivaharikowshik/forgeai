@@ -64,6 +64,28 @@ def check_usable(evaluation: Evaluation) -> Evaluation:
     return evaluation
 
 
+HIDDEN_NOISE_CASES = 1  # same idea as ablation: one case is noise, not a trend
+
+
+def overfitting_warning(baseline: Evaluation, final: Evaluation) -> str | None:
+    """Practice went up while hidden went DOWN by more than noise: the fixes may not generalise."""
+
+    def passed(evaluation: Evaluation, split: EvalSplit) -> int:
+        return sum(result.passed for result in evaluation.results if result.split == split)
+
+    practice_before = passed(baseline, EvalSplit.PRACTICE)
+    practice_after = passed(final, EvalSplit.PRACTICE)
+    hidden_before = passed(baseline, EvalSplit.HIDDEN)
+    hidden_after = passed(final, EvalSplit.HIDDEN)
+    drop = hidden_before - hidden_after
+    if practice_after > practice_before and drop > HIDDEN_NOISE_CASES:
+        return (
+            f"Practice improved ({practice_before} -> {practice_after} passing) but hidden dropped "
+            f"by {drop} cases ({hidden_before} -> {hidden_after}): possible overfitting."
+        )
+    return None
+
+
 def make_evaluator(
     ledger: FactLedger,
     docs_folder: Path,
@@ -266,13 +288,8 @@ def optimize(
 
     warnings = []
     before, after = baseline.scorecard, final.scorecard
-    if (
-        before.hidden_score is not None
-        and after.hidden_score is not None
-        and (after.practice_score or 0) > (before.practice_score or 0)
-        and after.hidden_score < before.hidden_score
-    ):
-        warnings.append("Practice improved but the hidden score dropped: possible overfitting.")
+    if warning := overfitting_warning(baseline, final):
+        warnings.append(warning)
 
     log = OptimizationLog(
         baseline=before,
