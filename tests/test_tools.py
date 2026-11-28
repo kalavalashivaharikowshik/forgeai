@@ -17,6 +17,7 @@ from forgeai.core.tools import (
     build_tools,
     describe_tools_for_prompt,
 )
+from forgeai.core.tools.csv_lookup import CsvLookupArgs
 
 
 # ---------- calculator ----------
@@ -178,3 +179,24 @@ def test_describe_tools_for_prompt_is_compact():
     )
     assert "- calculator(expression):" in text
     assert "- current_date():" in text
+
+
+PARTS = "part_no,name,unit_price_usd\nSP-1001,Fuel pump,3981.42\nSP-1002,Valve,12\n"
+
+
+def test_csv_lookup_understands_sql_style_queries(tmp_path):
+    (tmp_path / "parts.csv").write_text(PARTS, encoding="utf-8")
+    tool = CsvLookupTool(tmp_path)
+    for query in ["part_no = 'SP-1001'", 'part_no == "SP-1001"', "part_no: SP-1001", "'SP-1001'"]:
+        out = tool._run(CsvLookupArgs(query=query))
+        assert "3981.42" in out and "SP-1002" not in out, query
+    # The exact call from the real ship_spares trace, which used to return "No rows matched".
+    real = CsvLookupArgs(query="part_no = 'SP-1001'", column="part_no", file="parts.csv", limit=1)
+    assert "parts.csv row 1" in tool._run(real)
+
+
+def test_csv_lookup_plain_text_and_unknown_columns_are_not_guessed(tmp_path):
+    (tmp_path / "parts.csv").write_text(PARTS, encoding="utf-8")
+    tool = CsvLookupTool(tmp_path)
+    assert "SP-1001" in tool._run(CsvLookupArgs(query="fuel pump"))
+    assert "No rows matched" in tool._run(CsvLookupArgs(query="fuel = pump"))  # no column "fuel"
