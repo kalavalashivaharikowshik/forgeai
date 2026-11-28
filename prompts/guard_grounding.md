@@ -12,7 +12,8 @@ For every topic return:
 Facts may come from several documents. A topic is supported if the facts of ANY document cover it.
 A table row (for example "part_no: SP-1001; name: ...; unit_price_usd: ...") supports topics about
 finding or looking up those items, their prices, stock or lead times.
-
+A calculation topic (totals, costs, quotes) is supported if the facts give the numbers needed,
+such as prices, quantities or rates; a calculator tool does the arithmetic.
 Be strict. A fact that merely mentions a word from the topic is not support.
 If the facts do not really cover the topic, set supported to false and fact_ids to [].
 Never use knowledge outside the candidate facts.

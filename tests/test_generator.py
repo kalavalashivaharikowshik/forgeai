@@ -223,3 +223,9 @@ def test_generate_agent_end_to_end(ledger, tmp_path: Path):
     save_generation(result, tmp_path)
     assert (tmp_path / "agent_v0.json").exists()
     assert (tmp_path / "generation_report.json").exists()
+
+
+def test_grounding_rule_asks_to_list_all_matching_records():
+    from forgeai.builder.generator import GROUNDING_RULE
+
+    assert "list each matching record" in GROUNDING_RULE

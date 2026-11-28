@@ -26,6 +26,7 @@ from forgeai.builder import (
     run_intake,
     save_intake,
 )
+from forgeai.builder.guard import _calculation_verdict
 from forgeai.config import PROJECT_ROOT, Settings
 from forgeai.core.llm import FakeLLM
 from forgeai.core.prompts import load_prompt
@@ -309,3 +310,20 @@ def test_run_intake_end_to_end_and_save(ledger, tmp_path: Path):
     save_intake(result, tmp_path)
     for name in ("requirements.json", "grounding.json", "intake_transcript.json"):
         assert (tmp_path / name).exists()
+
+
+HR_MINI_IDS = [f"F-{i:03d}" for i in range(1, 16)]  # hr_mini has 15 facts
+
+
+def test_calculation_topic_is_overruled_when_documents_have_numbers():
+    ledger, _ = build_ledger_from_folder(SAMPLE_FOLDER)
+    verdict = _calculation_verdict("leave balance calculation", HR_MINI_IDS, ledger)
+    assert verdict is not None and verdict.supported
+    assert verdict.fact_ids and set(verdict.fact_ids) <= set(HR_MINI_IDS)
+    assert "Overruled by code" in verdict.reason
+
+
+def test_non_calculation_topic_is_never_overruled():
+    ledger, _ = build_ledger_from_folder(Path("data/samples/hr_mini"))
+    assert _calculation_verdict("dress code", HR_MINI_IDS, ledger) is None
+    assert _calculation_verdict("order total calculation", [], ledger) is None  # no numbers shown

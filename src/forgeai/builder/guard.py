@@ -96,6 +96,32 @@ def _candidate_fact_ids(retriever: Retriever, topic: str) -> list[str]:
     return sorted(retrieved_fact_ids(chosen))
 
 
+_CALCULATION_RE = re.compile(r"\b(?:calculat\w*|comput\w*|totals?|sum|costs?|quotes?)\b", re.I)
+
+
+def _calculation_verdict(
+    topic: str, candidate_ids: list[str], ledger: FactLedger
+) -> TopicVerdict | None:
+    """A calculation topic needs numbers, not a sentence that states the answer.
+
+    The calculator tool is always available and does the arithmetic, so if the documents
+    provide numbers (prices, quantities, rates), the topic is groundable even when the
+    LLM guard said no. Returns a verdict for _verify to check, or None to keep the LLM's.
+    """
+    if not _CALCULATION_RE.search(topic):
+        return None
+    numeric = [fid for fid in candidate_ids if any(ch.isdigit() for ch in ledger.get(fid).text)]
+    if not numeric:
+        return None
+    return TopicVerdict(
+        topic=topic,
+        supported=True,
+        fact_ids=numeric[:6],
+        reason="Overruled by code: a calculation topic; the documents give the numbers "
+        "and the calculator tool does the arithmetic.",
+    )
+
+
 def check_groundability(
     topics: list[str],
     ledger: FactLedger,
@@ -126,9 +152,15 @@ def check_groundability(
         max_retries=max_retries,
     )
     by_topic = {clean_topic(v.topic).lower(): v for v in verdicts.verdicts}
-    return GroundingReport(
-        topics=[_verify(topic, by_topic.get(topic.lower()), candidates[topic]) for topic in topics]
-    )
+    results: list[TopicGrounding] = []
+    for topic in topics:
+        result = _verify(topic, by_topic.get(topic.lower()), candidates[topic])
+        if not result.supported:
+            override = _calculation_verdict(topic, candidates[topic], ledger)
+            if override is not None:
+                result = _verify(topic, override, candidates[topic])
+        results.append(result)
+    return GroundingReport(topics=results)
 
 
 def _verify(topic: str, verdict: TopicVerdict | None, candidate_ids: list[str]) -> TopicGrounding:
