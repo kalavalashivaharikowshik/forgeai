@@ -1,120 +1,50 @@
-"""Small UI helpers without heavy dependencies (pandas can be blocked on locked-down PCs)."""
+"""ForgeAI web UI. Run the API first (forge serve), then: streamlit run frontend/app.py"""
 
-import html
-import json
-from typing import Any
+import os
+from pathlib import Path
 
+import streamlit as st
+from api_client import ApiError, ForgeClient
 
-def markdown_table(
-    rows: list[dict[str, Any]], columns: list[str] | None = None, *, max_chars: int | None = None
-) -> str:
-    """Render rows as a Markdown table. Pipes/newlines are escaped; nested values become JSON;
-    long cells can be shortened with max_chars."""
-    if not rows:
-        return "_(none)_"
-    columns = columns or list(rows[0])
+DEFAULT_API_URL = "http://127.0.0.1:8000"
 
-    def cell(value: Any) -> str:
-        if isinstance(value, (dict, list)):
-            text = json.dumps(value, ensure_ascii=False)
-        else:
-            text = str("" if value is None else value)
-        text = text.replace("|", "\\|").replace("\n", " ")
-        if max_chars and len(text) > max_chars:
-            text = text[: max_chars - 1] + "…"
-        return text
+st.set_page_config(page_title="ForgeAI", page_icon="🏭", layout="wide")
 
-    header = "| " + " | ".join(columns) + " |"
-    separator = "| " + " | ".join("---" for _ in columns) + " |"
-    body = ["| " + " | ".join(cell(row.get(c)) for c in columns) + " |" for row in rows]
-    return "\n".join([header, separator, *body])
+STYLE = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")
+st.markdown(f"<style>{STYLE}</style>", unsafe_allow_html=True)
 
 
-STAGES = ["ledger", "intake", "generate", "exam", "optimize", "ablation", "report"]
+@st.cache_resource
+def get_client(url: str) -> ForgeClient:
+    return ForgeClient(url)
 
 
-def stage_checklist(
-    records: list[dict[str, Any]], *, active: bool, failed: bool
-) -> list[dict[str, str]]:
-    """Turn finished stage records into a checklist: done / running / failed / pending."""
-    done = {str(r.get("name") or r.get("stage")): r for r in records}
-    order = [name for name in done if name not in STAGES] + STAGES  # e.g. an optional checkpoint
-    rows: list[dict[str, str]] = []
-    next_marked = False
-    for name in dict.fromkeys(order):
-        if name in done:
-            rows.append(
-                {"stage": name, "state": "✅ done", "detail": str(done[name].get("detail", ""))}
-            )
-        elif not next_marked and (active or failed):
-            rows.append(
-                {"stage": name, "state": "⏳ running" if active else "❌ failed", "detail": ""}
-            )
-            next_marked = True
-        else:
-            rows.append({"stage": name, "state": "⬜ pending", "detail": ""})
-    return rows
+st.sidebar.title("🏭 ForgeAI")
+st.sidebar.caption("The agent that builds agents")
+api_url = st.sidebar.text_input("API URL", os.environ.get("FORGEAI_API_URL", DEFAULT_API_URL))
+client = get_client(api_url)
+st.session_state["client"] = client
 
+try:
+    health = client.health()
+except ApiError as exc:
+    st.sidebar.error("Backend not reachable")
+    st.error(str(exc))
+    st.stop()
 
-def pct(value: Any) -> str:
-    """0.903 -> '90%'; None -> '—'. Scores are stored as fractions."""
-    if not isinstance(value, (int, float)):
-        return "—"
-    return f"{value:.0%}" if value <= 1 else f"{value:.0f}%"
+st.sidebar.success(f"Connected · {health['provider']}")
+with st.sidebar.expander("Models"):
+    for role, model in health["models"].items():
+        st.write(f"**{role}**: `{model}`")
+if health.get("active_run"):
+    st.sidebar.info(f"Running now: {health['active_run']}")
 
-
-TONES = ("good", "bad", "warn", "info", "neutral")
-
-
-def esc(value: Any) -> str:
-    """Escape text for HTML (answers may contain '<'), keeping line breaks."""
-    return html.escape(str(value), quote=True).replace("\n", "<br>")
-
-
-def badge(text: Any, tone: str = "neutral") -> str:
-    tone = tone if tone in TONES else "neutral"
-    return f'<span class="fa-badge fa-{tone}">{esc(text)}</span>'
-
-
-def chips(items: list[Any], tone: str = "neutral") -> str:
-    return "".join(badge(item, tone) for item in items) or '<span class="fa-muted">none</span>'
-
-
-def ring(fraction: Any, label: str) -> str:
-    """A circular score: green >= 90%, amber >= 70%, red below."""
-    value = max(0.0, min(1.0, fraction)) if isinstance(fraction, (int, float)) else None
-    shown = pct(value) if value is not None else "—"
-    filled = value or 0.0
-    color = "#1D9E75" if filled >= 0.9 else "#BA7517" if filled >= 0.7 else "#E24B4A"
-    return (
-        f'<div class="fa-ring" style="background:conic-gradient({color} {round(filled * 360)}deg,'
-        f'#E5E7EB 0)"><div class="fa-ring-in"><b>{shown}</b><span>{esc(label)}</span></div></div>'
-    )
-
-
-def metric(label: str, value: Any, fraction: Any = None) -> str:
-    bar = ""
-    if isinstance(fraction, (int, float)):
-        width = round(max(0.0, min(1.0, fraction)) * 100)
-        bar = f'<div class="fa-bar"><div style="width:{width}%"></div></div>'
-    return (
-        f'<div class="fa-metric"><div class="fa-label">{esc(label)}</div>'
-        f'<div class="fa-value">{esc(value)}</div>{bar}</div>'
-    )
-
-
-def grid(items: list[str]) -> str:
-    return '<div class="fa-grid">' + "".join(items) + "</div>"
-
-
-def card(inner: str) -> str:
-    return f'<div class="fa-card">{inner}</div>'
-
-
-def timeline(steps: list[tuple[str, str]]) -> str:
-    """steps: (tone, inner_html); tone colours the dot (good / bad / neutral)."""
-    body = "".join(
-        f'<div class="fa-step"><span class="fa-dot fa-dot-{tone}"></span>{inner}</div>'
-        for tone, inner in steps
-    )
-    return f'<div class="fa-tl">{body}</div>'
+navigation = st.navigation(
+    [
+        st.Page("views/runs.py", title="Runs", icon="📋", default=True),
+        st.Page("views/build.py", title="Build", icon="🏗️"),
+        st.Page("views/report.py", title="Report", icon="📊"),
+        st.Page("views/chat.py", title="Chat", icon="💬"),
+    ]
+)
+navigation.run()
