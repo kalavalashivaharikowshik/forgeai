@@ -2,6 +2,7 @@
 
 import json
 
+import embedded_api
 import httpx
 import pytest
 from api_client import ApiError, ForgeClient
@@ -174,3 +175,13 @@ def test_pick_examples_takes_one_question_per_category():
         "What's the weather in Mumbai?",
     ]  # no ambiguous case here, so three examples
     assert pick_examples([]) == []
+
+
+def test_ensure_api_uses_a_running_api(monkeypatch):
+    monkeypatch.setattr(embedded_api, "_is_up", lambda url: True)
+    assert embedded_api.ensure_api("http://127.0.0.1:8000") == "external"
+
+
+def test_ensure_api_never_embeds_for_a_remote_address(monkeypatch):
+    monkeypatch.setattr(embedded_api, "_is_up", lambda url: False)
+    assert embedded_api.ensure_api("https://api.example.com") == "external"

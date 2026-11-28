@@ -1,4 +1,2 @@
-# No fixed theme: the app follows the computer's light/dark setting, and users can switch
-# with the top-right menu (⋮) -> Settings -> Theme. Our CSS works in both modes.
-[server]
-headless = false
+# No fixed theme: the app follows the light/dark setting, and users can switch with the
+# top-right menu (⋮) -> Settings -> Theme. Our CSS works in both modes.
