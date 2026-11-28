@@ -47,6 +47,23 @@ class OptimizationResult:
     final: Evaluation
 
 
+MAX_ERROR_SHARE = 0.5
+
+
+class UnusableEvaluationError(RuntimeError):
+    """Most answers are errors, so scores and decisions from this evaluation would be garbage."""
+
+
+def check_usable(evaluation: Evaluation) -> Evaluation:
+    errors = [trace.error for trace in evaluation.traces if trace.error]
+    if evaluation.traces and len(errors) > MAX_ERROR_SHARE * len(evaluation.traces):
+        raise UnusableEvaluationError(
+            f"{len(errors)} of {len(evaluation.traces)} answers failed with errors, so this "
+            f"evaluation cannot be trusted. First error: {errors[0][:300]}"
+        )
+    return evaluation
+
+
 def make_evaluator(
     ledger: FactLedger,
     docs_folder: Path,
@@ -80,7 +97,9 @@ def make_evaluator(
             progress=progress,
         )
 
-    return evaluate
+    return lambda genome, eval_set, calibration: check_usable(
+        evaluate(genome, eval_set, calibration)
+    )
 
 
 def _practice_records(cases: list[EvalCase], evaluation: Evaluation) -> dict[str, Record]:

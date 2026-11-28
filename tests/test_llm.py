@@ -17,7 +17,7 @@ from forgeai.core.llm import (
     generate_structured,
     get_llm,
 )
-from forgeai.core.llm.providers import _failed_generation
+from forgeai.core.llm.providers import LLMRateLimitError, _failed_generation
 
 
 class CityInfo(BaseModel):
@@ -234,3 +234,9 @@ def test_groq_stops_at_once_on_a_long_wait():
     with pytest.raises(LLMError, match="daily token limit"):
         client.chat([Message("user", "hello")], "openai/gpt-oss-20b", temperature=0.0)
     assert sleeps == []  # it never sat silently waiting
+
+
+def test_long_wait_raises_the_special_rate_limit_error():
+    client = _groq_with([httpx.Response(429, headers={"retry-after": "1800"})], [], [])
+    with pytest.raises(LLMRateLimitError):
+        client.chat([Message("user", "hello")], "openai/gpt-oss-20b", temperature=0.0)

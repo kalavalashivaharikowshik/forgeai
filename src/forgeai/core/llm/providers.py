@@ -89,6 +89,10 @@ def _failed_generation(response: httpx.Response) -> str | None:
     return None
 
 
+class LLMRateLimitError(LLMError):
+    """The provider is out of budget. Infrastructure, not an agent mistake: stop the run."""
+
+
 MAX_RATE_LIMIT_WAIT_S = 120.0  # longer waits usually mean the DAILY token limit is used up
 
 
@@ -174,7 +178,7 @@ class GroqClient(LLMClient):
             if response.status_code == 429 and attempt < self._max_rate_limit_retries:
                 wait_s = _retry_after_seconds(response, attempt)
                 if wait_s > self._max_wait_s:
-                    raise LLMError(
+                    raise LLMRateLimitError(
                         f"Groq asked us to wait {wait_s:.0f}s (more than {self._max_wait_s:.0f}s), "
                         "which usually means the daily token limit is used up. Re-run later: "
                         "finished LLM calls are cached, so completed work is not paid for twice."
@@ -188,4 +192,4 @@ class GroqClient(LLMClient):
             if response.is_error and _failed_generation(response) is None:
                 raise LLMError(f"Groq returned {response.status_code}: {response.text[:500]}")
             return response
-        raise LLMError("Groq rate limit: all retries used")
+        raise LLMRateLimitError("Groq rate limit: all retries used")

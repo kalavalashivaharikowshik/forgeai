@@ -2,6 +2,9 @@
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 from forgeai.audit import Calibration, CaseResult, Evaluation, summarize
 from forgeai.config import Settings
@@ -29,6 +32,7 @@ from forgeai.optimizer import (
     prompt_defect_patch,
     retrieval_patch,
 )
+from forgeai.optimizer.loop import UnusableEvaluationError, check_usable
 from forgeai.runner import AgentTrace
 
 REQUIREMENTS = Requirements(
@@ -268,3 +272,18 @@ def test_optimizer_stops_early_when_the_token_budget_would_be_exceeded(tmp_path:
     assert result.log.iterations == []
     assert "token budget" in result.log.stop_reason
     assert result.best.version == 0
+
+
+def _evaluation(errors: int, ok: int):
+    traces = [SimpleNamespace(error="Groq 503")] * errors + [SimpleNamespace(error=None)] * ok
+    return SimpleNamespace(traces=traces)  # check_usable only looks at .traces[*].error
+
+
+def test_mostly_errored_evaluation_stops_the_run():
+    with pytest.raises(UnusableEvaluationError, match="3 of 4"):
+        check_usable(_evaluation(errors=3, ok=1))
+
+
+def test_a_few_errors_are_still_usable():
+    evaluation = _evaluation(errors=1, ok=3)
+    assert check_usable(evaluation) is evaluation

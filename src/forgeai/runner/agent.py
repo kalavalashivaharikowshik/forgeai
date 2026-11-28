@@ -15,6 +15,7 @@ from typing import Any
 
 from forgeai.config import Settings
 from forgeai.core.llm import LLMClient, LLMError, generate_structured
+from forgeai.core.llm.providers import LLMRateLimitError
 from forgeai.core.retrieval import Chunk, Embedder, Retriever, format_context, retrieved_fact_ids
 from forgeai.core.schemas import AgentGenome, FactLedger, ToolName
 from forgeai.core.tools import ToolResult, build_tools, describe_tools_for_prompt
@@ -77,6 +78,8 @@ class AgentRunner:
 
         try:
             final = self._answer(question, format_context(results), tool_calls)
+        except LLMRateLimitError:
+            raise  # out of provider budget: not the agent's fault, so stop the whole run
         except LLMError as exc:
             return AgentTrace(
                 **base, tool_calls=tool_calls, error=str(exc), **self._cost(tokens_before, start)
