@@ -2,17 +2,28 @@
 
 Give ForgeAI a one-paragraph **brief** and a **folder of documents**. It autonomously builds a
 working, tested AI agent (system prompt, retrieval config, tools, output contract), writes its
-own exam, improves the agent (at most 3 iterations) and writes an **honest report**.
+own exam, improves the agent (at most 3 iterations), and ships it with an **honest report**.
+
+> You are not looking at a chatbot. You are looking at the machine that builds the chatbot,
+> tests it like a QA engineer, and ships it with evidence.
 
 ## Results (committed demos)
 
 | Demo | Documents | Exam | Overall | Hidden* | Notes |
 |---|---|---|---|---|---|
 | `runs/ship_spares` | parts catalogue CSV + 2 supplier PDFs | 31 cases (incl. 3 code-computed calculations) | 90% | 100% | `csv_lookup` kept; `calculator` removed with evidence; 3 real failures reported |
-| `runs/hr_policy` | 3 HR policy PDFs | 27 cases | 100% | 100% | guard turned 2 uncovered topics into refusals |
+| `runs/hr_policy` | 3 HR policy PDFs | 27 cases | 100% | 100% | guard turned 2 uncovered topics into refusals; 100% explained, not celebrated |
 
 \*Hidden cases are never shown to the optimizer, so they give the honest score.
-Start with each run's `REPORT.md`.
+Start with each run's `REPORT.md`, or open it in the web UI.
+
+## Screenshots
+
+| Runs | Report |
+|---|---|
+| ![Runs page](docs/screenshots/runs.png) | ![Report page](docs/screenshots/report.png) |
+| **Build** | **Chat** |
+| ![Build page](docs/screenshots/build.png) | ![Chat page](docs/screenshots/chat.png) |
 
 ## Architecture: "Three Rooms and a Fact Ledger"
 
@@ -32,7 +43,14 @@ brief ──► BUILDER ROOM  intake (≤5 questions) → groundability guard �
 
 **Principle: "LLM drafts, code enforces."** LLMs write drafts (questions, prompts, verdicts);
 code checks everything that must be guaranteed: citations, numbers, tool choices, refusal
-provenance, scope, budgets.
+provenance, scope and budgets.
+
+- **Retrieval:** hybrid search (BM25 written from scratch + `bge-small` embeddings, fused with
+  reciprocal rank fusion). Chunks are built from whole facts, so every citation maps to facts.
+- **Tool registry:** `csv_lookup`, `calculator` (safe, no `eval`), `weather` (keyless Open-Meteo),
+  `current_date`. The generator proposes tools, code verifies them, ablation tests them.
+- **Models (Groq, open-weight):** factory `openai/gpt-oss-120b`, agent `openai/gpt-oss-20b`,
+  judge `qwen/qwen3.8-27b`, a **different family** from the agent, on purpose.
 
 ## How each requirement is met
 
@@ -45,48 +63,58 @@ provenance, scope, budgets.
 | 5 | Judge with bias defences | `audit/`: deterministic rules first (citations, numbers, refusals); judge from a **different model family** than the agent (self-preference); one answer judged at a time with yes/no per key point, never A-vs-B, so classic position bias cannot arise (items share a batch of 8, a small stated limitation); calibration canaries incl. a verbose-but-correct and a wrong answer (verbosity); computed cases graded by rules only |
 | 6 | Critic–optimizer loop | `optimizer/`: failures classified as retrieval miss / prompt defect / hallucination / wrong refusal; one targeted fix per iteration; accept only if strictly better; every change logged in `iteration_log.json` |
 | 7 | Honest reporting | `passport/` writes `REPORT.md` by **code** (no LLM): failures, limitations, under-tested documents, warnings |
-| 8 | Runnable generic chat runner | `forge chat` (CLI) and `POST /runs/{name}/chat` (API) |
-| 9 | Two full demonstrations | `runs/ship_spares`, `runs/hr_policy` (all artifacts committed) |
+| 8 | Runnable generic chat runner | `forge chat` (CLI), `POST /runs/{name}/chat` (API) and the **Chat** page (UI) |
+| 9 | Two full demonstrations | `runs/ship_spares`, `runs/hr_policy` (all artifacts committed); synthesis prompt in `prompts/demo_doc_writer.md` |
 
-Stretch goals: token budget (`--token-budget`), human checkpoint (`forge run --approve`: review and
-edit the requirements before generation), Streamlit web UI over a FastAPI backend.
+**Stretch goals:** token budget (`--token-budget`), human checkpoint (`forge run --approve`:
+review and edit the requirements before generation), Streamlit web UI over a FastAPI backend.
 
-## Setup (Windows, Python 3.11)
+## Quick start: see the demos in 2 minutes (no API key, no tokens)
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-copy .env.example .env
+.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev,ui]"
+
+python -m forgeai report runs\ship_spares data\demos\ship_spares\docs   # rebuild a report, no LLM calls
+python -m forgeai serve                                               # terminal 1: the API
+python -m streamlit run frontend/app.py                               # terminal 2: the UI
+```
+Open the **Runs** and **Report** pages to browse both demos. Building new agents and chatting
+need a Groq key (below).
+
+## Setup for building agents
+
+```powershell
+copy .env.example .env               # macOS/Linux: cp .env.example .env
 ```
 Put your Groq key in `.env` (never commit it):
 ```
 FORGEAI_LLM_PROVIDER=groq
 FORGEAI_GROQ_API_KEY=your-key-here
 ```
-Default models: factory `openai/gpt-oss-120b`, agent `openai/gpt-oss-20b`,
-judge `qwen/qwen3.8-27b` (a different family from the agent, on purpose).
 A local Ollama profile is included in `.env.example`.
-
-> Environment variables override `.env`. If ForgeAI uses an old key, remove stale ones:
-> `Get-ChildItem Env:FORGEAI* | Remove-Item`
 
 ## Usage
 
 ```powershell
 # Build an agent from a brief and documents
-forge run --docs data\demos\ship_spares\docs --brief-file data\demos\ship_spares\brief.txt --out runs\ship_spares
+python -m forgeai run --docs data\demos\ship_spares\docs --brief-file data\demos\ship_spares\brief.txt --out runs\ship_spares
+
+# Answer the intake questions yourself, and approve the requirements before generation
+python -m forgeai run --docs <folder> --brief "<one paragraph>" --out runs\my_agent --interactive --approve
 
 # Chat with a built agent
-forge chat runs\ship_spares data\demos\ship_spares\docs --ask "What does SP-1002 cost?" --trace
+python -m forgeai chat runs\ship_spares data\demos\ship_spares\docs --ask "What does SP-1002 cost?" --trace
 
 # Rebuild the report from a run's files (no LLM calls)
-forge report runs\ship_spares data\demos\ship_spares\docs
+python -m forgeai report runs\ship_spares data\demos\ship_spares\docs
 
-# Start the API (interactive docs at /docs)
-forge serve
+# Start the API (interactive docs at http://127.0.0.1:8000/docs)
+python -m forgeai serve
 ```
-`forge run --help` lists all options (for example `--overwrite`).
+`forge` is the same command as `python -m forgeai`. `forge run --help` lists all options
+(`--overwrite`, `--max-iterations`, `--token-budget`, …).
 
 ### Outputs of a run
 
@@ -105,25 +133,44 @@ forge serve
 ## Web UI
 
 ```powershell
-# terminal 1: the API
-python -m forgeai serve
-# terminal 2: the UI (opens http://localhost:8501)
-python -m streamlit run frontend/app.py
+python -m forgeai serve                    # terminal 1: the API
+python -m streamlit run frontend/app.py    # terminal 2: the UI (http://localhost:8501)
 ```
-Pages: **Runs** (all runs) · **Build** (upload documents, write a brief, watch live progress) ·
-**Report** (score cards, scope, failures, tools, exam, warnings) · **Chat** (talk to an agent,
-with sources). Install with `pip install -e ".[dev,ui]"`. `python -m forgeai` works anywhere
-`forge` does.
 
-## Honesty notes
+| Page | What you can do |
+|---|---|
+| **Runs** | All agents as cards (score ring, status, failures); jump to a report or a chat; stage-by-stage tracker of any run |
+| **Build** | Upload documents (PDF, CSV, Markdown, text) or pick a demo folder, write a brief, and watch the factory work live |
+| **Report** | Score cards, scope, failure cards (expected vs agent), improvement timeline, tool verdicts, exam, warnings, prompt |
+| **Chat** | Talk to any finished agent; example questions from its own exam; sources under every answer; refusals marked |
 
-- **No outputs are hardcoded.** Every score in `runs/` comes from a real factory run.
-- The HR demo scores 100%. On a 27-case auto-generated exam over short policy documents, that
-  means "no failures found", not "flawless"; the passport says so automatically.
-- A few grading rules were added after demo failures (number words, "out of stock" = 0). They
-  are generic, but were tuned on these demos; this is stated in every report.
-- The committed demos were produced just before two prompt-wording cleanups (neutral examples
-  instead of demo column names). Re-running reproduces them with the new wording.
+The UI contains **no factory logic**: every button calls the same tested API, so the web page
+and the CLI always behave the same. It follows your light/dark setting (menu ⋮ → Settings →
+Theme) and avoids pandas, which some locked-down Windows PCs block.
+
+## Project structure
+
+```
+forgeai/
+├── src/forgeai/
+│   ├── ledger/       documents → atomic facts with sources
+│   ├── builder/      intake, groundability guard, agent generator
+│   ├── exam/         blind exam writer + code-computed calculation cases
+│   ├── audit/        deterministic rules, calibrated LLM judge, grading
+│   ├── optimizer/    diagnosis, targeted patches with rollback, tool ablation
+│   ├── passport/     the honest report, written by code
+│   ├── runner/       generic chat runner for any agent definition
+│   ├── core/         LLM clients + cache, retrieval, tools, schemas
+│   ├── api/          FastAPI backend
+│   ├── factory.py    the pipeline: stages, manifest, checkpoint
+│   └── cli.py        forge run | chat | report | serve
+├── frontend/         Streamlit UI (Runs, Build, Report, Chat)
+├── prompts/          every LLM prompt, committed
+├── data/demos/       demo briefs, documents and synthesis outputs
+├── runs/             the two committed demo runs
+├── scripts/          check_groq.py (budget check)
+└── tests/            258 hermetic tests
+```
 
 ## Cost and rate limits
 
@@ -138,10 +185,20 @@ model per day, so plan about **one full run per day per account**.
 ## Tests
 
 ```powershell
-pytest            # 237 hermetic tests, no network, no API key needed
+pytest            # 258 hermetic tests: no network, no API key needed
 pytest -m live    # optional live tests against the configured provider
 ruff check .
 ```
+
+## Honesty notes
+
+- **No outputs are hardcoded.** Every score in `runs/` comes from a real factory run.
+- The HR demo scores 100%. On a 27-case auto-generated exam over short policy documents, that
+  means "no failures found", not "flawless"; the passport says so automatically.
+- A few grading rules were added after demo failures (number words, "out of stock" = 0). They
+  are generic, but were tuned on these demos; this is stated in every report.
+- The committed demos were produced just before two prompt-wording cleanups (neutral examples
+  instead of demo column names). Re-running reproduces them with the new wording.
 
 ## Known limitations
 
@@ -151,6 +208,19 @@ ruff check .
 - Scores are estimates: the exam, the agent and the judge all use LLMs.
 - A rule in a prompt is a request, not a guarantee (for example "list every matching record").
   Guarantees live in code.
+- An accepted fix can get credit for cases that only flipped because a transient agent error
+  did not repeat (seen in the ship demo's first iteration); the log shows exactly which cases
+  changed, so this is visible, not hidden.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| ForgeAI uses an old API key | Environment variables override `.env`: `Get-ChildItem Env:FORGEAI* \| Remove-Item`, then open a new terminal |
+| `forge` is blocked or not found | Use `python -m forgeai …` instead |
+| UI says "Backend not reachable" | Start the API first: `python -m forgeai serve` |
+| UI shows a white page | Stop every Streamlit process (`netstat -ano \| findstr :8501`), then start one again |
+| A run stops with "daily token limit" | Wait (the budget refills gradually) and re-run; the cache replays finished work for free |
 
 ## Lessons learned
 
