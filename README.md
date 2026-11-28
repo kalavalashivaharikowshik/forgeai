@@ -38,17 +38,18 @@ provenance, scope, budgets.
 
 | # | Requirement | Where |
 |---|---|---|
-| 1 | Intake interviewer (≤5 questions → requirements) | `builder/intake.py` → `intake_transcript.json`, `requirements.json` |
+| 1 | Intake interviewer (≤5 questions → requirements) | `builder/intake.py`; unattended by default, or `forge run --interactive` to answer the questions yourself in the terminal |
 | 2 | Groundability guard | `builder/guard.py` → `grounding.json`; code overrules unstable verdicts |
 | 3 | Agent generator, only needed tools | `builder/generator.py` (code-verified tools) + `optimizer/ablation.py` |
 | 4 | Eval generator (20+, 4 categories, prompts committed) | `exam/`, prompts in `prompts/exam_*.md`; leak check; independent verifier |
-| 5 | Judge with bias defences | `audit/`: deterministic rules first; judge from a **different model family** than the agent (self-preference); per-key-point yes/no (verbosity); calibration canaries incl. a verbose-correct answer; computed cases graded by rules only |
+| 5 | Judge with bias defences | `audit/`: deterministic rules first (citations, numbers, refusals); judge from a **different model family** than the agent (self-preference); one answer judged at a time with yes/no per key point, never A-vs-B, so classic position bias cannot arise (items share a batch of 8, a small stated limitation); calibration canaries incl. a verbose-but-correct and a wrong answer (verbosity); computed cases graded by rules only |
 | 6 | Critic–optimizer loop | `optimizer/`: failures classified as retrieval miss / prompt defect / hallucination / wrong refusal; one targeted fix per iteration; accept only if strictly better; every change logged in `iteration_log.json` |
 | 7 | Honest reporting | `passport/` writes `REPORT.md` by **code** (no LLM): failures, limitations, under-tested documents, warnings |
 | 8 | Runnable generic chat runner | `forge chat` (CLI) and `POST /runs/{name}/chat` (API) |
 | 9 | Two full demonstrations | `runs/ship_spares`, `runs/hr_policy` (all artifacts committed) |
 
-Stretch goals: token budget, human checkpoint, FastAPI backend (UI next).
+Stretch goals: token budget (`--token-budget`), human checkpoint (`forge run --approve`: review and
+edit the requirements before generation), Streamlit web UI over a FastAPI backend.
 
 ## Setup (Windows, Python 3.11)
 
@@ -100,6 +101,29 @@ forge serve
 | `eval_v*/`, `eval_final/` | results, traces, scorecard, judge calibration |
 | `iteration_log.json`, `ablation.json` | every fix attempt and every tool verdict |
 | `passport.json`, `REPORT.md` | the honest summary |
+
+## Web UI
+
+```powershell
+# terminal 1: the API
+python -m forgeai serve
+# terminal 2: the UI (opens http://localhost:8501)
+python -m streamlit run frontend/app.py
+```
+Pages: **Runs** (all runs) · **Build** (upload documents, write a brief, watch live progress) ·
+**Report** (score cards, scope, failures, tools, exam, warnings) · **Chat** (talk to an agent,
+with sources). Install with `pip install -e ".[dev,ui]"`. `python -m forgeai` works anywhere
+`forge` does.
+
+## Honesty notes
+
+- **No outputs are hardcoded.** Every score in `runs/` comes from a real factory run.
+- The HR demo scores 100%. On a 27-case auto-generated exam over short policy documents, that
+  means "no failures found", not "flawless"; the passport says so automatically.
+- A few grading rules were added after demo failures (number words, "out of stock" = 0). They
+  are generic, but were tuned on these demos; this is stated in every report.
+- The committed demos were produced just before two prompt-wording cleanups (neutral examples
+  instead of demo column names). Re-running reproduces them with the new wording.
 
 ## Cost and rate limits
 

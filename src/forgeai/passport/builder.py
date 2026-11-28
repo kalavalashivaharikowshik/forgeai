@@ -17,6 +17,18 @@ from forgeai.passport.models import Passport, RemainingFailure, VersionScore
 
 UNDER_TESTED_MIN_FACT_SHARE = 0.2  # ignore small documents
 UNDER_TESTED_RATIO = 0.6  # flag if exam share < 60% of fact share
+PERFECT_SCORE_NOTE = (
+    "A perfect score on a small auto-generated exam most likely means the exam is easy for these "
+    "documents, not that the agent is flawless; treat it as 'no failures found', not as proof."
+)
+TUNED_RULES_NOTE = (
+    "Some deterministic grading rules (number words like 'six', and phrases like 'out of stock' "
+    "meaning 0) were added after demo failures; they are generic, but were tuned on these demos."
+)
+
+
+def perfect_score_note(passed: int | None, total: int | None) -> str | None:
+    return PERFECT_SCORE_NOTE if total and passed == total else None
 
 
 def under_tested_documents(
@@ -187,6 +199,10 @@ def build_passport(run_dir: Path, docs_folder: Path) -> Passport:
             f"{doc} holds {fact_share:.0%} of the facts but only {exam_share:.0%} of the "
             "exam's expected sources, so it is under-tested."
         )
+    if note := perfect_score_note(final.passed, final.total):
+        limitations.append(note)
+
+    limitations.append(TUNED_RULES_NOTE)
     warnings = list(final.warnings)
     warnings += exam.warnings if exam else []
     warnings += generation.warnings if generation else []

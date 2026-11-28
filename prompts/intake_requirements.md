@@ -8,7 +8,7 @@ Rules:
 - scope: 1-2 sentences describing what the assistant does and for whom.
 - Topic names are plain words separated by spaces, for example "annual leave" (not "annual_leave").
 - must_answer_topics: 3 to 8 short topics (2-4 words each) the assistant must handle.
-  Use the document map to turn broad requests (for example "HR policy") into concrete topics
+  Use the document map to turn broad requests (for example "billing_support_assistant") into concrete topics
   found in the documents.
 - KEEP every topic the requester explicitly asked for, even if the documents do not seem to cover it.
   A later check verifies coverage, so never silently drop a requested topic.

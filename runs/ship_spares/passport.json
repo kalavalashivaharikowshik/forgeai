@@ -1,7 +1,7 @@
 {
   "agent_name": "procurement_assistant",
   "final_version": 4,
-  "generated_at": "2026-11-28T11:19:33+00:00",
+  "generated_at": "2026-11-28T14:35:33+00:00",
   "headline": "procurement_assistant v4 passes 28/31 exam cases (90%); hidden (never seen by the optimizer): 100%. It still fails 3 cases (prompt_defect: 2, retrieval_miss: 1).",
   "models": {
     "provider": "groq",
@@ -450,7 +450,8 @@
     "Multi-document test questions are sometimes two questions joined with 'and'.",
     "The leak check only catches questions that contain their whole answer, not partial leaks.",
     "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
-    "The hidden set has only 9 cases, so one case moves the hidden score by about 11 points."
+    "The hidden set has only 9 cases, so one case moves the hidden score by about 11 points.",
+    "Some deterministic grading rules (number words like 'six', and phrases like 'out of stock' meaning 0) were added after demo failures; they are generic, but were tuned on these demos."
   ],
   "warnings": []
 }

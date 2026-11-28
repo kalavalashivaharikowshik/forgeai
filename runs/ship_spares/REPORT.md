@@ -1,6 +1,6 @@
 # ForgeAI report: procurement_assistant
 
-_Generated 2026-11-28T11:19:33+00:00 by code from the run artifacts. No LLM wrote this report._
+_Generated 2026-11-28T14:35:33+00:00 by code from the run artifacts. No LLM wrote this report._
 
 ## Summary
 
@@ -156,6 +156,7 @@ Bias defences: judge from a different model family than the agent; yes/no per ke
 - The leak check only catches questions that contain their whole answer, not partial leaks.
 - Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.
 - The hidden set has only 9 cases, so one case moves the hidden score by about 11 points.
+- Some deterministic grading rules (number words like 'six', and phrases like 'out of stock' meaning 0) were added after demo failures; they are generic, but were tuned on these demos.
 
 ## Cost
 

@@ -1,7 +1,7 @@
 {
   "agent_name": "hr_policy_assistant",
   "final_version": 2,
-  "generated_at": "2026-11-28T11:35:47+00:00",
+  "generated_at": "2026-11-28T14:35:31+00:00",
   "headline": "hr_policy_assistant v2 passes 27/27 exam cases (100%); hidden (never seen by the optimizer): 100%.",
   "models": {
     "provider": "groq",
@@ -329,7 +329,9 @@
     "Multi-document test questions are sometimes two questions joined with 'and'.",
     "The leak check only catches questions that contain their whole answer, not partial leaks.",
     "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
-    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points."
+    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points.",
+    "A perfect score on a small auto-generated exam most likely means the exam is easy for these documents, not that the agent is flawless; treat it as 'no failures found', not as proof.",
+    "Some deterministic grading rules (number words like 'six', and phrases like 'out of stock' meaning 0) were added after demo failures; they are generic, but were tuned on these demos."
   ],
   "warnings": [
     "Agent will refuse 'compensation details': No facts provide salary or compensation specifics.",

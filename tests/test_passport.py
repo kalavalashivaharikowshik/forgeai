@@ -21,7 +21,7 @@ from forgeai.exam import DroppedCase, ExamReport
 from forgeai.optimizer import IterationLog, OptimizationLog, Patch
 from forgeai.passport import build_passport, render_report
 from forgeai.passport.__main__ import main
-from forgeai.passport.builder import under_tested_documents
+from forgeai.passport.builder import perfect_score_note, under_tested_documents
 from forgeai.runner import AgentTrace
 
 SAMPLE_FOLDER = PROJECT_ROOT / "data" / "samples" / "hr_mini"
@@ -230,3 +230,10 @@ def test_under_tested_rule_ignores_small_and_fairly_tested_documents():
     exam = Counter({"big.pdf": 20})
     # tiny.csv is only 10% of the facts (too small to flag); big.pdf got all the questions.
     assert under_tested_documents(facts, exam) == []
+
+
+def test_perfect_score_is_explained_not_celebrated():
+    assert perfect_score_note(27, 27) is not None  # the HR demo
+    assert "not that the agent is flawless" in perfect_score_note(27, 27)
+    assert perfect_score_note(28, 31) is None  # the ship demo
+    assert perfect_score_note(0, 0) is None  # no exam, no claim

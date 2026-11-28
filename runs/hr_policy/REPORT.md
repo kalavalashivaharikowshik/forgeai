@@ -1,6 +1,6 @@
 # ForgeAI report: hr_policy_assistant
 
-_Generated 2026-11-28T11:35:47+00:00 by code from the run artifacts. No LLM wrote this report._
+_Generated 2026-11-28T14:35:31+00:00 by code from the run artifacts. No LLM wrote this report._
 
 ## Summary
 
@@ -122,6 +122,8 @@ All exam cases pass. Treat this with suspicion and review the exam quality.
 - The leak check only catches questions that contain their whole answer, not partial leaks.
 - Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.
 - The hidden set has only 8 cases, so one case moves the hidden score by about 12 points.
+- A perfect score on a small auto-generated exam most likely means the exam is easy for these documents, not that the agent is flawless; treat it as 'no failures found', not as proof.
+- Some deterministic grading rules (number words like 'six', and phrases like 'out of stock' meaning 0) were added after demo failures; they are generic, but were tuned on these demos.
 
 ## Warnings
 
