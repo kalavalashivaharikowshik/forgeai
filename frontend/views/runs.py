@@ -2,7 +2,7 @@
 
 import streamlit as st
 from api_client import ApiError
-from components import badge, esc, pct, ring, stage_checklist, stepper
+from components import badge, esc, pct, ring, stage_cards, stage_checklist, stepper
 
 STATUS_TONE = {"ok": "good", "failed": "bad", "running": "info"}
 
@@ -81,8 +81,6 @@ rows = stage_checklist(
     failed=detail.get("status") == "failed",
 )
 show(stepper(rows))
-for row in rows:
-    if row["detail"]:
-        st.caption(f"**{row['stage']}** · {row['detail']}")
+show(stage_cards(detail.get("stages", [])))
 if detail.get("error"):
     st.error(detail["error"])

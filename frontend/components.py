@@ -81,16 +81,16 @@ def chips(items: list[Any], tone: str = "neutral") -> str:
 
 
 def ring(fraction: Any, label: str, *, small: bool = False) -> str:
-    """A circular score: green >= 90%, amber >= 70%, red below."""
+    """A circular score: green >= 90%, amber >= 70%, red below. Transparent centre (any theme)."""
     value = max(0.0, min(1.0, fraction)) if isinstance(fraction, (int, float)) else None
     shown = pct(value) if value is not None else "—"
     filled = value or 0.0
-    color = "#1D9E75" if filled >= 0.9 else "#BA7517" if filled >= 0.7 else "#E24B4A"
+    color = "#1D9E75" if filled >= 0.9 else "#D9861C" if filled >= 0.7 else "#E24B4A"
     size = " fa-ring-sm" if small else ""
     return (
-        f'<div class="fa-ring{size}" style="background:conic-gradient({color} '
-        f'{round(filled * 360)}deg,#E5E7EB 0)"><div class="fa-ring-in"><b>{shown}</b>'
-        f"<span>{esc(label)}</span></div></div>"
+        f'<div class="fa-ring{size}"><div class="fa-ring-bg" style="background:conic-gradient('
+        f'{color} {round(filled * 360)}deg,rgba(128,128,128,.25) 0)"></div>'
+        f'<div class="fa-ring-in"><b>{shown}</b><span>{esc(label)}</span></div></div>'
     )
 
 
@@ -140,3 +140,27 @@ def stepper(rows: list[dict[str, str]]) -> str:
             "</div>"
         )
     return '<div class="fa-steps">' + "".join(parts) + "</div>"
+
+def _first_number(record: dict[str, Any], *words: str) -> float | None:
+    for key, value in record.items():
+        if any(word in key.lower() for word in words) and isinstance(value, (int, float)):
+            return value
+    return None
+
+
+def stage_cards(records: list[dict[str, Any]]) -> str:
+    """One small card per finished stage: name, time, tokens and what it produced."""
+    cards = []
+    for record in records:
+        name = record.get("name") or record.get("stage") or "?"
+        seconds = _first_number(record, "second", "time", "duration")
+        tokens = _first_number(record, "token")
+        tags = badge(f"{seconds:.1f}s") if seconds is not None else ""
+        tags += badge(f"{int(tokens):,} tokens", "info") if tokens else ""
+        cards.append(
+            card(
+                f'<b>{esc(name)}</b> {tags}'
+                f'<div class="fa-muted">{esc(record.get("detail", ""))}</div>'
+            )
+        )
+    return grid(cards)

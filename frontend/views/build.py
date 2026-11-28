@@ -4,7 +4,7 @@ import re
 
 import streamlit as st
 from api_client import ApiError
-from components import stage_checklist, stepper
+from components import stage_cards, stage_checklist, stepper
 
 RUN_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,49}$")
 DEMO_FOLDERS = {
@@ -77,9 +77,7 @@ def show_progress(run_name: str) -> None:
     done = sum(row["state"] == "✅ done" for row in rows)
     st.progress(done / len(rows), text=f"{run_name}: {done} of {len(rows)} stages done")
     st.markdown(stepper(rows), unsafe_allow_html=True)
-    for row in rows:
-        if row["detail"]:
-            st.caption(f"**{row['stage']}** · {row['detail']}")
+    st.markdown(stage_cards(detail.get("stages", [])), unsafe_allow_html=True)
     if failed:
         st.error(detail.get("error") or "The run failed.")
     elif not active and done == len(rows):
