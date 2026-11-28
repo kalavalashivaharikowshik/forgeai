@@ -95,3 +95,20 @@ def test_markdown_table_handles_nested_values_and_long_cells():
     row = table.splitlines()[2]
     assert '{"target"…' in row
     assert "xxxxxxxxx…" in row  # long cell shortened
+
+
+def test_chat_posts_the_question():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert (request.method, request.url.path) == ("POST", "/runs/ship_spares/chat")
+        assert json.loads(request.content) == {"question": "What does SP-1002 cost?"}
+        return httpx.Response(
+            200,
+            json={
+                "answer": "USD 12 [C-0001].",
+                "refused": False,
+                "sources": [{"chunk_id": "C-0001", "document": "parts.csv", "location": "row 2"}],
+            },
+        )
+
+    reply = _client(handler).chat("ship_spares", "What does SP-1002 cost?")
+    assert reply["sources"][0]["document"] == "parts.csv"

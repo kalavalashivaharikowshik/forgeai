@@ -75,3 +75,9 @@ class ForgeClient:
         if max_iterations is not None:
             body["max_iterations"] = max_iterations
         return self._request("POST", "/runs", json=body).json()
+
+    def chat(self, name: str, question: str) -> dict[str, Any]:
+        """Ask a finished agent one question. Agent calls can take a while, hence the timeout."""
+        return self._request(
+            "POST", f"/runs/{name}/chat", json={"question": question}, timeout=120
+        ).json()
