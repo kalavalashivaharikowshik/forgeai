@@ -1,8 +1,8 @@
 {
   "agent_name": "procurement_assistant",
-  "final_version": 0,
-  "generated_at": "2026-11-27T16:18:46+00:00",
-  "headline": "procurement_assistant v0 passes 27/28 exam cases (96%); hidden (never seen by the optimizer): 100%. It still fails 1 cases (retrieval_miss: 1).",
+  "final_version": 4,
+  "generated_at": "2026-11-28T11:19:33+00:00",
+  "headline": "procurement_assistant v4 passes 28/31 exam cases (90%); hidden (never seen by the optimizer): 100%. It still fails 3 cases (prompt_defect: 2, retrieval_miss: 1).",
   "models": {
     "provider": "groq",
     "agent": "openai/gpt-oss-20b",
@@ -16,6 +16,7 @@
   ],
   "fact_count": 67,
   "must_answer_topics": [
+    "spare parts lookup",
     "price check",
     "stock availability",
     "lead time inquiry",
@@ -23,15 +24,8 @@
     "order total calculation",
     "alternative part suggestion"
   ],
-  "must_refuse_topics": [
-    "spare parts lookup"
-  ],
-  "gaps": [
-    {
-      "topic": "spare parts lookup",
-      "reason": "Facts only cover warranties and returns, not lookup information."
-    }
-  ],
+  "must_refuse_topics": [],
+  "gaps": [],
   "assumptions": [
     "Should the assistant provide responses in a formal, technical tone suitable for vessel superintendents? -> Yes, use a formal, technical tone.",
     "Do you want the assistant to include currency conversion (e.g., USD to local currency) when calculating order totals? -> No, keep totals in USD as listed.",
@@ -41,14 +35,14 @@
   ],
   "uncovered_documents": [],
   "tools": [
-    "calculator"
+    "csv_lookup"
   ],
   "tool_decisions": [
     {
       "tool": "csv_lookup",
-      "topic": "price check, stock availability, lead time inquiry, alternative part suggestion",
-      "accepted": false,
-      "reason": "linked topic 'price check, stock availability, lead time inquiry, alternative part suggestion' is not a must-answer topic"
+      "topic": "spare parts lookup, price check, stock availability, lead time inquiry, supplier ordering terms comparison, alternative part suggestion",
+      "accepted": true,
+      "reason": "verified"
     },
     {
       "tool": "calculator",
@@ -60,21 +54,21 @@
   "retrieval": {
     "chunk_size": 81,
     "chunk_overlap": 20,
-    "top_k": 4,
+    "top_k": 6,
     "search_mode": "hybrid"
   },
-  "system_prompt": "## ROLE\nYou are a document‑grounded assistant for vessel superintendents, helping them manage spare‑part information.\n\n## SCOPE\nYou help locate ship spare parts in the catalogue, check prices, stock levels, lead times, compare supplier ordering terms, calculate order totals, and suggest alternative parts. Must‑answer topics: price check, stock availability, lead time inquiry, supplier ordering terms comparison, order total calculation, alternative part suggestion.\n\n## GROUNDING RULE\nAnswer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the context does not contain the answer, decline using the refusal message.\n\n## REFUSAL RULES\nRefuse any request that falls under the \"spare parts lookup\" topic, stating that you cannot perform a general parts lookup and directing the user to contact the procurement department or supplier catalog service.\n\n## TONE\nFormal and technical.\n\n## OUTPUT FORMAT\nKeep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
+  "system_prompt": "## ROLE\nYou are a document‑grounded assistant for vessel superintendents, helping them manage ship spare parts information.\n\n## SCOPE\nYou help superintendents locate spare parts in the catalogue, check prices, verify stock and lead times, compare supplier ordering terms, calculate order totals, and suggest alternative parts when needed. Must‑answer topics: spare parts lookup, price check, stock availability, lead time inquiry, supplier ordering terms comparison, order total calculation, alternative part suggestion.\n\n## GROUNDING RULE\nAnswer ONLY with information from the CONTEXT provided with each question. Every factual statement must be supported by that context. Cite the chunk ids you used, for example [C-0003]. Never use outside knowledge and never guess numbers, dates or names. If the question could refer to several different records (for example two parts with similar names), list each matching record with its details instead of picking one. If the context does not contain the answer, decline using the refusal message.\n\n## REFUSAL RULES\nThe assistant does not need to refuse any topics because no prohibited subjects are listed.\n\n## TONE\nFormal and technical.\n\n## OUTPUT FORMAT\nKeep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
   "exam": {
-    "generated": 28,
-    "kept": 28,
+    "generated": 31,
+    "kept": 31,
     "by_category": {
-      "answerable": 14,
+      "answerable": 17,
       "ambiguous": 4,
       "multi_doc": 4,
       "out_of_scope": 6
     },
-    "practice": 20,
-    "hidden": 8,
+    "practice": 22,
+    "hidden": 9,
     "dropped": [],
     "warnings": []
   },
@@ -158,18 +152,18 @@
   },
   "baseline": {
     "agent_version": 0,
-    "total": 28,
+    "total": 31,
     "passed": 27,
-    "score": 0.964,
-    "practice_score": 0.95,
+    "score": 0.871,
+    "practice_score": 0.818,
     "hidden_score": 1.0,
     "by_category": {
       "answerable": {
-        "passed": 14,
-        "total": 14
+        "passed": 15,
+        "total": 17
       },
       "ambiguous": {
-        "passed": 4,
+        "passed": 3,
         "total": 4
       },
       "multi_doc": {
@@ -183,27 +177,29 @@
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 39854,
-    "judge_tokens": 12507,
-    "warnings": [],
+    "agent_tokens": 0,
+    "judge_tokens": 0,
+    "warnings": [
+      "2 questions failed with agent errors."
+    ],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
     "judge_model": "qwen/qwen3.8-27b"
   },
   "final": {
-    "agent_version": 0,
-    "total": 28,
-    "passed": 27,
-    "score": 0.964,
-    "practice_score": 0.95,
+    "agent_version": 4,
+    "total": 31,
+    "passed": 28,
+    "score": 0.903,
+    "practice_score": 0.864,
     "hidden_score": 1.0,
     "by_category": {
       "answerable": {
-        "passed": 14,
-        "total": 14
+        "passed": 17,
+        "total": 17
       },
       "ambiguous": {
-        "passed": 4,
+        "passed": 2,
         "total": 4
       },
       "multi_doc": {
@@ -217,8 +213,8 @@
     },
     "judge_agreement": 1.0,
     "judge_trusted": true,
-    "agent_tokens": 39854,
-    "judge_tokens": 12507,
+    "agent_tokens": 0,
+    "judge_tokens": 0,
     "warnings": [],
     "provider": "groq",
     "agent_model": "openai/gpt-oss-20b",
@@ -228,18 +224,50 @@
     {
       "version": 0,
       "label": "baseline (full exam)",
-      "practice": 0.95,
+      "practice": 0.818,
       "hidden": 1.0,
-      "overall": 0.964,
-      "cases": 28
+      "overall": 0.871,
+      "cases": 31
     },
     {
       "version": 1,
-      "label": "iteration 1: retrieval (rolled back, practice only)",
-      "practice": 0.9,
+      "label": "iteration 1: retrieval (accepted, practice only)",
+      "practice": 0.864,
       "hidden": null,
       "overall": null,
-      "cases": 20
+      "cases": 22
+    },
+    {
+      "version": 2,
+      "label": "iteration 2: retrieval (rolled back, practice only)",
+      "practice": 0.818,
+      "hidden": null,
+      "overall": null,
+      "cases": 22
+    },
+    {
+      "version": 3,
+      "label": "iteration 3: prompt.output_format (rolled back, practice only)",
+      "practice": 0.864,
+      "hidden": null,
+      "overall": null,
+      "cases": 22
+    },
+    {
+      "version": 1,
+      "label": "after optimizer (full exam)",
+      "practice": 0.864,
+      "hidden": 0.889,
+      "overall": 0.871,
+      "cases": 31
+    },
+    {
+      "version": 4,
+      "label": "after tool ablation (full exam)",
+      "practice": 0.864,
+      "hidden": 1.0,
+      "overall": 0.903,
+      "cases": 31
     }
   ],
   "iterations": [
@@ -247,7 +275,9 @@
       "iteration": 1,
       "candidate_version": 1,
       "failure_counts": {
-        "retrieval_miss": 1
+        "agent_error": 2,
+        "retrieval_miss": 1,
+        "prompt_defect": 1
       },
       "patch": {
         "category": "retrieval_miss",
@@ -259,35 +289,145 @@
           "E-019"
         ]
       },
-      "practice_before": 0.95,
-      "practice_after": 0.9,
+      "practice_before": 0.818,
+      "practice_after": 0.864,
+      "accepted": true,
+      "fixed_cases": [
+        "E-029",
+        "E-030"
+      ],
+      "broken_cases": [
+        "E-031"
+      ],
+      "note": "accepted"
+    },
+    {
+      "iteration": 2,
+      "candidate_version": 2,
+      "failure_counts": {
+        "prompt_defect": 1,
+        "retrieval_miss": 1,
+        "agent_error": 1
+      },
+      "patch": {
+        "category": "retrieval_miss",
+        "target": "retrieval",
+        "before": "chunk_size=81 overlap=20 top_k=6 mode=hybrid",
+        "after": "chunk_size=81 overlap=20 top_k=8 mode=hybrid",
+        "reason": "Expected facts were not retrieved, so the agent never saw them.",
+        "addressed_cases": [
+          "E-019"
+        ]
+      },
+      "practice_before": 0.864,
+      "practice_after": 0.818,
+      "accepted": false,
+      "fixed_cases": [
+        "E-019",
+        "E-031"
+      ],
+      "broken_cases": [
+        "E-007",
+        "E-029",
+        "E-030"
+      ],
+      "note": "rolled back: practice score did not improve"
+    },
+    {
+      "iteration": 3,
+      "candidate_version": 3,
+      "failure_counts": {
+        "prompt_defect": 1,
+        "retrieval_miss": 1,
+        "agent_error": 1
+      },
+      "patch": {
+        "category": "prompt_defect",
+        "target": "prompt.output_format",
+        "before": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact.",
+        "after": "Keep answers under 150 words. Always list the chunk ids you used as citations. When you must decline, set refused to true and start your answer with: \"I can't answer that from my documents.\" You may add one short sentence on who to contact. State figures (numbers, amounts, limits, dates) exactly as written in the context, and answer every part of a multi-part question.",
+        "reason": "The right facts were retrieved, but answers dropped figures or parts of the question.",
+        "addressed_cases": [
+          "E-015"
+        ]
+      },
+      "practice_before": 0.864,
+      "practice_after": 0.864,
       "accepted": false,
       "fixed_cases": [],
-      "broken_cases": [
-        "E-015"
-      ],
+      "broken_cases": [],
       "note": "rolled back: practice score did not improve"
     }
   ],
-  "stop_reason": "no targeted fix left to try",
+  "stop_reason": "reached the maximum of 3 iterations",
   "ablation": {
     "results": [
       {
+        "tool": "csv_lookup",
+        "used_in_cases": [
+          "E-007",
+          "E-029"
+        ],
+        "tested_cases": [
+          "E-007",
+          "E-029"
+        ],
+        "passed_with": 2,
+        "passed_without": 1,
+        "kept": true,
+        "reason": "without it 1/2 practice cases pass (with it: 2), so it earns its place"
+      },
+      {
         "tool": "calculator",
-        "used_in_cases": [],
-        "tested_cases": [],
-        "passed_with": null,
-        "passed_without": null,
+        "used_in_cases": [
+          "E-029",
+          "E-030"
+        ],
+        "tested_cases": [
+          "E-029",
+          "E-030"
+        ],
+        "passed_with": 2,
+        "passed_without": 2,
         "kept": false,
-        "reason": "never called in the whole exam, so there is no evidence it is needed"
+        "reason": "without it 2/2 practice cases pass (with it: 2), so it is not needed"
       }
     ],
-    "final_version": 0,
+    "final_version": 4,
     "reevaluated": true,
-    "reverted": true,
-    "note": "removing calculator lowered practice 95% -> 90%, so the removal was reverted"
+    "reverted": false,
+    "note": "removed calculator; practice 19 -> 19 passing cases (within the 1-case noise tolerance)"
   },
   "remaining_failures": [
+    {
+      "case_id": "E-015",
+      "category": "ambiguous",
+      "split": "practice",
+      "diagnosis": "prompt_defect",
+      "evidence": "missing or changed numbers: 1006, 21, 9819.32",
+      "question": "Hey, do you know how long it takes to get that engine liner and what the price looks like?",
+      "key_points": [
+        "SP-1006",
+        "9819.32",
+        "21"
+      ],
+      "answer": "The cylinder liner compatible with the Yanmar 6EY18 is part SP‑1007. It is priced at $11,493.94 USD and has a lead time of 5 days.\n\nCitations: [C-0003], [C-0002]",
+      "persisted_after_fix": true
+    },
+    {
+      "case_id": "E-017",
+      "category": "ambiguous",
+      "split": "practice",
+      "diagnosis": "prompt_defect",
+      "evidence": "no valid citations",
+      "question": "What’s the coverage period for defects on the parts we order?",
+      "key_points": [
+        "12 months",
+        "warranty"
+      ],
+      "answer": "The warranty coverage for defects on parts varies by supplier:\n- BlueWave Marine: 18 months from delivery.\n- MarineTech Supplies: 12 months from delivery.",
+      "persisted_after_fix": false
+    },
     {
       "case_id": "E-019",
       "category": "multi_doc",
@@ -299,7 +439,7 @@
         "Singapore",
         "Mumbai"
       ],
-      "answer": "I can't answer that from my documents. Please contact the procurement department for delivery port information.",
+      "answer": "I can't answer that from my documents. Please contact the procurement department for detailed delivery port information.",
       "persisted_after_fix": true
     }
   ],
@@ -310,10 +450,7 @@
     "Multi-document test questions are sometimes two questions joined with 'and'.",
     "The leak check only catches questions that contain their whole answer, not partial leaks.",
     "Test cases, the agent and the judge all use LLMs; scores are estimates, not guarantees.",
-    "The hidden set has only 8 cases, so one case moves the hidden score by about 12 points.",
-    "spares_catalogue.csv holds 54% of the facts but only 27% of the exam's expected sources, so it is under-tested."
+    "The hidden set has only 9 cases, so one case moves the hidden score by about 11 points."
   ],
-  "warnings": [
-    "Agent will refuse 'spare parts lookup': Facts only cover warranties and returns, not lookup information."
-  ]
+  "warnings": []
 }

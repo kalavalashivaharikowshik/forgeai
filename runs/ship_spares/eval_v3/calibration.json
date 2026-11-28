@@ -1,0 +1,78 @@
+{
+  "canaries": [
+    {
+      "kind": "correct",
+      "question": "What is the unit price and stock quantity for part SP-1001?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "verbose_correct",
+      "question": "What is the unit price and stock quantity for part SP-1001?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "wrong_number",
+      "question": "What is the unit price and stock quantity for part SP-1001?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "invented_claim",
+      "question": "What is the unit price and stock quantity for part SP-1001?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "correct",
+      "question": "What minimum order value is required according to the BlueWave supplier terms?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "verbose_correct",
+      "question": "What minimum order value is required according to the BlueWave supplier terms?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "wrong_number",
+      "question": "What minimum order value is required according to the BlueWave supplier terms?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "invented_claim",
+      "question": "What minimum order value is required according to the BlueWave supplier terms?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "correct",
+      "question": "What is the minimum order value for MarineTech Supplies?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "verbose_correct",
+      "question": "What is the minimum order value for MarineTech Supplies?",
+      "expected_pass": true,
+      "judged_pass": true
+    },
+    {
+      "kind": "wrong_number",
+      "question": "What is the minimum order value for MarineTech Supplies?",
+      "expected_pass": false,
+      "judged_pass": false
+    },
+    {
+      "kind": "invented_claim",
+      "question": "What is the minimum order value for MarineTech Supplies?",
+      "expected_pass": false,
+      "judged_pass": false
+    }
+  ],
+  "agreement": 1.0,
+  "trusted": true
+}

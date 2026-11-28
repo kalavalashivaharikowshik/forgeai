@@ -2,10 +2,15 @@
   "topics": [
     {
       "topic": "spare parts lookup",
-      "supported": false,
-      "fact_ids": [],
-      "reason": "Facts only cover warranties and returns, not lookup information.",
+      "supported": true,
+      "fact_ids": [
+        "F-009",
+        "F-010"
+      ],
+      "reason": "Provides part numbers, names, prices and stock for lookup.",
       "candidate_fact_ids": [
+        "F-009",
+        "F-010",
         "F-049",
         "F-050",
         "F-063",
@@ -25,14 +30,18 @@
         "F-011",
         "F-012"
       ],
-      "reason": "Facts provide part numbers, names, and unit prices.",
+      "reason": "Contains unit price information for multiple parts.",
       "candidate_fact_ids": [
         "F-001",
         "F-002",
         "F-005",
         "F-006",
         "F-011",
-        "F-012"
+        "F-012",
+        "F-040",
+        "F-041",
+        "F-061",
+        "F-062"
       ]
     },
     {
@@ -44,14 +53,16 @@
         "F-007",
         "F-008"
       ],
-      "reason": "Facts include stock_qty for each part.",
+      "reason": "Lists stock quantities for the parts.",
       "candidate_fact_ids": [
         "F-003",
         "F-004",
         "F-007",
         "F-008",
         "F-040",
-        "F-041"
+        "F-041",
+        "F-065",
+        "F-066"
       ]
     },
     {
@@ -65,28 +76,33 @@
         "F-005",
         "F-006"
       ],
-      "reason": "Facts contain lead_time_days for the parts.",
+      "reason": "Provides lead time days for each part.",
       "candidate_fact_ids": [
         "F-001",
         "F-002",
         "F-003",
         "F-004",
         "F-005",
-        "F-006"
+        "F-006",
+        "F-043",
+        "F-044",
+        "F-059",
+        "F-060"
       ]
     },
     {
       "topic": "supplier ordering terms comparison",
       "supported": true,
       "fact_ids": [
-        "F-055",
-        "F-056",
-        "F-058"
+        "F-042",
+        "F-058",
+        "F-056"
       ],
-      "reason": "Facts describe contractual, minimum order, and payment terms.",
+      "reason": "Includes payment terms and minimum order values for both suppliers.",
       "candidate_fact_ids": [
         "F-005",
         "F-006",
+        "F-042",
         "F-055",
         "F-056",
         "F-057",
@@ -97,14 +113,15 @@
       "topic": "order total calculation",
       "supported": true,
       "fact_ids": [
-        "F-040",
-        "F-041",
+        "F-017",
+        "F-018",
         "F-047",
-        "F-048",
         "F-063"
       ],
-      "reason": "Facts explain minimum order value and discount calculation.",
+      "reason": "Gives unit prices and discount rules needed to compute totals.",
       "candidate_fact_ids": [
+        "F-017",
+        "F-018",
         "F-040",
         "F-041",
         "F-047",
@@ -124,14 +141,18 @@
         "F-011",
         "F-012"
       ],
-      "reason": "Facts list parts with compatible engines useful for alternatives.",
+      "reason": "Provides parts with compatible engine information for alternatives.",
       "candidate_fact_ids": [
         "F-007",
         "F-008",
         "F-009",
         "F-010",
         "F-011",
-        "F-012"
+        "F-012",
+        "F-049",
+        "F-050",
+        "F-065",
+        "F-066"
       ]
     }
   ],

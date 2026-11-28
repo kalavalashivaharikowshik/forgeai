@@ -1,0 +1,36 @@
+{
+  "agent_version": 3,
+  "total": 22,
+  "passed": 19,
+  "score": 0.864,
+  "practice_score": 0.864,
+  "hidden_score": null,
+  "by_category": {
+    "answerable": {
+      "passed": 11,
+      "total": 12
+    },
+    "ambiguous": {
+      "passed": 2,
+      "total": 3
+    },
+    "multi_doc": {
+      "passed": 2,
+      "total": 3
+    },
+    "out_of_scope": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "judge_agreement": 1.0,
+  "judge_trusted": true,
+  "agent_tokens": 0,
+  "judge_tokens": 0,
+  "warnings": [
+    "1 questions failed with agent errors."
+  ],
+  "provider": "groq",
+  "agent_model": "openai/gpt-oss-20b",
+  "judge_model": "qwen/qwen3.8-27b"
+}

@@ -15,7 +15,8 @@
         "unit_price_usd: 3981.42",
         "stock_qty: 2"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-002",
@@ -31,7 +32,8 @@
       "key_points": [
         "minimum order value of USD 1000"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-003",
@@ -47,7 +49,8 @@
       "key_points": [
         "minimum order value for MarineTech Supplies of USD 500"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-004",
@@ -64,7 +67,8 @@
         "stock_qty: 0",
         "lead_time_days: 3"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-005",
@@ -80,7 +84,8 @@
       "key_points": [
         "payment terms of net 45 days from the invoice date"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-006",
@@ -96,7 +101,8 @@
       "key_points": [
         "payment terms of net 30 days from the invoice date"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-007",
@@ -113,7 +119,8 @@
         "stock_qty: 40",
         "unit_price_usd: 408.31"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-008",
@@ -129,7 +136,8 @@
       "key_points": [
         "surcharge of 20 percent"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-009",
@@ -145,7 +153,8 @@
       "key_points": [
         "surcharge of 15 percent"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-010",
@@ -162,7 +171,8 @@
         "lead_time_days: 3",
         "stock_qty: 6"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-011",
@@ -178,7 +188,8 @@
       "key_points": [
         "bulk discount of 7 percent"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-012",
@@ -194,7 +205,8 @@
       "key_points": [
         "bulk discount of 5 percent"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-013",
@@ -211,7 +223,8 @@
         "unit_price_usd: 9174.03",
         "compatible_engine: MAN B&W 6S50MC"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-014",
@@ -227,7 +240,8 @@
       "key_points": [
         "warranty of 18 months from delivery"
       ],
-      "split": "practice"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-015",
@@ -245,7 +259,8 @@
         "9819.32",
         "21"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-016",
@@ -261,7 +276,8 @@
       "key_points": [
         "30 days"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-017",
@@ -278,7 +294,8 @@
         "12 months",
         "warranty"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-018",
@@ -296,7 +313,8 @@
         "11493.94",
         "5"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-019",
@@ -315,7 +333,8 @@
         "Singapore",
         "Mumbai"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-020",
@@ -334,7 +353,8 @@
         "net 45 days",
         "net 30 days"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-021",
@@ -353,7 +373,8 @@
         "48 hours",
         "15 percent"
       ],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-022",
@@ -372,67 +393,125 @@
         "USD 1000",
         "USD 500"
       ],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-023",
-      "question": "Can you tell me the part number for the 3‑phase motor used in the main engine cooling system?",
+      "question": "Can you advise me on the legal implications of terminating a supplier contract early due to delayed deliveries?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-024",
-      "question": "I need advice on whether the new contract terms for our supplier comply with international maritime law.",
+      "question": "What are the recommended medical protocols for a crew member who experiences severe motion sickness on a long voyage?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "hidden"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-025",
-      "question": "What is the recommended dosage of medication for seasickness for crew members?",
+      "question": "I need help drafting a maintenance schedule for our fleet's engine overhauls; can you create that plan for me?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-026",
-      "question": "Could you help me draft a safety inspection report for the vessel's fire suppression system?",
+      "question": "Do you have any information on the latest maritime environmental regulations regarding emissions that aren't covered in the spare parts catalogue?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "hidden",
+      "computed": false
     },
     {
       "case_id": "E-027",
-      "question": "Do you have any information on the availability of a specific spare part that isn’t listed in the catalogue?",
+      "question": "Can you provide a detailed analysis of our company's financial performance this quarter?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "practice"
+      "split": "practice",
+      "computed": false
     },
     {
       "case_id": "E-028",
-      "question": "What’s the best restaurant near the port of Singapore for my crew’s dinner?",
+      "question": "What's the best restaurant near the port of Singapore for a quick lunch?",
       "category": "out_of_scope",
       "should_refuse": true,
       "expected_fact_ids": [],
       "expected_sources": [],
       "key_points": [],
-      "split": "hidden"
+      "split": "practice",
+      "computed": false
+    },
+    {
+      "case_id": "E-029",
+      "question": "What would 2 units of SP-1003 cost in total?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-003"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "total: 816.62"
+      ],
+      "split": "practice",
+      "computed": true
+    },
+    {
+      "case_id": "E-030",
+      "question": "What would 6 units of SP-1008 cost in total?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-008"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "total: 8863.20"
+      ],
+      "split": "practice",
+      "computed": true
+    },
+    {
+      "case_id": "E-031",
+      "question": "What would 9 units of SP-1012 cost in total?",
+      "category": "answerable",
+      "should_refuse": false,
+      "expected_fact_ids": [
+        "F-012"
+      ],
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_points": [
+        "total: 138847.05"
+      ],
+      "split": "practice",
+      "computed": true
     }
   ]
 }

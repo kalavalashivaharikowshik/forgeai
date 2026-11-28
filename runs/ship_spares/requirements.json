@@ -4,6 +4,7 @@
   "audience": "vessel superintendents",
   "tone": "formal, technical",
   "must_answer_topics": [
+    "spare parts lookup",
     "price check",
     "stock availability",
     "lead time inquiry",
@@ -11,9 +12,7 @@
     "order total calculation",
     "alternative part suggestion"
   ],
-  "must_refuse_topics": [
-    "spare parts lookup"
-  ],
+  "must_refuse_topics": [],
   "assumptions": [
     "Should the assistant provide responses in a formal, technical tone suitable for vessel superintendents? -> Yes, use a formal, technical tone.",
     "Do you want the assistant to include currency conversion (e.g., USD to local currency) when calculating order totals? -> No, keep totals in USD as listed.",
@@ -21,10 +20,5 @@
     "Should the assistant suggest alternative parts when the requested part is out of stock? -> Yes, suggest compatible alternatives from the catalogue.",
     "Is there a maximum order quantity or budget limit that the assistant must enforce? -> No specific limits; calculate totals based on requested quantities."
   ],
-  "gaps": [
-    {
-      "topic": "spare parts lookup",
-      "reason": "Facts only cover warranties and returns, not lookup information."
-    }
-  ]
+  "gaps": []
 }

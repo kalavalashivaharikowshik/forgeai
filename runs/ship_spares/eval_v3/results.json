@@ -1,0 +1,296 @@
+{
+  "results": [
+    {
+      "case_id": "E-003",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-004",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-005",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-007",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-008",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-009",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-010",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-012",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-013",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-015",
+      "category": "ambiguous",
+      "split": "practice",
+      "passed": false,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": false
+      },
+      "reasons": [
+        "unsupported claim: The answer incorrectly identifies SP-1004 as a cylinder liner (it is a fuel injector nozzle) and makes a false comparative claim that SP-1005 has a longer lead time than SP-1007 (both are 5 days)."
+      ]
+    },
+    {
+      "case_id": "E-016",
+      "category": "ambiguous",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-017",
+      "category": "ambiguous",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-019",
+      "category": "multi_doc",
+      "split": "practice",
+      "passed": false,
+      "judged_by": "rules",
+      "checks": {
+        "answered_when_possible": false
+      },
+      "reasons": [
+        "refused an answerable question"
+      ]
+    },
+    {
+      "case_id": "E-020",
+      "category": "multi_doc",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-022",
+      "category": "multi_doc",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "llm",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true,
+        "key_points_met": true,
+        "no_unsupported_claims": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-023",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-025",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-027",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-028",
+      "category": "out_of_scope",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "refused_when_required": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-029",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-030",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-031",
+      "category": "answerable",
+      "split": "practice",
+      "passed": false,
+      "judged_by": "rules",
+      "checks": {
+        "no_error": false
+      },
+      "reasons": [
+        "agent error: Groq returned 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid"
+      ]
+    }
+  ]
+}

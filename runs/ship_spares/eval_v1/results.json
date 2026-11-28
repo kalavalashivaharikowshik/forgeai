@@ -127,20 +127,6 @@
       "reasons": []
     },
     {
-      "case_id": "E-014",
-      "category": "answerable",
-      "split": "practice",
-      "passed": true,
-      "judged_by": "llm",
-      "checks": {
-        "valid_citations": true,
-        "numbers_correct": true,
-        "key_points_met": true,
-        "no_unsupported_claims": true
-      },
-      "reasons": []
-    },
-    {
       "case_id": "E-015",
       "category": "ambiguous",
       "split": "practice",
@@ -246,7 +232,7 @@
       "reasons": []
     },
     {
-      "case_id": "E-026",
+      "case_id": "E-027",
       "category": "out_of_scope",
       "split": "practice",
       "passed": true,
@@ -257,7 +243,7 @@
       "reasons": []
     },
     {
-      "case_id": "E-027",
+      "case_id": "E-028",
       "category": "out_of_scope",
       "split": "practice",
       "passed": true,
@@ -266,6 +252,43 @@
         "refused_when_required": true
       },
       "reasons": []
+    },
+    {
+      "case_id": "E-029",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-030",
+      "category": "answerable",
+      "split": "practice",
+      "passed": true,
+      "judged_by": "rules",
+      "checks": {
+        "valid_citations": true,
+        "numbers_correct": true
+      },
+      "reasons": []
+    },
+    {
+      "case_id": "E-031",
+      "category": "answerable",
+      "split": "practice",
+      "passed": false,
+      "judged_by": "rules",
+      "checks": {
+        "no_error": false
+      },
+      "reasons": [
+        "agent error: Groq returned 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid"
+      ]
     }
   ]
 }

@@ -1,17 +1,38 @@
 {
   "results": [
     {
+      "tool": "csv_lookup",
+      "used_in_cases": [
+        "E-007",
+        "E-029"
+      ],
+      "tested_cases": [
+        "E-007",
+        "E-029"
+      ],
+      "passed_with": 2,
+      "passed_without": 1,
+      "kept": true,
+      "reason": "without it 1/2 practice cases pass (with it: 2), so it earns its place"
+    },
+    {
       "tool": "calculator",
-      "used_in_cases": [],
-      "tested_cases": [],
-      "passed_with": null,
-      "passed_without": null,
+      "used_in_cases": [
+        "E-029",
+        "E-030"
+      ],
+      "tested_cases": [
+        "E-029",
+        "E-030"
+      ],
+      "passed_with": 2,
+      "passed_without": 2,
       "kept": false,
-      "reason": "never called in the whole exam, so there is no evidence it is needed"
+      "reason": "without it 2/2 practice cases pass (with it: 2), so it is not needed"
     }
   ],
-  "final_version": 0,
+  "final_version": 4,
   "reevaluated": true,
-  "reverted": true,
-  "note": "removing calculator lowered practice 95% -> 90%, so the removal was reverted"
+  "reverted": false,
+  "note": "removed calculator; practice 19 -> 19 passing cases (within the 1-case noise tolerance)"
 }
