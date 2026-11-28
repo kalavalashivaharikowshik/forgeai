@@ -200,3 +200,37 @@ def test_groq_tool_use_failed_is_repairable():
 def test_other_groq_400s_stay_fatal():
     response = httpx.Response(400, json={"error": {"code": "invalid_api_key"}})
     assert _failed_generation(response) is None
+
+
+def _groq_with(responses, sleeps, messages):
+    replies = iter(responses)
+    return GroqClient(
+        "test-key",
+        transport=httpx.MockTransport(lambda request: next(replies)),
+        sleep=sleeps.append,
+        notify=messages.append,
+    )
+
+
+OK_REPLY = {"choices": [{"message": {"content": "hi"}}], "usage": {}}
+
+
+def test_groq_announces_short_rate_limit_waits():
+    sleeps, messages = [], []
+    client = _groq_with(
+        [httpx.Response(429, headers={"retry-after": "3"}), httpx.Response(200, json=OK_REPLY)],
+        sleeps,
+        messages,
+    )
+    reply = client.chat([Message("user", "hello")], "openai/gpt-oss-20b", temperature=0.0)
+    assert reply.text == "hi"
+    assert sleeps == [3.0]
+    assert "waiting 3s" in messages[0]
+
+
+def test_groq_stops_at_once_on_a_long_wait():
+    sleeps, messages = [], []
+    client = _groq_with([httpx.Response(429, headers={"retry-after": "1800"})], sleeps, messages)
+    with pytest.raises(LLMError, match="daily token limit"):
+        client.chat([Message("user", "hello")], "openai/gpt-oss-20b", temperature=0.0)
+    assert sleeps == []  # it never sat silently waiting

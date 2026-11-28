@@ -86,6 +86,10 @@ def ablate_tools(
             )
             continue
 
+        print(
+            f"Ablation: re-running {len(practice)} practice cases without {tool}...",
+            flush=True,
+        )
         trial = evaluate(
             _without_tools(genome, {tool}, version),
             EvalSet(cases=[cases[cid] for cid in practice]),
@@ -114,6 +118,12 @@ def ablate_tools(
 
     if not removed:
         return genome, AblationReport(results=results, final_version=genome.version), None
+
+    print(
+        f"Ablation: full re-run without {', '.join(sorted(removed))}...",
+        flush=True,
+    )
+    candidate = _without_tools(genome, removed, version)
 
     candidate = _without_tools(genome, removed, version)
     evaluation = evaluate(candidate, eval_set, final_eval.calibration)

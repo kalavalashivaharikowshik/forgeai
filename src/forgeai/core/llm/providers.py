@@ -1,5 +1,6 @@
 """Real LLM providers: Ollama (local) and Groq (hosted, OpenAI-compatible)."""
 
+import sys
 import time
 from collections.abc import Callable
 from typing import Any
@@ -88,6 +89,20 @@ def _failed_generation(response: httpx.Response) -> str | None:
     return None
 
 
+MAX_RATE_LIMIT_WAIT_S = 120.0  # longer waits usually mean the DAILY token limit is used up
+
+
+def _print_to_stderr(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+
+
+def _retry_after_seconds(response: httpx.Response, attempt: int) -> float:
+    try:
+        return float(response.headers.get("retry-after", 2**attempt))
+    except ValueError:  # an HTTP date instead of seconds: fall back to backoff
+        return float(2**attempt)
+
+
 class GroqClient(LLMClient):
     """Talks to Groq's hosted API, with automatic retry on rate limits (HTTP 429)."""
 
@@ -99,8 +114,10 @@ class GroqClient(LLMClient):
         *,
         timeout_s: float = 60.0,
         max_rate_limit_retries: int = 5,
+        max_wait_s: float = MAX_RATE_LIMIT_WAIT_S,
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        notify: Callable[[str], None] = _print_to_stderr,
     ) -> None:
         super().__init__()
         self._http = httpx.Client(
@@ -110,7 +127,9 @@ class GroqClient(LLMClient):
             headers={"Authorization": f"Bearer {api_key}"},
         )
         self._max_rate_limit_retries = max_rate_limit_retries
+        self._max_wait_s = max_wait_s
         self._sleep = sleep
+        self._notify = notify
 
     def _chat(
         self,
@@ -153,10 +172,20 @@ class GroqClient(LLMClient):
                 raise LLMError(f"Groq request failed: {exc}") from exc
 
             if response.status_code == 429 and attempt < self._max_rate_limit_retries:
-                wait_s = float(response.headers.get("retry-after", 2**attempt))
+                wait_s = _retry_after_seconds(response, attempt)
+                if wait_s > self._max_wait_s:
+                    raise LLMError(
+                        f"Groq asked us to wait {wait_s:.0f}s (more than {self._max_wait_s:.0f}s), "
+                        "which usually means the daily token limit is used up. Re-run later: "
+                        "finished LLM calls are cached, so completed work is not paid for twice."
+                    )
+                self._notify(
+                    f"Groq rate limit: waiting {wait_s:.0f}s "
+                    f"(retry {attempt + 1} of {self._max_rate_limit_retries})..."
+                )
                 self._sleep(wait_s)
                 continue
             if response.is_error and _failed_generation(response) is None:
-                raise LLMError(f"Groq returned {response.status_code}: {response.text}")
+                raise LLMError(f"Groq returned {response.status_code}: {response.text[:500]}")
             return response
         raise LLMError("Groq rate limit: all retries used")
