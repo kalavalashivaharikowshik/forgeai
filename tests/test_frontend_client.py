@@ -5,7 +5,7 @@ import json
 import httpx
 import pytest
 from api_client import ApiError, ForgeClient
-from components import markdown_table, pct, stage_checklist
+from components import badge, esc, markdown_table, pct, ring, stage_checklist
 
 
 def _client(handler) -> ForgeClient:
@@ -112,3 +112,19 @@ def test_chat_posts_the_question():
 
     reply = _client(handler).chat("ship_spares", "What does SP-1002 cost?")
     assert reply["sources"][0]["document"] == "parts.csv"
+
+
+def test_badge_escapes_html_and_checks_the_tone():
+    assert "&lt;script&gt;" in badge("<script>", "bad")
+    assert "fa-bad" in badge("x", "bad")
+    assert "fa-neutral" in badge("x", "rainbow")  # unknown tone falls back safely
+
+
+def test_ring_clamps_and_formats():
+    assert "324deg" in ring(0.9, "overall") and "90%" in ring(0.9, "overall")
+    assert "360deg" in ring(1.7, "overall")  # never more than a full circle
+    assert "—" in ring(None, "overall")
+
+
+def test_esc_keeps_line_breaks_but_not_tags():
+    assert esc("a\n<b>") == "a<br>&lt;b&gt;"

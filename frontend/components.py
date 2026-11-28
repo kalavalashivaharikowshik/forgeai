@@ -1,5 +1,6 @@
 """Small UI helpers without heavy dependencies (pandas can be blocked on locked-down PCs)."""
 
+import html
 import json
 from typing import Any
 
@@ -60,3 +61,60 @@ def pct(value: Any) -> str:
     if not isinstance(value, (int, float)):
         return "—"
     return f"{value:.0%}" if value <= 1 else f"{value:.0f}%"
+
+
+TONES = ("good", "bad", "warn", "info", "neutral")
+
+
+def esc(value: Any) -> str:
+    """Escape text for HTML (answers may contain '<'), keeping line breaks."""
+    return html.escape(str(value), quote=True).replace("\n", "<br>")
+
+
+def badge(text: Any, tone: str = "neutral") -> str:
+    tone = tone if tone in TONES else "neutral"
+    return f'<span class="fa-badge fa-{tone}">{esc(text)}</span>'
+
+
+def chips(items: list[Any], tone: str = "neutral") -> str:
+    return "".join(badge(item, tone) for item in items) or '<span class="fa-muted">none</span>'
+
+
+def ring(fraction: Any, label: str) -> str:
+    """A circular score: green >= 90%, amber >= 70%, red below."""
+    value = max(0.0, min(1.0, fraction)) if isinstance(fraction, (int, float)) else None
+    shown = pct(value) if value is not None else "—"
+    filled = value or 0.0
+    color = "#1D9E75" if filled >= 0.9 else "#BA7517" if filled >= 0.7 else "#E24B4A"
+    return (
+        f'<div class="fa-ring" style="background:conic-gradient({color} {round(filled * 360)}deg,'
+        f'#E5E7EB 0)"><div class="fa-ring-in"><b>{shown}</b><span>{esc(label)}</span></div></div>'
+    )
+
+
+def metric(label: str, value: Any, fraction: Any = None) -> str:
+    bar = ""
+    if isinstance(fraction, (int, float)):
+        width = round(max(0.0, min(1.0, fraction)) * 100)
+        bar = f'<div class="fa-bar"><div style="width:{width}%"></div></div>'
+    return (
+        f'<div class="fa-metric"><div class="fa-label">{esc(label)}</div>'
+        f'<div class="fa-value">{esc(value)}</div>{bar}</div>'
+    )
+
+
+def grid(items: list[str]) -> str:
+    return '<div class="fa-grid">' + "".join(items) + "</div>"
+
+
+def card(inner: str) -> str:
+    return f'<div class="fa-card">{inner}</div>'
+
+
+def timeline(steps: list[tuple[str, str]]) -> str:
+    """steps: (tone, inner_html); tone colours the dot (good / bad / neutral)."""
+    body = "".join(
+        f'<div class="fa-step"><span class="fa-dot fa-dot-{tone}"></span>{inner}</div>'
+        for tone, inner in steps
+    )
+    return f'<div class="fa-tl">{body}</div>'

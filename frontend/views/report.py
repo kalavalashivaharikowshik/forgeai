@@ -1,33 +1,31 @@
-"""Report page: an agent's passport, readable in ten seconds."""
+"""Report page: an agent's passport as a dashboard."""
 
 import streamlit as st
 from api_client import ApiError
-from components import markdown_table, pct
+from components import badge, card, chips, esc, grid, metric, pct, ring, timeline
 
-KNOWN = {
-    "agent_name", "final_version", "generated_at", "headline", "models", "documents",
-    "fact_count", "must_answer_topics", "must_refuse_topics", "gaps", "assumptions",
-    "uncovered_documents", "tools", "tool_decisions", "retrieval", "system_prompt", "exam",
-    "calibration", "baseline", "final", "scores", "iterations", "ablation", "warnings",
-    "limitations",
-}  # fmt: skip
+DIAGNOSIS_TONE = {
+    "retrieval_miss": "bad",
+    "hallucination": "bad",
+    "agent_error": "bad",
+    "prompt_defect": "warn",
+    "wrong_refusal": "warn",
+}
 
 client = st.session_state["client"]
 
 
-def bullets(items: list | None) -> None:
-    st.markdown("\n".join(f"- {item}" for item in items) if items else "_(none)_")
+def show(markup: str) -> None:
+    st.markdown(markup, unsafe_allow_html=True)
 
 
-def show_value(value) -> None:
-    if isinstance(value, list) and value and all(isinstance(v, dict) for v in value):
-        st.markdown(markdown_table(value, max_chars=160))
-    elif isinstance(value, list):
-        bullets(value)
-    elif isinstance(value, dict):
-        st.json(value)
-    else:
-        st.write(value)
+def num(value):
+    return value if isinstance(value, (int, float)) else None
+
+
+def short(text, limit: int = 400) -> str:
+    text = str(text or "")
+    return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
 st.title("📊 Report")
@@ -48,124 +46,244 @@ except ApiError:
     st.stop()
 
 final, baseline = passport.get("final") or {}, passport.get("baseline") or {}
-st.subheader(f"{passport.get('agent_name', name)} · v{passport.get('final_version', '?')}")
-st.success(passport.get("headline", ""))
+exam = passport.get("exam") or {}
+failures = passport.get("remaining_failures") or []
+score, base_score = num(final.get("score")), num(baseline.get("score"))
+hidden, practice = num(final.get("hidden_score")), num(final.get("practice_score"))
 
-delta = None
-if isinstance(final.get("score"), (int, float)) and isinstance(baseline.get("score"), (int, float)):
-    delta = f"{(final['score'] - baseline['score']) * 100:+.0f} pts vs baseline"
-cards = st.columns(5)
-cards[0].metric("Overall", pct(final.get("score")), delta=delta)
-cards[1].metric(
-    "Hidden (honest)", pct(final.get("hidden_score")), help="Never seen by the optimizer"
+# ---------- hero ----------
+tags = [badge(f"Hidden {pct(hidden)}", "good" if (hidden or 0) >= 0.9 else "warn")]
+if score is not None and base_score is not None:
+    tags.append(badge(f"{(score - base_score) * 100:+.0f} pts vs baseline", "info"))
+tags.append(
+    badge(f"{len(failures)} failures", "warn") if failures else badge("No failures found", "good")
 )
-cards[2].metric("Practice", pct(final.get("practice_score")))
-cards[3].metric("Cases passed", f"{final.get('passed', '?')}/{final.get('total', '?')}")
-cards[4].metric(
-    "Judge agreement",
-    pct(final.get("judge_agreement")),
-    help="Calibration canaries; trusted at 75%+",
+tags.append(
+    badge("Judge trusted", "good")
+    if final.get("judge_trusted")
+    else badge("Judge not trusted", "bad")
 )
-models = passport.get("models") or {}
-fact_count = passport.get("fact_count", "?")
-document_count = len(passport.get("documents", []))
-
-st.caption(
-    " · ".join(f"{role}: {model}" for role, model in models.items())
-    + f" · {fact_count} facts from {document_count} documents"
-)
-
-scope, results, tools, exam, warnings, prompt, more, full = st.tabs(
-    ["Scope", "Results", "Tools", "Exam", "Warnings", "Agent prompt", "More details", "Full report"]
+show(
+    '<div class="fa-hero">'
+    + ring(score, "overall")
+    + "<div>"
+    + f'<p class="fa-title">{esc(passport.get("agent_name", name))} '
+    + badge(f"v{passport.get('final_version', '?')}")
+    + "</p>"
+    + f'<p class="fa-sub">{len(passport.get("documents", []))} documents · '
+    + f"{esc(passport.get('fact_count', '?'))} facts · "
+    + f"{esc(exam.get('kept', final.get('total', '?')))} exam cases</p>"
+    + "".join(tags)
+    + "</div></div>"
 )
 
-with scope:
-    st.markdown("**Answers questions about**")
-    bullets(passport.get("must_answer_topics"))
-    st.markdown("**Refuses**")
-    bullets(passport.get("must_refuse_topics"))
-    if passport.get("gaps"):
-        st.markdown("**Gaps found by the groundability guard** (the documents don't cover these)")
-        st.markdown(markdown_table(passport["gaps"]))
+total, passed = final.get("total"), final.get("passed")
+show(
+    grid(
+        [
+            metric("Hidden (never seen by the optimizer)", pct(hidden), hidden),
+            metric("Practice", pct(practice), practice),
+            metric(
+                "Cases passed",
+                f"{passed} / {total}",
+                passed / total if isinstance(passed, int) and total else None,
+            ),
+            metric(
+                "Judge agreement",
+                pct(num(final.get("judge_agreement"))),
+                num(final.get("judge_agreement")),
+            ),
+        ]
+    )
+)
+if score is not None and score >= 1:
+    st.info(
+        "No failures found. On a small auto-generated exam this most likely means the exam was "
+        "easy for these documents, not that the agent is flawless."
+    )
+
+overview, fails, improvements, tools, exam_tab, notes, prompt = st.tabs(
+    ["Overview", f"Failures ({len(failures)})", "Improvements", "Tools", "Exam", "Notes", "Prompt"]
+)
+
+# ---------- overview ----------
+with overview:
+    show('<div class="fa-label">Answers questions about</div>')
+    show(chips(passport.get("must_answer_topics") or [], "good"))
+    show('<div class="fa-label" style="margin-top:12px">Refuses</div>')
+    show(chips(passport.get("must_refuse_topics") or [], "bad"))
+    gaps = passport.get("gaps") or []
+    if gaps:
+        show('<div class="fa-label" style="margin-top:12px">Found by the groundability guard</div>')
+        for gap in gaps:
+            show(
+                card(
+                    badge("not in the documents", "warn")
+                    + f"<b>{esc(gap.get('topic', ''))}</b>"
+                    + f'<div class="fa-muted">{esc(gap.get("reason", ""))}</div>'
+                )
+            )
     if passport.get("uncovered_documents"):
         st.warning("Documents no topic uses: " + ", ".join(passport["uncovered_documents"]))
-    st.markdown("**Assumptions made during intake**")
-    bullets(passport.get("assumptions"))
+    if passport.get("assumptions"):
+        st.markdown("**Assumptions made during intake**")
+        for assumption in passport["assumptions"]:
+            st.markdown(f"- {assumption}")
+    models = passport.get("models") or {}
+    st.caption(" · ".join(f"{role}: {model}" for role, model in models.items()))
 
-with results:
-    st.markdown("**Score history**")
-    st.markdown(
-        markdown_table(
+# ---------- failures ----------
+with fails:
+    if not failures:
+        st.success("No failures found on this exam.")
+    for failure in failures:
+        diagnosis = str(failure.get("diagnosis", ""))
+        head = badge(diagnosis.replace("_", " "), DIAGNOSIS_TONE.get(diagnosis, "neutral"))
+        head += badge(str(failure.get("category", "")).replace("_", " "))
+        head += badge(failure.get("split", "")) + badge(failure.get("case_id", ""))
+        if failure.get("persisted_after_fix"):
+            head += badge("persisted after a fix", "bad")
+        expected = " · ".join(failure.get("key_points") or []) or "a polite refusal"
+        why = (
+            f'<div class="fa-muted" style="margin-top:8px">Why: {esc(failure["evidence"])}</div>'
+            if failure.get("evidence")
+            else ""
+        )
+        said = esc(short(failure.get("answer")))
+        show(
+            card(
+                head
+                + f'<div class="fa-q">“{esc(failure.get("question", ""))}”</div>'
+                + '<div class="fa-cols">'
+                + f'<div><div class="fa-label">Expected</div>{esc(expected)}</div>'
+                + f'<div><div class="fa-label">Agent said</div>{said}</div>'
+                + "</div>"
+                + why
+            )
+        )
+
+# ---------- improvements ----------
+with improvements:
+    steps: list[tuple[str, str]] = []
+    scores = passport.get("scores") or []
+    if scores:
+        first = scores[0]
+        steps.append(
+            (
+                "neutral",
+                f"<b>v{esc(first.get('version', 0))} · baseline</b> "
+                + badge(f"practice {pct(num(first.get('practice')))}")
+                + badge(f"hidden {pct(num(first.get('hidden')))}"),
+            )
+        )
+    for item in passport.get("iterations") or []:
+        patch = item.get("patch") or {}
+        accepted = bool(item.get("accepted"))
+        change = f"{pct(num(item.get('practice_before')))} → {pct(num(item.get('practice_after')))}"
+        inner = (
+            f"<b>Iteration {esc(item.get('iteration'))}</b> · "
+            f"{esc(str(patch.get('category', '')).replace('_', ' '))} → "
+            f"{esc(patch.get('target', ''))} "
+            + badge(
+                f"{'accepted' if accepted else 'rolled back'} · {change}",
+                "good" if accepted else "bad",
+            )
+            + f'<div class="fa-muted">{esc(patch.get("reason", ""))}</div>'
+        )
+        if patch.get("before") or patch.get("after"):
+            before = esc(short(patch.get("before"), 120))
+            after = esc(short(patch.get("after"), 120))
+            inner += (
+                f'<div class="fa-muted"><span class="fa-code">{before}</span>'
+                f' → <span class="fa-code">{after}</span></div>'
+            )
+        if item.get("fixed_cases"):
+            inner += '<div class="fa-muted">fixed: ' + chips(item["fixed_cases"], "good") + "</div>"
+        if item.get("broken_cases"):
+            inner += '<div class="fa-muted">broke: ' + chips(item["broken_cases"], "bad") + "</div>"
+        steps.append(("good" if accepted else "bad", inner))
+    if steps:
+        show(timeline(steps))
+    else:
+        st.info("No improvement rounds were needed.")
+    if passport.get("stop_reason"):
+        st.caption(f"Stopped because: {passport['stop_reason']}")
+
+# ---------- tools ----------
+with tools:
+    final_tools = set(passport.get("tools") or [])
+    decisions = passport.get("tool_decisions") or []
+    ablation = passport.get("ablation") if isinstance(passport.get("ablation"), dict) else {}
+    verdicts = {row.get("tool"): row for row in ablation.get("results", [])}
+    names = list(dict.fromkeys([d.get("tool") for d in decisions] + list(verdicts)))
+    cards = []
+    for tool in names:
+        decision = next((d for d in decisions if d.get("tool") == tool), {})
+        if decision and not decision.get("accepted", True):
+            verdict = badge("rejected by the generator")
+        elif tool in final_tools:
+            verdict = badge("kept", "good")
+        else:
+            verdict = badge("removed", "bad")
+        body = f"<b>{esc(tool)}</b> {verdict}"
+        if decision:
+            body += f'<div class="fa-muted">Generator: {esc(decision.get("reason", ""))}</div>'
+        if verdicts.get(tool, {}).get("reason"):
+            body += f'<div class="fa-muted">Ablation: {esc(verdicts[tool]["reason"])}</div>'
+        cards.append(card(body))
+    if cards:
+        show(grid(cards))
+    else:
+        st.info("No tools were proposed for this brief.")
+    if ablation.get("note"):
+        st.info(ablation["note"])
+
+# ---------- exam ----------
+with exam_tab:
+    show(
+        grid(
             [
-                {
-                    "version": s.get("version"),
-                    "step": s.get("label"),
-                    "practice": pct(s.get("practice")),
-                    "hidden": pct(s.get("hidden")),
-                    "overall": pct(s.get("overall")),
-                    "cases": s.get("cases"),
-                }
-                for s in passport.get("scores", [])
+                metric(key.capitalize(), exam.get(key, "—"))
+                for key in ["generated", "kept", "practice", "hidden"]
             ]
         )
     )
-    for key in [k for k in passport if "fail" in k.lower()]:
-        st.markdown(f"**{key.replace('_', ' ').capitalize()}**")
-        show_value(passport[key])
-    st.markdown("**Improvement iterations** (every change is logged)")
-    show_value(passport.get("iterations") or [])
+    by_category = exam.get("by_category") or {}
+    biggest = max(by_category.values(), default=1) or 1
+    show(
+        "".join(
+            f'<div class="fa-muted">{esc(category.replace("_", " "))} · {count}</div>'
+            f'<div class="fa-bar"><div style="width:{round(count / biggest * 100)}%"></div></div>'
+            for category, count in by_category.items()
+        )
+    )
+    dropped = exam.get("dropped") or []
+    if dropped:
+        with st.expander(f"Dropped while testing the tests ({len(dropped)})"):
+            for item in dropped:
+                st.markdown(
+                    f"- **{item.get('category')}**, {item.get('reason')}: _{item.get('question')}_"
+                )
+    for warning in exam.get("warnings") or []:
+        st.warning(warning)
 
-with tools:
-    st.markdown("**Final tools:** " + (", ".join(passport.get("tools", [])) or "none"))
-    st.markdown("**Generator decisions** (verified by code)")
-    show_value(passport.get("tool_decisions") or [])
-    ablation = passport.get("ablation")
-    st.markdown("**Ablation** (does every tool earn its place?)")
-    if isinstance(ablation, dict):
-        if ablation.get("note"):
-            st.info(ablation["note"])
-        rows = [
-            {**r, "kept": "✅ kept" if r.get("kept") else "❌ removed"}
-            for r in ablation.get("results", [])
-        ]
-        st.markdown(markdown_table(rows, ["tool", "kept", "reason"]))
-    else:
-        show_value(ablation)
-
-with exam:
-    report = passport.get("exam") or {}
-    numbers = st.columns(4)
-    for column, key in zip(numbers, ["generated", "kept", "practice", "hidden"], strict=True):
-        column.metric(key.capitalize(), report.get(key, "—"))
-    by_category = report.get("by_category") or {}
-    st.markdown(markdown_table([{"category": k, "cases": v} for k, v in by_category.items()]))
-    if report.get("dropped"):
-        st.markdown("**Dropped while testing the tests**")
-        st.markdown(markdown_table(report["dropped"], max_chars=120))
-    bullets(report.get("warnings"))
-
-with warnings:
-    st.markdown("**Warnings**")
-    bullets((passport.get("warnings") or []) + (final.get("warnings") or []))
+# ---------- notes ----------
+with notes:
+    for warning in (passport.get("warnings") or []) + (final.get("warnings") or []):
+        st.warning(warning)
     st.markdown("**Known limitations**")
-    bullets(passport.get("limitations"))
+    for limitation in passport.get("limitations") or []:
+        st.markdown(f"- {limitation}")
+    with st.expander("Full report (REPORT.md)"):
+        try:
+            st.markdown(client.report(name))
+        except ApiError as exc:
+            st.info(str(exc))
+    with st.expander("Raw passport (JSON)"):
+        st.json(passport)
 
+# ---------- prompt ----------
 with prompt:
-    st.markdown("**Retrieval settings**")
-    show_value(passport.get("retrieval"))
-    st.markdown("**System prompt** (assembled by code; the grounding rule is code-owned)")
+    retrieval = passport.get("retrieval") or {}
+    show(chips([f"{key}: {value}" for key, value in retrieval.items()], "info"))
     st.code(passport.get("system_prompt", ""), language="markdown")
-
-with more:
-    others = [key for key in passport if key not in KNOWN and "fail" not in key.lower()]
-    if not others:
-        st.write("_(nothing else)_")
-    for key in others:
-        st.markdown(f"**{key}**")
-        show_value(passport[key])
-
-with full:
-    try:
-        st.markdown(client.report(name))
-    except ApiError as exc:
-        st.info(str(exc))

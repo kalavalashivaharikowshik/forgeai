@@ -1,0 +1,30 @@
+.fa-hero{display:flex;gap:20px;align-items:center;border:1px solid #E5E7EB;border-radius:14px;padding:18px 20px;background:#fff;margin:4px 0 12px}
+.fa-ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.fa-ring-in{width:76px;height:76px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fa-ring-in b{font-size:22px;font-weight:600}
+.fa-ring-in span{font-size:11px;color:#6B7280}
+.fa-title{font-size:20px;font-weight:600;margin:0}
+.fa-sub{color:#6B7280;font-size:13px;margin:2px 0 8px}
+.fa-badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;margin:2px 6px 2px 0;font-weight:500}
+.fa-good{background:#E6F4EA;color:#1E6B3A}
+.fa-bad{background:#FDECEC;color:#9B1C1C}
+.fa-warn{background:#FEF3E2;color:#8A4B08}
+.fa-info{background:#E6F1FB;color:#0C447C}
+.fa-neutral{background:#F1F3F5;color:#4B5563}
+.fa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 14px}
+.fa-metric{background:#F7F8FA;border-radius:10px;padding:12px 14px}
+.fa-label{font-size:12px;color:#6B7280}
+.fa-value{font-size:22px;font-weight:600;margin-top:2px}
+.fa-bar{height:6px;background:#E5E7EB;border-radius:3px;margin-top:8px;overflow:hidden}
+.fa-bar div{height:100%;background:#1D9E75}
+.fa-card{border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.fa-q{margin:8px 0;font-size:15px}
+.fa-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
+.fa-muted{color:#6B7280;font-size:13px;margin-top:4px}
+.fa-tl{border-left:2px solid #D1D5DB;margin-left:6px;padding-left:16px}
+.fa-step{position:relative;margin-bottom:14px}
+.fa-dot{position:absolute;left:-23px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #fff}
+.fa-dot-good{background:#1D9E75}
+.fa-dot-bad{background:#E24B4A}
+.fa-dot-neutral{background:#9CA3AF}
+.fa-code{font-family:monospace;font-size:12px;background:#F7F8FA;border-radius:6px;padding:2px 6px}
