@@ -17,6 +17,7 @@ from forgeai.core.llm import (
     generate_structured,
     get_llm,
 )
+from forgeai.core.llm.providers import _failed_generation
 
 
 class CityInfo(BaseModel):
@@ -175,3 +176,27 @@ def test_groq_parse_failure_is_repaired_by_the_retry_loop():
         llm, system="s", user="u", schema=CityInfo, model="openai/gpt-oss-20b"
     )
     assert result.population == 7000000
+
+
+def test_groq_tool_use_failed_is_repairable():
+    # The exact error Groq returned for E-001 / E-018 in the ship_spares run.
+    response = httpx.Response(
+        400,
+        json={
+            "error": {
+                "message": "Tool choice is none, but model called a tool",
+                "type": "invalid_request_error",
+                "code": "tool_use_failed",
+                "failed_generation": '{"name": "csv_lookup", "arguments": {"part_no": "SP-1001"}}',
+            }
+        },
+    )
+    text = _failed_generation(response)
+    assert text is not None
+    assert "native tool call" in text
+    assert "csv_lookup" in text  # the model sees what it attempted
+
+
+def test_other_groq_400s_stay_fatal():
+    response = httpx.Response(400, json={"error": {"code": "invalid_api_key"}})
+    assert _failed_generation(response) is None

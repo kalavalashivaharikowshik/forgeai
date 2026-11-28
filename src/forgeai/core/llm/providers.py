@@ -63,16 +63,28 @@ class OllamaClient(LLMClient):
 
 
 def _failed_generation(response: httpx.Response) -> str | None:
-    """Groq returns 400 'output_parse_failed' when the model wrote invalid JSON.
-    That is a model mistake our self-repair loop can fix, not a fatal request error."""
+    """Groq 400s that are model mistakes our self-repair loop can fix, not fatal request errors.
+
+    - output_parse_failed: the model wrote invalid JSON.
+    - tool_use_failed: the model made a *native* tool call. We never register tools with the API;
+      our agents request tools inside their JSON reply, so Groq rejects the native call.
+    Returns the text to show the model during repair, or None for a real (fatal) error.
+    """
     if response.status_code != 400:
         return None
     try:
         error = response.json().get("error", {})
     except ValueError:
         return None
-    if error.get("code") == "output_parse_failed":
-        return str(error.get("failed_generation", ""))
+    code = error.get("code")
+    attempted = str(error.get("failed_generation", ""))
+    if code == "output_parse_failed":
+        return attempted
+    if code == "tool_use_failed":
+        return (
+            "(Rejected: I made a native tool call, which is not allowed here. To use a tool I "
+            f"must request it inside my JSON reply, following the schema.) Attempted: {attempted}"
+        )
     return None
 
 
