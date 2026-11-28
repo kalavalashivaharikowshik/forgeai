@@ -35,5 +35,10 @@ with st.sidebar.expander("Models"):
 if health.get("active_run"):
     st.sidebar.info(f"Running now: {health['active_run']}")
 
-navigation = st.navigation([st.Page("views/runs.py", title="Runs", icon="📋", default=True)])
+navigation = st.navigation(
+    [
+        st.Page("views/runs.py", title="Runs", icon="📋", default=True),
+        st.Page("views/build.py", title="Build", icon="🏗️"),
+    ]
+)
 navigation.run()

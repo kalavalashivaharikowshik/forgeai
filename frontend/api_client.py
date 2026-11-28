@@ -51,3 +51,27 @@ class ForgeClient:
 
     def artifact(self, name: str, file_name: str) -> Any:
         return self._request("GET", f"/runs/{name}/artifacts/{file_name}").json()
+
+    def upload(self, files: list[tuple[str, bytes]]) -> dict[str, Any]:
+        """Upload documents; returns {'docs_folder': ..., 'files': [...]}."""
+        parts = [("files", (name, data)) for name, data in files]
+        return self._request("POST", "/documents", files=parts, timeout=120).json()
+
+    def start_run(
+        self,
+        name: str,
+        brief: str,
+        docs_folder: str,
+        *,
+        max_iterations: int | None = None,
+        overwrite: bool = False,
+    ) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "name": name,
+            "brief": brief,
+            "docs_folder": docs_folder,
+            "overwrite": overwrite,
+        }
+        if max_iterations is not None:
+            body["max_iterations"] = max_iterations
+        return self._request("POST", "/runs", json=body).json()

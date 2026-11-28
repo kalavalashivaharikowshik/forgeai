@@ -1,9 +1,11 @@
 """The UI's API client, tested with a fake transport: no server, no browser."""
 
+import json
+
 import httpx
 import pytest
 from api_client import ApiError, ForgeClient
-from components import markdown_table
+from components import markdown_table, stage_checklist
 
 
 def _client(handler) -> ForgeClient:
@@ -41,3 +43,42 @@ def test_markdown_table_escapes_pipes_and_handles_empty():
     assert lines[2] == "| a\\|b | ok |"  # a pipe inside a cell must not break the table
     assert lines[3] == "| c |  |"
     assert markdown_table([]) == "_(none)_"
+
+
+def test_start_run_sends_the_api_body():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert (request.method, request.url.path) == ("POST", "/runs")
+        assert json.loads(request.content) == {
+            "name": "ship_ui",
+            "brief": "A brief for the test.",
+            "docs_folder": "demos/ship_spares/docs",
+            "overwrite": False,
+            "max_iterations": 2,
+        }
+        return httpx.Response(
+            202, json={"name": "ship_ui", "status": "started", "poll": "/runs/ship_ui"}
+        )
+
+    reply = _client(handler).start_run(
+        "ship_ui", "A brief for the test.", "demos/ship_spares/docs", max_iterations=2
+    )
+    assert reply["status"] == "started"
+
+
+def test_upload_sends_multipart_files():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers["content-type"].startswith("multipart/form-data")
+        assert b'filename="parts.csv"' in request.content
+        return httpx.Response(200, json={"docs_folder": "uploads/abc", "files": ["parts.csv"]})
+
+    assert _client(handler).upload([("parts.csv", b"a,b\n1,2\n")])["docs_folder"] == "uploads/abc"
+
+
+def test_checklist_marks_the_running_stage():
+    rows = stage_checklist([{"name": "ledger"}, {"name": "intake"}], active=True, failed=False)
+    assert [row["state"] for row in rows[:4]] == ["✅ done", "✅ done", "⏳ running", "⬜ pending"]
+
+
+def test_checklist_marks_where_a_run_failed():
+    rows = stage_checklist([{"name": "ledger"}], active=False, failed=True)
+    assert [row["state"] for row in rows[:3]] == ["✅ done", "❌ failed", "⬜ pending"]
