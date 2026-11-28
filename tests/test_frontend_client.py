@@ -5,7 +5,17 @@ import json
 import httpx
 import pytest
 from api_client import ApiError, ForgeClient
-from components import badge, esc, markdown_table, pct, ring, stage_cards, stage_checklist, stepper
+from components import (
+    badge,
+    esc,
+    markdown_table,
+    pct,
+    pick_examples,
+    ring,
+    stage_cards,
+    stage_checklist,
+    stepper,
+)
 
 
 def _client(handler) -> ForgeClient:
@@ -142,7 +152,25 @@ def test_small_ring_has_its_own_size():
     assert "fa-ring-sm" in ring(0.5, "overall", small=True)
     assert "fa-ring-sm" not in ring(0.5, "overall")
 
+
 def test_stage_cards_show_time_tokens_and_detail():
-    cards = stage_cards([{"name": "optimize", "seconds": 105.9, "tokens": 3528, "detail": "final v1"}])
+    cards = stage_cards(
+        [{"name": "optimize", "seconds": 105.9, "tokens": 3528, "detail": "final v1"}]
+    )
     assert "optimize" in cards and "105.9s" in cards and "3,528 tokens" in cards
     assert "final v1" in cards
+
+
+def test_pick_examples_takes_one_question_per_category():
+    cases = [
+        {"category": "answerable", "question": "What does SP-1002 cost?"},
+        {"category": "answerable", "question": "Is SP-1003 in stock?"},
+        {"category": "multi_doc", "question": "Which supplier gives longer warranty?"},
+        {"category": "out_of_scope", "question": "What's the weather in Mumbai?"},
+    ]
+    assert pick_examples(cases) == [
+        "What does SP-1002 cost?",
+        "Which supplier gives longer warranty?",
+        "What's the weather in Mumbai?",
+    ]  # no ambiguous case here, so three examples
+    assert pick_examples([]) == []

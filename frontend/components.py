@@ -141,6 +141,7 @@ def stepper(rows: list[dict[str, str]]) -> str:
         )
     return '<div class="fa-steps">' + "".join(parts) + "</div>"
 
+
 def _first_number(record: dict[str, Any], *words: str) -> float | None:
     for key, value in record.items():
         if any(word in key.lower() for word in words) and isinstance(value, (int, float)):
@@ -159,8 +160,29 @@ def stage_cards(records: list[dict[str, Any]]) -> str:
         tags += badge(f"{int(tokens):,} tokens", "info") if tokens else ""
         cards.append(
             card(
-                f'<b>{esc(name)}</b> {tags}'
+                f"<b>{esc(name)}</b> {tags}"
                 f'<div class="fa-muted">{esc(record.get("detail", ""))}</div>'
             )
         )
     return grid(cards)
+
+
+EXAMPLE_CATEGORIES = ["answerable", "multi_doc", "ambiguous", "out_of_scope"]
+
+
+def pick_examples(cases: list[dict[str, Any]], limit: int = 4) -> list[str]:
+    """One question per category from the agent's own exam: shows answering, combining
+    documents, handling vague questions and refusing."""
+    chosen: list[str] = []
+    for category in EXAMPLE_CATEGORIES:
+        question = next(
+            (
+                c.get("question")
+                for c in cases
+                if c.get("category") == category and c.get("question")
+            ),
+            None,
+        )
+        if question and question not in chosen:
+            chosen.append(question)
+    return chosen[:limit]

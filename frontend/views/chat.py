@@ -2,8 +2,21 @@
 
 import streamlit as st
 from api_client import ApiError
+from components import badge, card, chips, esc, pick_examples
 
 client = st.session_state["client"]
+
+
+def show(markup: str) -> None:
+    st.markdown(markup, unsafe_allow_html=True)
+
+
+def artifact(name: str, file_name: str) -> dict:
+    try:
+        return client.artifact(name, file_name)
+    except ApiError:
+        return {}
+
 
 st.title("💬 Chat")
 try:
@@ -21,36 +34,51 @@ chats: dict[str, list[dict]] = st.session_state.setdefault("chats", {})
 left, right = st.columns([4, 1])
 chosen = st.session_state.get("selected_run")
 name = left.selectbox("Agent", ready, index=ready.index(chosen) if chosen in ready else 0)
-if right.button("Clear chat", use_container_width=False):
+if right.button("Clear chat"):
     chats[name] = []
-headline = next((run.get("headline", "") for run in runs if run["name"] == name), "")
-if headline:
-    st.caption(headline)
-
 history = chats.setdefault(name, [])
 
 
 def render(message: dict) -> None:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
-        if message.get("refused"):
-            st.caption("🛑 Declined: the documents don't support an answer")
-        sources = message.get("sources") or []
-        if sources:
-            with st.expander(f"Sources ({len(sources)})"):
-                for source in sources:
-                    st.markdown(
-                        f"- **{source.get('document', '?')}** · {source.get('location', '')} "
-                        f"· `{source.get('chunk_id', '')}`"
-                    )
+        tags = badge("declined: not in the documents", "warn") if message.get("refused") else ""
+        for source in message.get("sources") or []:
+            tags += badge(f"{source.get('document', '?')} · {source.get('location', '')}", "info")
+        if tags:
+            show(tags)
         if message.get("meta"):
             st.caption(message["meta"])
 
 
+if not history:
+    passport = artifact(name, "passport.json")
+    topics = passport.get("must_answer_topics") or []
+    refused = passport.get("must_refuse_topics") or []
+    welcome = f"<b>Hi! I'm {esc(passport.get('agent_name', name))}.</b>"
+    welcome += '<div class="fa-muted">I answer questions about:</div>' + chips(topics, "good")
+    if refused:
+        welcome += '<div class="fa-muted" style="margin-top:6px">I\'ll decline:</div>'
+        welcome += chips(refused, "bad")
+    welcome += (
+        '<div class="fa-muted" style="margin-top:6px">Every answer comes from my documents, '
+        "with its sources.</div>"
+    )
+    show(card(welcome))
+    examples = pick_examples(artifact(name, "evals.json").get("cases", []))
+    if examples:
+        st.caption("Try a question from my own exam:")
+        for number, example in enumerate(examples):
+            if st.button(example, key=f"example-{name}-{number}"):
+                st.session_state["pending_question"] = example
+                st.rerun()
+
 for message in history:
     render(message)
 
-if question := st.chat_input("Ask the agent a question…"):
+typed = st.chat_input("Ask the agent a question…")
+question = typed or st.session_state.pop("pending_question", None)
+if question:
     asked = {"role": "user", "content": question}
     history.append(asked)
     render(asked)
