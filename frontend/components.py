@@ -1,16 +1,27 @@
 """Small UI helpers without heavy dependencies (pandas can be blocked on locked-down PCs)."""
 
+import json
 from typing import Any
 
 
-def markdown_table(rows: list[dict[str, Any]], columns: list[str] | None = None) -> str:
-    """Render rows as a Markdown table. Pipes and newlines in cells are escaped."""
+def markdown_table(
+    rows: list[dict[str, Any]], columns: list[str] | None = None, *, max_chars: int | None = None
+) -> str:
+    """Render rows as a Markdown table. Pipes/newlines are escaped; nested values become JSON;
+    long cells can be shortened with max_chars."""
     if not rows:
         return "_(none)_"
     columns = columns or list(rows[0])
 
     def cell(value: Any) -> str:
-        return str("" if value is None else value).replace("|", "\\|").replace("\n", " ")
+        if isinstance(value, (dict, list)):
+            text = json.dumps(value, ensure_ascii=False)
+        else:
+            text = str("" if value is None else value)
+        text = text.replace("|", "\\|").replace("\n", " ")
+        if max_chars and len(text) > max_chars:
+            text = text[: max_chars - 1] + "…"
+        return text
 
     header = "| " + " | ".join(columns) + " |"
     separator = "| " + " | ".join("---" for _ in columns) + " |"
@@ -42,3 +53,10 @@ def stage_checklist(
         else:
             rows.append({"stage": name, "state": "⬜ pending", "detail": ""})
     return rows
+
+
+def pct(value: Any) -> str:
+    """0.903 -> '90%'; None -> '—'. Scores are stored as fractions."""
+    if not isinstance(value, (int, float)):
+        return "—"
+    return f"{value:.0%}" if value <= 1 else f"{value:.0f}%"

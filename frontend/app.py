@@ -39,6 +39,7 @@ navigation = st.navigation(
     [
         st.Page("views/runs.py", title="Runs", icon="📋", default=True),
         st.Page("views/build.py", title="Build", icon="🏗️"),
+        st.Page("views/report.py", title="Report", icon="📊"),
     ]
 )
 navigation.run()

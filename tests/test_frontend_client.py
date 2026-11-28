@@ -5,7 +5,7 @@ import json
 import httpx
 import pytest
 from api_client import ApiError, ForgeClient
-from components import markdown_table, stage_checklist
+from components import markdown_table, pct, stage_checklist
 
 
 def _client(handler) -> ForgeClient:
@@ -82,3 +82,16 @@ def test_checklist_marks_the_running_stage():
 def test_checklist_marks_where_a_run_failed():
     rows = stage_checklist([{"name": "ledger"}], active=False, failed=True)
     assert [row["state"] for row in rows[:3]] == ["✅ done", "❌ failed", "⬜ pending"]
+
+
+def test_pct_formats_fractions_and_missing_values():
+    assert pct(0.903) == "90%"
+    assert pct(1.0) == "100%"
+    assert pct(None) == "—"
+
+
+def test_markdown_table_handles_nested_values_and_long_cells():
+    table = markdown_table([{"patch": {"target": "retrieval"}, "note": "x" * 50}], max_chars=10)
+    row = table.splitlines()[2]
+    assert '{"target"…' in row
+    assert "xxxxxxxxx…" in row  # long cell shortened
