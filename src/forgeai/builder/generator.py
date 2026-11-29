@@ -40,7 +40,7 @@ GROUNDING_RULE = (
     "Every factual statement must be supported by that context. "
     "Cite the chunk ids you used, for example [C-0003]. "
     "Never use outside knowledge and never guess numbers, dates or names. "
-    "If the question could refer to several different records (for example two items with "
+    "If the question could refer to several different records (for example two parts with "
     "similar names), list each matching record with its details instead of picking one. "
     "If the context does not contain the answer, decline using the refusal message."
 )

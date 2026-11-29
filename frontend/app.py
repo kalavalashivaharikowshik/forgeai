@@ -11,6 +11,21 @@ DEFAULT_API_URL = "http://127.0.0.1:8000"
 
 st.set_page_config(page_title="ForgeAI", page_icon="🏭", layout="wide")
 
+
+def load_cloud_secrets() -> None:
+    """On Streamlit Cloud, settings live in st.secrets. Copy the FORGEAI_* keys into the
+    environment BEFORE the API reads its settings. Locally (no secrets file) nothing happens."""
+    try:
+        secrets = dict(st.secrets)
+    except Exception:  # no .streamlit/secrets.toml on a local machine
+        return
+    for key, value in secrets.items():
+        if key.startswith("FORGEAI_") and isinstance(value, (str, int, float, bool)):
+            os.environ.setdefault(key, str(value))
+
+
+load_cloud_secrets()
+
 STYLE = (Path(__file__).parent / "style.css").read_text(encoding="utf-8")
 st.markdown(f"<style>{STYLE}</style>", unsafe_allow_html=True)
 
