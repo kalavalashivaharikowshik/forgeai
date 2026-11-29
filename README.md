@@ -70,8 +70,11 @@ provenance, scope and budgets.
 | 8 | Runnable generic chat runner | `forge chat` (CLI), `POST /runs/{name}/chat` (API) and the **Chat** page (UI) |
 | 9 | Two full demonstrations | `runs/ship_spares`, `runs/hr_policy` (all artifacts committed); synthesis prompt in `prompts/demo_doc_writer.md` |
 
-**Stretch goals:** token budget (`--token-budget`), human checkpoint (`forge run --approve`:
-review and edit the requirements before generation), Streamlit web UI over a FastAPI backend.
+**Stretch goals:** budget enforcement: `--token-budget` (tokens) and `--time-budget`
+(seconds) stop optimizing *before* a round would exceed them, and the loop stops early when
+2 rounds in a row bring no improvement ("stopped paying for itself"); human checkpoint
+(`forge run --approve`: review and edit the requirements before generation); Streamlit web
+UI over a FastAPI backend, hosted on Streamlit Community Cloud.
 
 ## Quick start: see the demos in 2 minutes (no API key, no tokens)
 
