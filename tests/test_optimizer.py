@@ -1,5 +1,6 @@
 """Tests for the critic-optimizer loop (fake evaluator + FakeLLM, no Groq calls)."""
 
+import itertools
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -306,3 +307,48 @@ def test_one_case_hidden_wobble_is_not_overfitting():
 def test_real_hidden_drop_is_flagged():
     warning = overfitting_warning(_scored((18, 22), (9, 9)), _scored((20, 22), (6, 9)))
     assert warning is not None and "by 3 cases" in warning
+
+
+def _fixed_evaluator(kinds: dict[str, str], settings: Settings):
+    """Each case always ends the same way, whatever the patch: no round can improve."""
+
+    def evaluate(genome: AgentGenome, subset: EvalSet, calibration):
+        pairs = [outcome(case, kinds.get(case.case_id, "pass")) for case in subset.cases]
+        traces = [trace for trace, _ in pairs]
+        results = [result for _, result in pairs]
+        calibration = calibration or Calibration(agreement=1.0, trusted=True)
+        card = summarize(
+            results, traces, calibration, version=genome.version, settings=settings, judge_tokens=0
+        )
+        return Evaluation(traces=traces, results=results, calibration=calibration, scorecard=card)
+
+    return evaluate
+
+
+def test_optimizer_stops_when_iterations_stop_paying_for_themselves():
+    kinds = {"E-001": "retrieval_miss", "E-002": "hallucination", "E-003": "prompt_defect"}
+    cases = [make_case(case_id) for case_id in kinds]
+    cases.append(make_case("E-004", split=EvalSplit.HIDDEN))
+    settings = Settings(_env_file=None)
+    result = optimize(
+        make_genome(), EvalSet(cases=cases), REQUIREMENTS,
+        evaluate=_fixed_evaluator(kinds, settings), llm=FakeLLM([]), settings=settings,
+    )  # fmt: skip
+    # Round 1 (retrieval) and round 2 (grounding) both fail, so round 3 is never paid for.
+    assert len(result.log.iterations) == 2
+    assert not any(item.accepted for item in result.log.iterations)
+    assert "stopped paying for itself" in result.log.stop_reason
+
+
+def test_optimizer_respects_the_time_budget():
+    kinds = {"E-001": "retrieval_miss"}
+    cases = [make_case("E-001"), make_case("E-002", split=EvalSplit.HIDDEN)]
+    settings = Settings(_env_file=None)
+    ticks = itertools.count(0, 10)  # a fake clock: every reading is 10 seconds later
+    result = optimize(
+        make_genome(), EvalSet(cases=cases), REQUIREMENTS,
+        evaluate=_fixed_evaluator(kinds, settings), llm=FakeLLM([]), settings=settings,
+        time_budget_s=5, clock=lambda: next(ticks),
+    )  # fmt: skip
+    assert result.log.iterations == []
+    assert "time budget" in result.log.stop_reason

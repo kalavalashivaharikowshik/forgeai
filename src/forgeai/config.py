@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     holdout_ratio: float = Field(default=0.3, gt=0.0, lt=1.0)
     judge_trust_threshold: float = Field(default=0.75, gt=0.0, le=1.0)
     run_token_budget: int | None = Field(default=None, gt=0)
+    run_time_budget_s: float | None = Field(default=None, gt=0)
+    optimizer_patience: int = Field(default=2, ge=1, le=3)
 
     # --- Paths ---
     data_dir: Path = PROJECT_ROOT / "data"

@@ -8,6 +8,7 @@ Honesty rules built into the loop:
 - A patch is kept only if the practice score strictly improves; otherwise it is rolled back.
 """
 
+import time
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -184,18 +185,28 @@ def optimize(
     run_dir: Path | None = None,
     progress: Callable[[str], None] | None = None,
     token_budget: int | None = None,
+    time_budget_s: float | None = None,
+    clock: Callable[[], float] = time.monotonic,
 ) -> OptimizationResult:
-    start_tokens = llm.usage.total_tokens
+
+    start_tokens, start_time = llm.usage.total_tokens, clock()
     say = progress or (lambda message: None)
     practice_set = EvalSet(cases=eval_set.practice)
+    patience = settings.optimizer_patience
+    if time_budget_s is None:
+        time_budget_s = settings.run_time_budget_s
 
     # Baseline: the FULL exam (practice + hidden), calibrating the judge once
     say(f"Evaluating v{genome.version} on the full exam ({len(eval_set.cases)} cases)")
+    baseline_start = clock()
     baseline = evaluate(genome, eval_set, None)
+
     calibration = baseline.calibration
     if run_dir:
         save_evaluation(baseline, run_dir, name=f"eval_v{genome.version}")
 
+    share = len(practice_set.cases) / max(1, len(eval_set.cases))
+    iteration_seconds = (clock() - baseline_start) * share
     best_genome = genome
     best = _practice_records(eval_set.cases, baseline)
     best_score = baseline.scorecard.practice_score or 0.0
@@ -207,6 +218,7 @@ def optimize(
     iterations: list[IterationLog] = []
     exhausted: set[str] = set()
     stop_reason = f"reached the maximum of {settings.max_iterations} iterations"
+    unpaid = 0
 
     for iteration in range(1, settings.max_iterations + 1):
         diagnoses = [
@@ -215,6 +227,18 @@ def optimize(
         counts = dict(Counter(d.category for d in diagnoses))
         if not diagnoses:
             stop_reason = "no practice failures left"
+            break
+        if unpaid >= patience:
+            stop_reason = (
+                f"stopped paying for itself: {unpaid} iterations in a row brought no improvement"
+            )
+            break
+        elapsed = clock() - start_time
+        if time_budget_s is not None and elapsed + iteration_seconds > time_budget_s:
+            stop_reason = (
+                f"time budget: the next iteration (~{iteration_seconds:.0f}s) would exceed "
+                f"the budget of {time_budget_s:.0f}s (elapsed {elapsed:.0f}s)"
+            )
             break
         spent = llm.usage.total_tokens - start_tokens
         if token_budget is not None and spent + iteration_cost > token_budget:
@@ -244,7 +268,11 @@ def optimize(
             f"Iteration {iteration}: {chosen} -> patch {patch.target} "
             f"({len(patch.addressed_cases)} cases)"
         )
+        round_start, tokens_before = clock(), llm.usage.total_tokens
         evaluation = evaluate(candidate, practice_set, calibration)  # practice ONLY
+        iteration_seconds = clock() - round_start  # real cost of a round: better estimates
+        if (used := llm.usage.total_tokens - tokens_before) > 0:
+            iteration_cost = used
         score = evaluation.scorecard.practice_score or 0.0
         records = _practice_records(practice_set.cases, evaluation)
         fixed, broken = compare_results(
@@ -274,8 +302,10 @@ def optimize(
         )
         if accepted:
             best_genome, best, best_score = candidate, records, score
+            unpaid = 0
         else:
             exhausted.add(chosen)
+            unpaid += 1
 
     # Final: the best agent on the FULL exam (the first time hidden cases see a changed agent)
     if best_genome is genome:

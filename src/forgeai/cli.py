@@ -38,6 +38,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--overwrite", action="store_true", help="Replace a non-empty run folder")
     run.add_argument("--max-iterations", type=int, choices=[1, 2, 3])
     run.add_argument("--token-budget", type=int, help="Stop optimizing before exceeding this")
+    run.add_argument(
+        "--time-budget", type=float, help="Seconds: stop optimizing before exceeding this"
+    )
 
     chat = commands.add_parser("chat", help="Chat with the final agent of a run.")
     chat.add_argument("run_dir", type=Path)
@@ -88,6 +91,7 @@ def _run(args: argparse.Namespace) -> int:
             requester=ConsoleRequester() if args.interactive else StandInRequester(),
             checkpoint=console_checkpoint() if args.approve else None,
             token_budget=args.token_budget or settings.run_token_budget,
+            time_budget_s=args.time_budget,
         )
     except FactoryError as exc:
         print(f"\nFAILED: {exc}\nDetails: {args.out / 'run.json'}")

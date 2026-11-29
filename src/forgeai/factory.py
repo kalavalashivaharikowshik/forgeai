@@ -216,6 +216,7 @@ def run_factory(
     requester: Requester | None = None,
     checkpoint: Checkpoint | None = None,
     token_budget: int | None = None,
+    time_budget_s: float | None = None,
     say: Callable[[str], None] = print,
 ) -> RunManifest:
     requester = requester or StandInRequester()
@@ -316,6 +317,7 @@ def run_factory(
             run_dir=run_dir,
             progress=say,
             token_budget=token_budget,
+            time_budget_s=time_budget_s,
         )
         log = result.log
         detail = (
