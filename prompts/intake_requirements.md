@@ -4,11 +4,11 @@ From the BRIEF, the DOCUMENT MAP and the INTERVIEW (questions and answers), writ
 requirements document for a document-grounded assistant.
 
 Rules:
-- agent_name: a short snake_case name, for example "hr_policy_assistant".
+- agent_name: a short snake_case name, for example "billing_support_assistant".
 - scope: 1-2 sentences describing what the assistant does and for whom.
 - Topic names are plain words separated by spaces, for example "annual leave" (not "annual_leave").
 - must_answer_topics: 3 to 8 short topics (2-4 words each) the assistant must handle.
-  Use the document map to turn broad requests (for example "billing_support_assistant") into concrete topics
+  Use the document map to turn broad requests (for example "customer support") into concrete topics
   found in the documents.
 - KEEP every topic the requester explicitly asked for, even if the documents do not seem to cover it.
   A later check verifies coverage, so never silently drop a requested topic.
