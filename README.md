@@ -4,6 +4,8 @@
 build there is visible to other visitors, so use non-confidential documents. Building an agent
 uses the shared Groq budget, so one run may be all it allows per day.)
 
+**🎬 Demo video:** [Watch the 7-minute walkthrough](https://github.com/kalavalashivaharikowshik/forgeai/releases/download/v1.0/forgeai-demo.mp4)
+
 Give ForgeAI a one-paragraph **brief** and a **folder of documents**. It autonomously builds a
 working, tested AI agent (system prompt, retrieval config, tools, output contract), writes its
 own exam, improves the agent (at most 3 iterations), and ships it with an **honest report**.
