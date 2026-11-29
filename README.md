@@ -76,6 +76,10 @@ provenance, scope and budgets.
 (`forge run --approve`: review and edit the requirements before generation); Streamlit web
 UI over a FastAPI backend, hosted on Streamlit Community Cloud.
 
+Factory vs human baseline (`python -m forgeai.baseline`): a hand-written ship-spares agent on
+the same exam and judge calibration ties the factory at 28/31, winning the factory's three
+failures and losing three cases of its own; see `runs/ship_spares/BASELINE.md`.
+
 ## Quick start: see the demos in 2 minutes (no API key, no tokens)
 
 ```powershell

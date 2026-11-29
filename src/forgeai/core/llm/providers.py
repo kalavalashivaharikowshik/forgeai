@@ -78,14 +78,17 @@ def _failed_generation(response: httpx.Response) -> str | None:
     except ValueError:
         return None
     code = error.get("code")
-    attempted = str(error.get("failed_generation", ""))
-    if code == "output_parse_failed":
-        return attempted
+    attempted = error.get("failed_generation")
     if code == "tool_use_failed":
         return (
             "(Rejected: I made a native tool call, which is not allowed here. To use a tool I "
             f"must request it inside my JSON reply, following the schema.) Attempted: {attempted}"
         )
+    # Groq attaches the model's output ONLY when the output itself was the problem
+    # (output_parse_failed, json_validate_failed, ...). Request errors such as a bad API key
+    # never include it, so they stay fatal.
+    if attempted is not None or code == "output_parse_failed":
+        return str(attempted or "")
     return None
 
 

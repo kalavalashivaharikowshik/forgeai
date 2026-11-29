@@ -240,3 +240,19 @@ def test_long_wait_raises_the_special_rate_limit_error():
     client = _groq_with([httpx.Response(429, headers={"retry-after": "1800"})], [], [])
     with pytest.raises(LLMRateLimitError):
         client.chat([Message("user", "hello")], "openai/gpt-oss-20b", temperature=0.0)
+
+
+def test_groq_json_validate_failed_is_repairable():
+    # The error that turned E-001 into an agent error in the human-baseline run.
+    response = httpx.Response(
+        400,
+        json={
+            "error": {
+                "message": "Failed to validate JSON. Please adjust your prompt.",
+                "type": "invalid_request_error",
+                "code": "json_validate_failed",
+                "failed_generation": '{"answer": "SP-1001 costs 3981.42"',
+            }
+        },
+    )
+    assert _failed_generation(response) == '{"answer": "SP-1001 costs 3981.42"'
